@@ -1,0 +1,980 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tor}{\mathbb{T}^2}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\dz}{\partial_z}
+\newcommand{\dzb}{\partial_{\bar z}}
+\newcommand{\Cheb}{\mathcal{T}}
+\newcommand{\Dh}{\mathcal{D}}
+\newcommand{\placeholder}[1]{\par\medskip\noindent\fbox{\parbox{0.95\linewidth}{\textbf{Placeholder.} #1}}\par\medskip}
+
+\title{Ideal quantum geometry versus band gap in finite range Chern bands with orbitals at the same position\\[4pt]
+\large Draft. The proofs have not been read by an independent expert.}
+\author{Muhammet Can Erganis \\ {\small Independent researcher} \\ {\small \url{https://github.com/canerganis}}}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider isolated Chern bands with $|C|=1$ in tight binding models on the square lattice in which all orbitals sit at the same position and the hopping has finite range $d$. The deviation from the trace condition is $T=(1/2\pi)\int\tr g\,d^2k-1\ge 0$, and the gap is measured by $r=D/W$, where $D$ is the direct gap to the neighbouring bands and $W$ the total spectral width. For two bands we prove that, as $r\to0$, $2/(\pi d^2)\le\liminf T/r$ along every sequence and $\limsup T^*_d(r)/r\le 31/(48d^2)$ for the smallest attainable excess $T^*_d(r)$; at range one the limit exists and equals $31/48$, with a unique limiting profile. Three steps of the range one proof are computer assisted, in exact arithmetic. As $d\to\infty$, $d^2$ times the slope tends to $2/\pi$. For $N$ bands we prove $T\ge 2c_N r^2/d^2$ for every isolated band with $|C|=1$, with a constant $c_N>0$ that is not computed, and $\liminf T/r^2\ge 2/(\pi d^2)$ as $r\to0$, an asymptotic lower bound that is not known to be attained. An explicit three orbital nearest neighbour family has a middle band with gap exactly $\rho$, $|C|=1$ and $T/\rho^2\to c(\mu,\kappa)$, so at least one interior band attains the quadratic order; adding $m(k)$ times the identity makes this band flat to order $\rho^2$. In terms of the Berry curvature $F$ and its relative variance $\sigma_F^2$ over the Brillouin zone, two quantities used to judge fractional Chern insulator candidates, every smooth Bloch projector with $|C|=1$ and a fixed number $N$ of orbitals satisfies $T(1+\sigma_F^2)\ge c'_N>0$, with no condition on the hopping, and $\liminf T(1+\sigma_F^2)\ge2/3$ as $T\to0$: a nearly ideal band has strongly nonuniform curvature, $\sigma_F^2\ge(2/3-o(1))/T$. Numerically, in exact diagonalisation on clusters of up to $N=8$ bosons at half filling with a rotation invariant on site repulsion, every $|C|=1$ band tried has a Laughlin-like ground state, and at fixed $T$ a twofold change of $\sigma_F$ changes its energy by under $20$ percent; fermions at filling $1/3$ in the same bands show charge order. For the lowest and highest band we prove the linear law $T\ge c(N,d)\,D/W$ for every $N$, with a constant that is not explicit, so the exponent is $1$ for extremal bands and $2$ for the middle band of the three orbital family. The proof reduces the linear law to an $L^2$ rigidity estimate for degree one maps of the torus to $\CP^{N-1}$, in which no Hamiltonian appears, and proves that estimate with a weighted flux identity and a test function built from the Weierstrass zeta function; for $N=2$ (target $S^2$) the estimate is contained in a recent theorem of Rupflin and Woodward, and what is new is the case $N\ge3$. The $N$ band bounds without a logarithm, the curvature bound and the results on extremal bands cite H\'elein's regularity theorem. The proofs were produced with AI assistance and have not been read by a human expert. The proof of the rigidity estimate is the newest; it has had two AI referee readings and a line by line reading by the session lead.
+\end{abstract}
+
+\paragraph{Provenance of the proofs.}
+The proofs in this paper were produced with AI assistance (language model agents). Most of them were then read by one or two AI referees, that is, by other language models instructed to look for errors, which read the texts and in some cases reran the code; some inherited lemmas were checked only by the AI authors of the files that use them. Section~\ref{sec:status} records which. None has been read by a human expert. Section~\ref{sec:status} lists, for each result, whether it is proved, computer assisted, cited or numerical, and how often it was refereed.
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+An isolated band with Chern number $C=\pm1$ satisfies $\tr g\ge|F|$ pointwise, where $g$ is the quantum metric and $F$ the Berry curvature, and hence $(1/2\pi)\int\tr g\ge 1$. Bands with equality, called ideal, satisfy the trace condition. It is known that an ideal band cannot be realised with finite range hopping, whatever the orbital positions \cite{ZhaoGeRyuYu}. This paper asks how close a finite range band can come, and what it costs in band gap.
+
+We measure the distance from ideality by the excess
+\[
+T=\frac{1}{2\pi}\int_{\Tor}\tr g\,d^2k-1\ \ge 0
+\]
+and the gap by $r=D/W$. Our results concern models in which all orbitals sit at the same position in the unit cell (several orbitals of one atom, or spin). All constants below are for this class; for displaced orbitals the situation is different (Section~\ref{sec:related}).
+
+The main results are:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Two bands, linear law.} For range $d$, $2/(\pi d^2)\le\liminf_{r\to0}T^*_d(r)/r\le\limsup_{r\to0}T^*_d(r)/r\le 31/(48d^2)$ (Theorems~\ref{thm:U} and~\ref{thm:rangeD}). The lower bound holds along every sequence of models, not only for minimisers.
+\item \emph{Range one, exact constant.} $\lim_{r\to0}T^*_1(r)/r=31/48$, and the minimising profile is unique to leading order (Theorem~\ref{thm:K}). The constant comes from the explicit integral $\int|\dz(q/p)|^2=31\pi/96$ (Proposition~\ref{prop:J}).
+\item \emph{Large range.} $d^2$ times the slope tends to $2/\pi$ as $d\to\infty$ (Theorem~\ref{thm:larged}).
+\item \emph{$N$ bands, quadratic lower bound.} Every isolated band with $|C|=1$ of an $N$ band model of range $d$ has $T\ge 2c_N r^2/d^2$; as $r\to0$, $\liminf T/r^2\ge 2/(\pi d^2)$; for extremal bands $T/r^2\to\infty$ (Section~\ref{sec:nband}).
+\item \emph{An interior band attains the quadratic order.} An explicit three orbital nearest neighbour family has $T/r^2\to c(\mu,\kappa)W_0^2$ for its middle band (Theorem~\ref{thm:three}). With (iv), the smallest $T$ at gap ratio $r$ for three orbitals with nearest neighbour hopping is of order exactly $r^2$ (Corollary~\ref{cor:three}).
+\item \emph{Ideality against uniform curvature.} For every smooth Bloch projector with $|C|=1$ and $N$ orbitals, $T(1+\sigma_F^2)\ge c'_N>0$, and $\liminf T(1+\sigma_F^2)\ge2/3$ as $T\to0$ (Theorem~\ref{thm:V}). Here $\sigma_F^2=\langle F^2\rangle/\langle F\rangle^2-1$ is the relative variance of the Berry curvature over the Brillouin zone. No gap, range or flatness condition enters.
+\item \emph{Many-body checks (numerical).} On clusters of up to $N=8$ bosons at half filling with on site repulsion on the total density, every $|C|=1$ band tried has a twofold ground state with a gap and the Laughlin particle entanglement counting, absent in a $C=0$ control; at fixed $T$ the curvature fluctuation matters little, but $T$ alone does not fix the energy either (Section~\ref{sec:manybody}). Fermions at $1/3$ show charge order.
+\item \emph{Extremal bands, linear law.} For every $N$ and $d$, the lowest and highest band with $|C|=1$ satisfy $T\ge c(N,d)\,D/W$ (Theorem~\ref{conj:linear}), with $c(N,d)>0$ not explicit. The proof reduces the law to an $L^2$ rigidity estimate (Q) for maps $\Tor\to\CP^{N-1}$ alone (Theorem~\ref{thm:Fprime}) and proves (Q) (Theorem~\ref{thm:Q}). For $N=2$ both (Q) and the bubble scale bound of Theorem~\ref{thm:R} are contained, with constants that are not explicit, in Theorem~1.1 of Rupflin and Woodward \cite{RupflinWoodward} (see the paragraph on rigidity of degree one maps in the related work); the new cases are $N\ge3$. An earlier partial result with explicit constants holds when the partner band of the bubble is separated (Theorem~\ref{thm:E}). The proof of Theorem~\ref{thm:Q} has had two AI referees.
+\end{enumerate}
+
+Physically (Section~\ref{sec:physical}): in a two band model of range $d$ a nearly ideal band must have a gap that is a small fraction of the total width, $D/W\le(\pi d^2/2)\,T\,(1+o(1))$ as $D/W\to0$. The same holds, with another constant that is not explicit, for the lowest and highest band of every $N$ band model. A middle band of a three band model can do much better, with $T$ of order $(D/W)^2$.
+
+All statements about $T$ and $r$ are asymptotic as $r\to0$ unless a finite inequality is written. In particular the two band statements do not say $T\ge c\,r$ at finite $r$ with $c=2/(\pi d^2)$: at range one a model with $r=0.285$ and $T=0.145<(2/\pi)r=0.181$ was found numerically.
+
+\paragraph{What is computer assisted, and what is cited.}
+Three steps are computer assisted, all in exact arithmetic with no floating point decision: the integral of Proposition~\ref{prop:J} (exact rational arithmetic and residues, script \texttt{exact\_J.py}); the closed form of the reduced integral $J(A,b)$ for the one parameter family of range one profiles (exact symbolic integration, \texttt{exact\_J\_A.py}); and the one variable inequality behind Theorem~\ref{thm:K}, certified on 625 cells with rational interval bounds, together with polynomial identities checked over $\mathbb{Q}$ in the same script (\texttt{cert\_kappa1.py}). The $N$ band rigidity results (Theorems~\ref{thm:R}, \ref{thm:S} and their corollaries, including Corollary~\ref{cor:three}) and the results that use them (Theorems~\ref{thm:V}, \ref{conj:linear}, \ref{thm:E}, \ref{thm:F}, \ref{thm:Fprime}, \ref{thm:Q}) rest on H\'elein's regularity theorem for weakly harmonic maps from surfaces \cite{Helein1991}, cited and not reproved. Theorems~\ref{thm:U}, \ref{thm:K}, \ref{thm:three}, \ref{thm:D} and Proposition~\ref{prop:logbound} do not use it.
+
+\section{Setting and definitions}\label{sec:setting}
+
+\subsection{Models}
+$k=(k_x,k_y)\in\Tor=\R^2/2\pi\Z^2$ and $z=k_x+ik_y$, $\dz=(\partial_x-i\partial_y)/2$, $\dzb=(\partial_x+i\partial_y)/2$. An $N$ band model of range $d$ is
+\[
+H(k)=\sum_{|R_x|,|R_y|\le d}c_R\,e^{ik\cdot R},\qquad c_R\in\C^{N\times N},\quad c_{-R}=c_R^\dagger .
+\]
+The orbitals sit at the same position: $H$ is $2\pi$ periodic in each $k_i$ with no position dependent phases. Eigenvalues $E_1(k)\le\dots\le E_N(k)$. Band $n$ is isolated if
+\[
+D=\min_k\min\bigl(E_n-E_{n-1},\,E_{n+1}-E_n\bigr)>0,
+\]
+where only existing neighbours count. $D$ is the direct gap of the band. $W=\max_kE_N-\min_kE_1$ is the total spectral width and
+\[
+r=D/W\in(0,1].
+\]
+The band is extremal if $n=1$ or $n=N$, interior otherwise.
+
+\subsection{Quantum geometry}
+$P(k)$ is the eigenprojector of the band, $\psi$ a local unit eigenvector, $Q=1-P$. Then
+\[
+\tr g=|Q\partial_x\psi|^2+|Q\partial_y\psi|^2,\qquad F=-2\operatorname{Im}\langle\partial_x\psi|Q|\partial_y\psi\rangle,\qquad\int_{\Tor}F\,d^2k=2\pi C .
+\]
+With $e_z=|Q\dz\psi|^2$ and $e_{\bar z}=|Q\dzb\psi|^2$ one has $\tr g=2(e_z+e_{\bar z})$ and $F=2(e_{\bar z}-e_z)$. For $|C|=1$ we define
+\[
+T=\frac{1}{2\pi}\int_{\Tor}\tr g\,d^2k-1 .
+\]
+If $C=+1$ then $T=(2/\pi)\int e_z\,d^2k\ge0$, and $T=0$ means that $k\mapsto[\psi(k)]\in\CP^{N-1}$ is holomorphic in $\bar z$ (the trace condition $\tr g=F$). For $C=-1$ the reflection $k_y\mapsto-k_y$ reduces to this case; it changes neither the range nor the spectrum. We write $\Lambda^2=\max_k\tr g$, and $\lambda_\pi$ for the smallest radius of a disc that carries $\int\tr g=\pi$, half of the minimal value $2\pi$.
+
+\subsection{Two bands}
+For $N=2$ write $H=h_0\,1+h\cdot\sigma$ with $h:\Tor\to\R^3\setminus\{0\}$ a real trigonometric polynomial of range $d$ and $n=h/|h|$. Then $\tr g=|\nabla n|^2/4$, so $T=(1/8\pi)\int|\nabla n|^2-1$, and $|C|=|\deg n|$. Put
+\[
+r_h=\min|h|/\max|h| .
+\]
+For $h_0=0$ one has $D=2\min|h|$ and $W=2\max|h|$, so $r=r_h$; in general $r\le r_h$ (Section~\ref{sec:physical}). $T$ does not depend on $h_0$. Define
+\[
+T^*_d(r)=\inf\{T(h): h\text{ of range }d,\ |\deg n|=1,\ r_h=r\},
+\]
+\[
+\kappa^+_d=\limsup_{r\to0}\frac{T^*_d(r)}{r},\quad\kappa^-_d=\liminf_{r\to0}\frac{T^*_d(r)}{r}.
+\]
+(The results below hold also when $r_h=r$ is replaced by $r_h\ge r$ in the definition of $T^*_d$.) Chebyshev polynomials are written $\Cheb_d$, to avoid a clash with $T$. The letters $\mu,\kappa$ without index are reserved for the parameters of the three band family of Section~\ref{sec:three}.
+
+\section{Two bands: the linear law}\label{sec:twoband}
+
+\subsection{Lower bound for every range}
+
+\begin{theorem}[lower bound]\label{thm:U}
+Let $d\ge1$ and let $h_j$ be real trigonometric polynomial maps $\Tor\to\R^3\setminus\{0\}$ of range $d$ with $|\deg n_j|=1$ and $r_j=r_{h_j}\to0$. Then
+\[
+\liminf_{j\to\infty}\frac{T_j}{r_j}\ \ge\ \frac{2}{\pi d^2}.
+\]
+Consequently $\kappa^-_d\ge2/(\pi d^2)$. Moreover, normalising $\max|h_j|=1$, along any subsequence with $T_j/r_j$ bounded, $h_j$ converges (on a subsequence) to $f\,e_\infty$ with $f\ge0$ and a unit vector $e_\infty$; a Belavin-Polyakov bubble forms at a zero $k_0$ of $f$ with $\Hess f(k_0)=a\,I$, $a>0$, and $\liminf T_j/r_j\ge1/(\pi a)\ge2/(\pi d^2)$ along it. If the whole sequence satisfies $h_j\to f\,e_\infty$ and $f$ has no zero at which the Hessian is a positive multiple of the identity, then $T_j/r_j\to\infty$.
+\end{theorem}
+
+No hypothesis on the limit field or its zero set is made. \emph{Proof sketch.} By a compactness lemma the normalised maps converge to $f\,e_\infty$. Blow up limits of the $h_j$ at shrinking scales are polynomial maps; a descent over scales, in which each new constant direction limit has strictly lower degree than the previous one, terminates after at most $\operatorname{ord}f$ steps in a blow up limit $S\,B_\mu$ with $B_\mu(\kappa)=(2\mu\kappa,|\mu\kappa|^2-1)$ the Belavin-Polyakov map and $S\ge0$ a polynomial. A Stokes and Cauchy Schwarz argument on a circle around the bubble, with the parts of the torus that re-enter a cap of the sphere with degree zero controlled by an area formula, gives $T_j\ge(\lambda_j^2/2\pi|\mu|^2)(1-o(1))$ when the bubble is aligned with the background, and $T_j/\lambda_j^2\to\infty$ otherwise. Bernstein's inequality applied twice to the third component gives $r_j\le(d^2\lambda_j^2/4|\mu|^2)(1+o(1))$, and $r_j=o(\lambda_j^2)$ when $S$ is not constant. Appendix~\ref{app:U}.
+
+\subsection{An explicit family at range one}
+
+Let
+\[
+p=\tfrac32-\tfrac12(\cos k_x+\cos k_y)-\tfrac12\cos k_x\cos k_y,
+\]
+\[
+q_b=(1-b)(\sin k_x+i\sin k_y)+b(\sin k_x\cos k_y+i\sin k_y\cos k_x),
+\]
+and $J(b)=\int_{\Tor}|\dz(q_b/p)|^2\,d^2k$. Note $p=2(1-\cos^2(k_x/2)\cos^2(k_y/2))\ge0$ with the single zero $k=0$, and $\max p=2$.
+
+\begin{proposition}[the integral; computer assisted]\label{prop:J}
+$J(b)/\pi=\tfrac{23}{40}-\tfrac{22}{15}\,b+\tfrac{32}{15}\,b^2$. The minimum is at $b=11/32$ and equals $J=31\pi/96$.
+\end{proposition}
+
+With $t=\tan(k_x/2)$, $s=\tan(k_y/2)$ the integrand becomes a rational function on $\R^2$; the $s$ integral is done by residues and the $t$ integral after a rational substitution. The computation is done in exact rational arithmetic with no numerical identification (Appendix~\ref{app:family}).
+
+\begin{theorem}[upper bound at range one]\label{thm:family}
+Let $b=11/32$, $q=q_b$ and $h_\rho=(\rho\operatorname{Re}q,\ \rho\operatorname{Im}q,\ p-\rho^2/2)$. For small $\rho>0$: $|\deg n|=1$; $\min|h_\rho|=\rho^2/2$ exactly, attained at $k=0$; $r_h(\rho)=(\rho^2/4)(1+O(\rho^2))$ is continuous in $\rho$ and takes every small value; and $T(\rho)/r_h(\rho)\to 2J/\pi=31/48$. Hence $\kappa^+_1\le31/48$.
+\end{theorem}
+
+The choice of the shift $\rho^2/2$ makes the field equal, in a disc around $k=0$, to an exact Belavin-Polyakov core up to controlled errors; outside the disc the excess density divided by $\rho^2$ converges uniformly to $(1/2\pi)|\dz(q/p)|^2$. Full proof in Appendix~\ref{app:family}. A direct numerical evaluation gives $T/r_h=0.6147,0.6337,0.6413,0.6432$ at $\rho=0.4,0.2,0.1,0.05$.
+
+\subsection{Upper bound for every range}
+
+\begin{theorem}[upper bound, range $d$]\label{thm:rangeD}
+For every $d\ge1$, $\kappa^+_d\le 31/(48d^2)$. Together with Theorem~\ref{thm:U},
+\[
+\frac{2}{\pi d^2}\ \le\ \kappa^-_d\ \le\ \kappa^+_d\ \le\ \frac{31}{48d^2},
+\]
+and the two ends differ by the factor $31\pi/96\approx1.0145$.
+\end{theorem}
+
+The family is the range one family multiplied by the positive scalar $s_d(c)+\varepsilon$ with $c=2\cos^2(k_x/2)\cos^2(k_y/2)-1$ and $s_d(c)=(1-\Cheb_d(c))/(d^2(1-c))$. A positive scalar factor changes neither $n$ nor $T$, and the factor lowers $\max|h|$ to $2/d^2+O(\rho)$, the smallest value Bernstein's inequality allows once the Hessian of the limit profile at its zero is normalised to the identity, while $\min|h|$ stays at $(1+\varepsilon)\rho^2/2$. Appendix~\ref{app:rangeD}.
+
+\subsection{Range one: the exact constant}
+
+\begin{theorem}[range one]\label{thm:K}
+For every sequence of real trigonometric polynomial maps $h_j$ of range one with $|\deg n_j|=1$ and $r_j\to0$,
+\[
+\liminf_{j\to\infty}\frac{T_j}{r_j}\ \ge\ \frac{31}{48}.
+\]
+Consequently $\lim_{r\to0}T^*_1(r)/r=31/48$; the limit exists. If $T_j/r_j\to31/48$, then every limit profile pair (after the normalisations of Appendix~\ref{app:K}) is $p_{1/2}=p$ of Theorem~\ref{thm:family} and $q=q_{11/32}+c\,p_{1/2}$ for some $c\in\C$. No symmetry is assumed. In the gauge of Appendix~\ref{app:K} one has $c=0$, so the $C_4$ and parity symmetry of the optimal profile is a conclusion; the term $c\,p_{1/2}$ is a change of frame to first order.
+\end{theorem}
+
+\emph{Proof sketch.} (1) For every range $d$ and every sequence with $r\to0$ and bounded $T/r$, the reduced bound $\liminf T/r\ge(a/\pi\ell^2)\int_{\{f>0\}}|\dz(q/f)|^2$ holds, where $f$ is the limit of the longitudinal part, $q$ the limit of the normalised transverse part, $\Hess f(k_0)=aI$ and $\ell=|\dz q(k_0)|$ at the bubble point. (2) At range one, a cubic term in the limit profile makes the reduced integral diverge, so after normalisation $f\propto p_A=(A+1)-A(\cos k_x+\cos k_y)-(1-A)\cos k_x\cos k_y$ with $A\ge0$. (3) For $A>0$ a symmetry average shows that the minimum over all admissible $q$ is attained on the one parameter family $q_b$, and $J(A,b)$ has an exact closed form (computer assisted) in terms of $\arctan\sqrt{2A-1}/\sqrt{2A-1}$ and its continuation; the bound becomes $\kappa(A)=\max(2,4A)\min_bJ(A,b)/\pi$. (4) The case $A=0$, where $f$ has a second zero, is handled separately and gives $\liminf T/r\ge1$. (5) The inequality $\kappa(A)>31/48$ for $A\ne1/2$ is certified in exact rational arithmetic on 625 cells (\texttt{cert\_kappa1.py}); $\kappa(1/2)=31/48$ follows from the rational coefficients of Proposition~\ref{prop:J}. The minimum of $\kappa$ at $A=1/2$ is a kink, with one sided derivatives $-97/840$ and $247/210$, so no monotonicity or convexity is needed. Appendix~\ref{app:K}.
+
+A human proof of the one variable inequality in step (5) is not known to us.
+
+\subsection{Large range}
+
+\begin{theorem}[large range]\label{thm:larged}
+Let $J_m$ be the minimum of $\int_{\Tor}|\dz(q/p_0)|^2$ over odd complex trigonometric polynomials $q$ of range $m$ with $\dz q(0)=1$, $\dzb q(0)=0$, where $p_0=2-(1+\cos k_x)(1+\cos k_y)/2$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $\kappa^+_d\le 2J_m/(\pi(d-m+1)^2)$ for every $1\le m\le d$;
+\item $J_m\ge1$ and $J_m\to1$ as $m\to\infty$;
+\item $\lim_{d\to\infty}d^2\kappa^+_d=\lim_{d\to\infty}d^2\kappa^-_d=2/\pi$.
+\end{enumerate}
+\end{theorem}
+
+So the lower bound of Theorem~\ref{thm:U} is asymptotically optimal as $d\to\infty$ in the sense of (c): $d^2\kappa^\pm_d\to2/\pi$. At $d=1$ the bound is not attained ($\kappa^\pm_1=31/48$, Theorem~\ref{thm:K}); for fixed $d\ge2$ it is not known whether $\kappa^-_d=2/(\pi d^2)$. The Chebyshev multiplied range one family ($m=1$, $J_1=31\pi/96$) is not the best one at large $d$. The construction approximates the doubly periodic function $2\,\overline{Z}$, $Z(z)=\zeta(z)-\bar z/4\pi$ with $\zeta$ the Weierstrass zeta function of the period lattice, by trigonometric polynomials (Appendix~\ref{app:rangeD}). Numerically $J_1=1.01447$, $J_2=1.003393$, $J_3=1.001412$, $J_5=1.000467$; with these values the bound (a) with $m=2$ improves on $31/(48d^2)$ only for $d\ge183$. At small and moderate $d$ the best proved upper bound is $31/(48d^2)$.
+
+\subsection{Other lattices and hopping sets}
+
+\begin{theorem}[general lattice]\label{thm:Uprime}
+Let $\Lambda\subset\R^2$ be a lattice with cell area $A_{\rm cell}$ and dual lattice $\Lambda^*$, $\mathrm{BZ}=\R^2/2\pi\Lambda^*$, $S\subset\Lambda$ a finite hopping set with $-S=S\ni0$, and $h(k)=\sum_{R\in S}c_Re^{ik\cdot R}$ with $c_{-R}=\overline{c_R}\in\C^3$ (two orbitals at the same position). Here $T=(1/8\pi)\int_{\mathrm{BZ}}|\nabla_kn|^2\,d^2k-1$ with the Euclidean metric in $k$ and $r_h=\min|h|/\max|h|$. Let $a^*(S)$ be the largest $a\ge0$ such that some real $f$ with Fourier support in $S$ satisfies $0\le f\le1$, $f(0)=0$, $\Hess f(0)=aI$. Then along every sequence $h_j$ of such maps with $|\deg n_j|=1$ and $r_j=r_{h_j}\to0$,
+\[
+\liminf\frac{T_j}{r_j}\ \ge\ \frac{A_{\rm cell}}{\pi\,a^*(S)},
+\]
+with $T_j/r_j\to\infty$ if $a^*(S)=0$.
+\end{theorem}
+
+For the square box of range $d$, $a^*=d^2/2$ and the bound is $2/(\pi d^2)$. For nearest neighbour hopping only, $a^*=1/4$ on the square lattice (bound $4/\pi$) and $a^*=1/3$ on the triangular lattice (bound $3\sqrt3/(2\pi)\approx0.8270$); these two values are exact. Other values of $a^*$ come from a linear program on a grid and are numerical. The numerically identified slopes of the reduced problem are $5/3$ for the square lattice with nearest neighbours only (the Qi Wu Zhang class \cite{QiWuZhang}) and $5/6$ for the triangular lattice with nearest neighbours; these are numerical identifications, not proved values.
+
+\subsection{Numerical observations}
+The following are numerical and not part of any proof.
+\begin{enumerate}[label=(\alph*)]
+\item At range one the free optimisation curve has $T/r$ decreasing in $r$ (about $0.417$ at $r\approx0.94$). At small $r$ the stored optimiser values (for example $0.643$ at $r=0.0045$) are upper bounds for $T^*_1$ stuck at a profile with $A\approx0.4534$ instead of $A=1/2$; the explicit $A=1/2$ family is about one percent lower at the same $r$ (for example $T/r=0.6369$ at $r=0.0045$).
+\item In the explicit range one family with $b=11/32$ and shift $\rho^2/2$ fixed (an upper bound for $T^*_1$, not $T^*_1$ itself), $31/48-T/r\approx0.0121$, $0.0042$, $0.0014$, $0.0004$ at $r\approx0.0101$, $0.0025$, $0.00063$, $0.00016$: in this family $T/r$ approaches $31/48$ from below, at a rate between $r^{0.75}$ and $r^{0.9}$; a form $r\log(1/r)$ is not excluded. That $T^*_1(r)/r$ itself approaches the limit from below is numerical only.
+\item At range two a free optimisation started from the Chebyshev family, extrapolated to $r\to0$, gives $0.1614$ to $0.1617$, consistent with $31/192\approx0.16146$. At finite $r$ it finds models $0.5$ to $2$ percent better than the family.
+\end{enumerate}
+
+\section{Physical reading}\label{sec:physical}
+
+Throughout, $D$ is the single particle direct gap of the band; nothing here concerns many body gaps. For a two band model $H=h_0(k)\,1+h(k)\cdot\sigma$ with any identity term $h_0$ and a positive gap, the eigenvalues are $h_0\pm|h|$, so $D\le2\min|h|$ and $W\ge2\max|h|$: $D/W\le r_h$. $T$ does not depend on $h_0$. With $T^*_d$ defined under the constraint $r_h\ge r$ (which makes it nondecreasing in $r$), Theorem~\ref{thm:U} gives, along any sequence of two band models with $D/W\to0$,
+\[
+T\ \ge\ \Bigl(\frac{2}{\pi d^2}-o(1)\Bigr)\,\frac{D}{W}.
+\]
+(On a subsequence either $r_h\to0$, and then the bound follows from Theorem~\ref{thm:U} and $r_h\ge D/W$, or $r_h\ge c>0$, and then $T$ is bounded below by a positive constant.) Read the other way: a nearly ideal two band Chern band of range $d$ has a direct gap of at most about $(\pi d^2/2)\,T$ times the total width of the two bands. Also $\max|h|\le\sum_{R}|c_R|$, the sum of the hopping amplitudes. On other lattices the constant is $A_{\rm cell}/(\pi a^*(S))$ (Theorem~\ref{thm:Uprime}).
+
+The statement bounds the gap relative to the total width $W$. It does not bound the flatness of a single band (the gap divided by the width of that band): the identity term $h_0$ can flatten one band without changing $T$.
+
+For $N$ bands the analogous statement is quadratic: $T\ge2c_Nr^2/d^2$ for every isolated band (Corollary~\ref{cor:R2}). For extremal bands this cannot be attained in order: they obey the linear law $T\ge c(N,d)\,r$ (Theorem~\ref{conj:linear}), so a nearly ideal extremal band of any $N$ band model has, as for two bands, a gap of at most order $T$ times the total width, with a constant that is not explicit. For the middle band of a three band model it is attained in order (Theorem~\ref{thm:three}): there a nearly ideal band can have a gap of order $\sqrt T$ times the total width, far above the two band value of order $T$. Numerically, for the explicit family at $(\mu,\kappa)=(0.3,4)$, which has nearest neighbour hopping only, $T/r=0.095$ at $r=0.0058$; for two bands the asymptotic lower bound on $T/r$ is $4/\pi\approx1.27$ with nearest neighbour hopping only and $2/\pi\approx0.64$ for the range one box. The crossover is near $r\approx0.04$, and for larger $r$ this family is worse than two bands (for example $T\approx0.16$ at $r=0.1$).
+
+In the same three band family the middle band can be made flat: $H'=H+m(k)\,1$ has the same eigenvectors, so the same $T$, $C$ and direct gap, and the same hopping range, while the width of its middle band is at most $C_w\rho^2$ and its indirect gap is $\rho-w(\rho)$ (Theorem~\ref{thm:three}(d)). So the middle band becomes both flat and nearly ideal as $\rho\to0$. The price is that the gap becomes small compared with the hopping scale.
+
+\section{$N$ bands}\label{sec:nband}
+
+\subsection{A quadratic lower bound for every band}
+
+\begin{theorem}[rigidity]\label{thm:R}
+For every $N\ge2$ there is $c_N>0$ such that every smooth map $P:\Tor\to\CP^{N-1}$ with $|C|=1$ satisfies
+\[
+T\ \ge\ c_N\,\lambda_\pi(P)^2 .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:R2}
+Every smooth $P:\Tor\to\CP^{N-1}$ with $|C|=1$ satisfies $T\ge c_N/\Lambda^2$. Every isolated band with $|C|=1$ of an $N$ band model of range $d$ with orbitals at the same position satisfies
+\[
+T\ \ge\ \frac{2c_N}{d^2}\,r^2 .
+\]
+\end{corollary}
+
+The first statement follows from $\lambda_\pi\ge1/\Lambda$, the second from the gradient bound $\Lambda^2\le d^2/(2r^2)$, which is first order perturbation theory together with Bernstein's inequality $\|\partial^\alpha H\|\le d^{|\alpha|}W/2$ (Appendix~\ref{app:nband}). The constant $c_N$ comes from a compactness argument at fixed $N$; it is not computed, and we do not claim it can be taken independent of $N$. A bound with a constant independent of $N$, at the price of a logarithm and without H\'elein's theorem, is:
+
+\begin{proposition}[logarithmic bound]\label{prop:logbound}
+There is an absolute constant $c_0>0$ such that every smooth $P:\Tor\to\CP^{N-1}$ with $|C|=1$ satisfies $T\ge c_0/(\Lambda^2\log(2\pi e\Lambda^2))$. Hence every isolated band with $|C|=1$ of an $N$ band model of range $d$ satisfies
+\[
+T\ \ge\ \frac{2c_0\,r^2}{d^2\log(\pi e d^2/r^2)} .
+\]
+The constant $c_0$ is not computed.
+\end{proposition}
+
+It comes from the exact inequality $T\ge\lambda_0/\Lambda^2$, where, after the reflection $k_y\mapsto-k_y$ to $C=1$, $\lambda_0$ is the bottom of the spectrum of $\tfrac14(-\Delta_A+F)$, the magnetic Schr\"odinger operator of the Berry connection with the Berry curvature as potential, and a Sobolev bound: with $\mathcal L=\log(2\pi e\Lambda^2)$, $\lambda_0\ge c_2/\mathcal L$ whenever $T\mathcal L^2\le c_1$. In the complementary case $T>c_1/\mathcal L^2$ gives the bound directly.
+
+\emph{Proof sketch of Theorem~\ref{thm:R}.} Rescale a sequence with $T_j/\lambda_\pi^2\to0$ at the scale $\lambda_\pi$. The rescaled maps converge weakly in $H^1$; since $\int e_z\to0$, the limit satisfies the weak harmonic map equation and is smooth by H\'elein's theorem, hence a degree one rational curve $[\hat a+\bar\kappa\hat b]$. That no energy is lost below the threshold $2\pi$ follows from the fact that the curvature flux through a disc is fixed modulo $2\pi$ by the boundary values. Uniform convergence on one well chosen circle, a signed count of preimages inside it by the argument principle and the area formula, and a projection to a generic $\CP^1$ then give a Stokes inequality of the type used for Theorem~\ref{thm:U}. Features of small energy at scales below $\lambda_\pi$ inside the disc are never examined; outside the disc they form degree zero pieces whose contribution is absorbed. Appendix~\ref{app:nband}.
+
+The statement that the excess of a degree one map of the torus is at least a constant times the square of the bubble scale is known \cite{RupflinWoodward} (Theorem~1.1 there, for every degree one map, with a constant that is not explicit and by a different method, a flow and a {\L}ojasiewicz inequality; our literature notes on this paper come from a partial reading). Theorem~\ref{thm:R} is a statement of this type for maps into $\CP^{N-1}$; combined with the hopping range and the gap ratio it gives Corollary~\ref{cor:R2}.
+
+\begin{theorem}[asymptotic lower bound]\label{thm:S}
+Let $N\ge2$ and let $P_j:\Tor\to\CP^{N-1}$ be smooth with $|C|=1$ and $T_j\to0$. Then
+\[
+\liminf_j\frac{T_j}{\lambda_\pi(P_j)^2}\ge\frac{1}{2\pi},\qquad\liminf_jT_j\,\Lambda_j^2\ge\frac1\pi .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:S1}
+Fix $N\ge2$, $d\ge1$. For every $\varepsilon>0$ there is $r_\varepsilon(N,d)>0$ such that every isolated band with $|C|=1$ of an $N$ band model of range $d$ with orbitals at the same position and $r\le r_\varepsilon$ satisfies $T\ge(2/(\pi d^2)-\varepsilon)\,r^2$. In particular $\liminf_{r\to0}T/r^2\ge2/(\pi d^2)$.
+\end{corollary}
+
+The constant $2/(\pi d^2)$ in Corollary~\ref{cor:S1} is an asymptotic lower bound. That it is attained in the limit is not proved. The best proved family has $T/r^2\to16.314$ (Theorem~\ref{thm:three}, at $(\mu,\kappa)=(0.3,4)$), and the best numerical value we have is $T/r^2=4.07$ at the single value $r=0.02205$ (Section~\ref{sec:three}), both far above $2/\pi$. For $N=2$ the constant $1/(2\pi)$ is the one obtained for the two band bubble in the proof of Theorem~\ref{thm:U}. The leading coefficient of the energy expansion for a known family of bubbles on the flat torus is in \cite{Sharp,Roberts} (Section~\ref{sec:related}); we have not checked whether that family attains $1/(2\pi)$ in the sense of Theorem~\ref{thm:S}. Our own numerical bubble family (a two band map, not a band of a model with fixed $r$) gives $T/\lambda_\pi^2\approx0.208$, $1.31$ times $1/(2\pi)$.
+
+\begin{corollary}[extremal bands]\label{cor:R3}
+For the lowest or highest band, isolated with $|C|=1$, of $N$ band models of range $d$: for every $M$ there is $r_M(N,d)>0$ such that $r\le r_M$ implies $T\ge M r^2$. That is, $T/r^2\to\infty$ uniformly as $r\to0$.
+\end{corollary}
+
+Its proof combines the first statement of Corollary~\ref{cor:R2}, $T\ge c_N/\Lambda^2$, with the following statement, which does not itself use H\'elein's theorem.
+
+\begin{theorem}[extremal bands have no bubble at the gap scale]\label{thm:D}
+Fix $N\ge2$, $d\ge1$. For every $\varepsilon>0$ there is $\delta(\varepsilon,N,d)>0$ such that every extremal isolated band with $|C|=1$ of an $N$ band model of range $d$ with $T\le\delta$ satisfies $r\Lambda\le\varepsilon$.
+\end{theorem}
+
+\emph{Proof sketch.} If not, a rescaling at the scale $1/\Lambda$ converges, with all derivatives bounded, to the lowest eigenline of an affine Hermitian pencil $A+xB_1+yB_2$ that is gapped and holomorphic (after compressing away the diverging levels). For a holomorphic eigenline of an affine pencil, the eigenvalue is affine; for the lowest eigenvalue $L-E$ is then positive semidefinite on the whole plane, hence $B_1,B_2$ are multiples of the identity and the eigenline is constant. For a middle eigenvalue the last step fails, and the pencil $[[0,0,-\bar q],[0,0,\rho],[-q,\rho,0]]$, $q=x+iy$, has the holomorphic middle eigenline $(\rho,q,0)$ with gap $\rho$. For $N=3$ it follows that an eigenvalue of an affine pencil that is simple on the whole plane, with an eigenline that is holomorphic and not constant on some open set, is the middle one: being simple, it keeps its index, and the argument above excludes the lowest and the highest. Simplicity is needed, since for the zero pencil every line is an eigenline. Appendix~\ref{app:nband}.
+
+\subsection{Ideality against uniform Berry curvature}\label{sec:uncertainty}
+
+For a band with $|C|=1$ on the Brillouin zone $[0,2\pi)^2$, with $\int_{\Tor}F\,d^2k=2\pi C$, the mean of $F$ is $C/(2\pi)$ and the relative variance is
+\[
+\sigma_F^2=\frac{\langle F^2\rangle}{\langle F\rangle^2}-1=\int_{\Tor}F^2\,d^2k-1 ,
+\]
+where $\langle f\rangle=(4\pi^2)^{-1}\int_{\Tor}f\,d^2k$ is the mean over the Brillouin zone. $\sigma_F=0$ means uniform curvature.
+
+\begin{theorem}[ideality against uniform curvature]\label{thm:V}
+Let $N\ge2$ and let $P:\Tor\to\CP^{N-1}$ be smooth with $|C|=1$ (for example the projector of an isolated band of an $N$ orbital model whose Bloch projector is smooth and periodic in $k$; no condition on the hopping range or on the gap).
+\begin{enumerate}[label=(\alph*)]
+\item $T\,(1+\sigma_F^2)\ge c'_N:=\min(1/4,\ \pi c_N/4)>0$, with $c_N$ the constant of Theorem~\ref{thm:R}.
+\item Along every sequence $P_j$ with $T_j\to0$, $\liminf_jT_j\,(1+\sigma_{F,j}^2)\ge2/3$. Equivalently, for every $\varepsilon>0$ there is $T_\varepsilon(N)>0$ such that $T\le T_\varepsilon$ implies $\sigma_F^2\ge(2/3-\varepsilon)/T-1$.
+\end{enumerate}
+\end{theorem}
+
+So at a fixed number of orbitals a band cannot be both nearly ideal and nearly uniform: as $T\to0$ the curvature must concentrate, with $\sigma_F^2$ at least of order $1/T$. Part (a) uses only Theorem~\ref{thm:R}; part (b) uses Theorem~\ref{thm:S}, hence, for $N\ge3$, also the selection step of its proof (Appendix~\ref{app:nband}). Both rest on H\'elein's theorem. The constant $c'_N$ is not computed, and we do not know how it depends on $N$.
+
+\emph{Proof sketch.} Assume $C=1$; then $F=\tr g-4e_z$ and $T=(2/\pi)\int e_z$. (a) If $T\ge1/4$, Cauchy Schwarz gives $\int F^2\ge(\int F)^2/4\pi^2=1$. If $T<1/4$, a disc $D$ of radius $\lambda_\pi$ with $\int_D\tr g=\pi$ has $\int_DF\ge\pi-2\pi T\ge\pi/2$, so $\int F^2\ge\pi/(4\lambda_\pi^2)$, and $\lambda_\pi^2\le T/c_N$. (b) After rescaling at the scale $\lambda_\pi$, the curvature measures converge vaguely to the density $2(1+|\kappa|^2)^{-2}$ of a degree one bubble, because $\tr g$ does (Proposition~5 of the source) and $\int e_z\to0$. Weak $L^2$ compactness on discs and lower semicontinuity give $\liminf\lambda_\pi^2\int F^2\ge\int_{\R^2}4(1+|\kappa|^2)^{-4}d^2\kappa=4\pi/3$. Theorem~\ref{thm:S} gives $\liminf T/\lambda_\pi^2\ge1/(2\pi)$, and the product is $2/3$. Appendix~\ref{app:V}.
+
+The constant $2/3$ is the product of two asymptotic lower bounds. Whether it is approached along some sequence is not known. Numerically, along the explicit range one family of Theorem~\ref{thm:family}, $T\int F^2=1.032$, $0.733$, $0.678$, $0.666$, $0.666$, $0.669$, $0.673$, $0.675$ at $\rho=1.4$, $1$, $0.7$, $0.5$, $0.3$, $0.2$, $0.1$, $0.05$ (grid sums), consistent with a limit near $0.676$; the value $(2/3)(31\pi/96)=0.676$ suggests itself but is not proved. At finite $T$ the product does fall below $2/3$: an L-BFGS minimisation of $T\int F^2$ over all two orbital range one models converged to a local minimum $T\int F^2=0.6059$ at $T=0.0932$, $r=0.135$, with the same value on grids $384$ and $768$ (numerical; \texttt{uncertainty\_opt.py}). So $2/3$ is not a bound for all $T$, and the infimum of the product over two orbital range one models is at most about $0.606$. According to the session lead, a three orbital search started from that optimum returned to the same value; we found no output file for that run. Whether $2/3$ is approached as $T\to0$ is open; the explicit family is within about $1.5$ percent of it. For the middle band of the three band family of Section~\ref{sec:three}, $T\int F^2$ is between $1.56$ and $1.9$ for $\rho$ between $0.1$ and $1$ (coarser grid). Combined with Corollary~\ref{cor:R2}, Theorem~\ref{thm:V} gives no new bound on $T$ in terms of $r$; what it adds is that a small $T$ is paid for by concentration of the curvature.
+
+\subsection{The three band family}\label{sec:three}
+
+Let $\mu>0$, $\kappa>1$, $\rho>0$, $q=\sin k_x+i\sin k_y$, $m=\mu(2-\cos k_x-\cos k_y)$ and
+\[
+H(k)=\begin{pmatrix} m & 0 & -\bar q\\ 0 & -m & \rho\\ -q & \rho & -\kappa m\end{pmatrix}.
+\]
+Three orbitals at the same position, nearest neighbour hopping only. Put
+\[
+c_\kappa=\frac{1+\sqrt{1+8/(\kappa-1)}}{4},\qquad\rho_1=\frac{2\mu}{(\kappa+3)\mu^2+c_\kappa},\qquad D_0(k)=|q|^2+2(\kappa-1)m^2,
+\]
+and let $W_0$ be the total width at $\rho=0$.
+
+\begin{theorem}[three band family]\label{thm:three}
+\begin{enumerate}[label=(\alph*)]
+\item For every $0<\rho\le\rho_1$ the middle band is isolated, its gap is $D=\rho$ exactly, attained at $k=0$ and nowhere else, its Chern number satisfies $|C|=1$, and $|W(\rho)-W_0|\le2\rho$ with $W_0\ge4(\kappa+1)\mu$.
+\item As $\rho\to0$,
+\[
+\frac{T(\rho)}{\rho^2}\ \to\ c(\mu,\kappa)=\frac{2}{\pi}\int_{\Tor}\bigl(|\dzb a|^2+|\dzb b|^2\bigr)\,d^2k+\frac{\mu^2}{6},\qquad a=\frac{\bar q}{D_0},\quad b=\frac{2m}{D_0},
+\]
+and the integral converges. This is an exact limit, not only an upper bound.
+\item $T/r^2\to c(\mu,\kappa)W_0^2$, and there are $r_0>0$, $C_1<\infty$ such that every $r\in(0,r_0]$ is the gap ratio of a member of the family with $T\le C_1r^2$.
+\item (Flat band.) $H'=H+m\,1$ has the same eigenprojectors, $T$, $C$ and direct gaps, and nearest neighbour hopping only. For $0<\rho\le\rho_1$ the width $w(\rho)$ of its middle band satisfies $w(\rho)\le C_w\rho^2$ with $C_w\le\max(3\mu/2,\,4.2/((\kappa-1)\mu))$, and $w(\rho)/\rho^2\to\sup_{k\ne0}2m/D_0\in[\mu,C_w]$. The lower indirect gap is exactly $\rho$ and the upper indirect gap is exactly $\rho-w(\rho)$.
+\end{enumerate}
+\end{theorem}
+
+\emph{Proof sketch.} The characteristic polynomial factorises as $\det(E-H)=-(E+m)N_E+\rho^2(m-E)$ with $N_E=|q|^2+(m-E)(E+\kappa m)$. Cauchy interlacing and three sign evaluations of this polynomial give the exact gap and isolation. The vector $V=(\rho\bar q,N_{E_2},\rho(m-E_2))$ is an eigenvector of the middle band that vanishes only at $k=0$, where its first component winds once; a zero count gives $|C|=1$. For the limit, first order perturbation theory gives the far field density $\rho^2(|\dzb a|^2+|\dzb b|^2)$, and one pointwise inequality, uniform in $\rho$, compares the excess density on a fixed disc with the core profile $\mu^2\rho^6|k|^4/(\rho^2+|k|^2)^5$, whose integral gives $\mu^2/6$. Appendix~\ref{app:three}.
+
+Values (numerical evaluation of the proved constant): $c(0.3,4)=0.4511653$, $W_0=6.01335$, $c\,W_0^2=16.314$; $c(1,2)=0.7267256$, $W_0=12$, $c\,W_0^2=104.65$. The value $16.3$ is the smallest $cW_0^2$ found in a scan over the two parameters $(\mu,\kappa)$; the forms of $q$ and $m$ were not varied. Numerically $c-T/\rho^2\approx\rho^2(A\log(1/\rho)+B)$; the rate is not proved.
+
+A free numerical optimisation of the middle band of three band models of range one (box hopping, 81 parameters), started from this family, reached $T=1.98\times10^{-3}$ at $r=0.02205$, that is $T/r=0.090$ and $T/r^2=4.07$, with $|C|=1$, after three stages of $3000$, $5000$ and $8000$ steps. The run had not converged. This is a value at one $r$, not a limit.
+
+\begin{corollary}[exponent two for three orbitals]\label{cor:three}
+For $r\in(0,1]$ let $T_3(r)$ be the infimum of $T$ over isolated bands with $|C|=1$ and $D/W=r$ of three band models with orbitals at the same position and nearest neighbour hopping. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $T_3(r)\ge2c_3\,r^2$ for every $r\in(0,1]$, with $c_3>0$ the constant of Theorem~\ref{thm:R} for $N=3$ (not computed);
+\item for every fixed admissible $(\mu,\kappa)$ there are $r_0>0$ and $C_1<\infty$, depending on $(\mu,\kappa)$, such that $T_3(r)\le C_1\,r^2$ for every $r\in(0,r_0]$, and the bound is realised by middle bands of the family of Theorem~\ref{thm:three}.
+\end{enumerate}
+In particular $2c_3r^2\le T_3(r)\le C_1r^2$ on $(0,r_0]$.
+\end{corollary}
+
+\emph{Proof and dependencies.} (a) Nearest neighbour hopping is contained in range $d=1$ (box), so Corollary~\ref{cor:R2} with $N=3$, $d=1$ applies to every band in the class. It rests on Theorem~\ref{thm:R} (hence on H\'elein's theorem, but not on the selection step of Theorem~\ref{thm:S}), Lemma~\ref{lem:lambdapi} and the gradient bound, Lemma~\ref{lem:gradient}. (b) is Theorem~\ref{thm:three}(c): for every $r\le r_0$ there is $\rho$ with $D/W=r$ exactly and $T\le C_1r^2$. It uses only Theorem~\ref{thm:three}(a) to (c), whose proofs do not cite H\'elein's theorem. The two source statements are combined here; the source file of the three band family states the lower bound only with a logarithm (Proposition~\ref{prop:logbound}), and without the logarithm only in the class of bands with a bubble at the gap scale. Without H\'elein's theorem, (a) holds with $2c_3r^2$ replaced by $2c_0r^2/\log(\pi e/r^2)$. For two bands the corresponding exponent is $1$.
+
+\subsection{Extremal bands and the linear law}\label{sec:extremal}
+
+\begin{theorem}[linear law for extremal bands]\label{conj:linear}
+For every $N\ge2$ and $d\ge1$ there is $c(N,d)>0$ such that every lowest or highest isolated band with $|C|=1$ of an $N$ band model of range $d$ with orbitals at the same position satisfies $T\ge c(N,d)\,D/W$.
+\end{theorem}
+
+For $N=2$ this is contained in Theorem~\ref{thm:U} with Corollary U1 of its source (and in Theorem~\ref{thm:E}). For $N\ge3$ it was an open question in the source files (stated there as a conjecture), and it is now Corollary~Q1 of \texttt{proof\_Q.md}: Theorem~\ref{thm:Fprime} below reduces it to the rigidity estimate (Q), and Theorem~\ref{thm:Q} proves (Q). The constant is $c=\min(\delta_Q,1/(2\cdot10^4C_Q),1/(43648\,C_Q+36d^2/c_N))$ with $C_Q=2.4\times10^{18}$, $c_N$ of Theorem~\ref{thm:R} and $\delta_Q(N)$ from a compactness argument; neither $c_N$ nor $\delta_Q$ is explicit, so $c(N,d)$ is not explicit. Status: the proof of Theorem~\ref{thm:Q} was written by an AI agent, read line by line by the session lead, and refereed by two models (Codex and Neon), which found no fatal error and the same fixable gap, patched in the source and in Appendix~\ref{app:Q}; the second report (Neon) is applied in this paper only. No human expert has read it. The proof cites H\'elein's theorem through Proposition~5 and Theorem~R of the rigidity file.
+
+Together with Corollary~\ref{cor:R2} this separates the two kinds of band: extremal bands obey a linear law in $D/W$ for every $N$, while a middle band of a three band model can have $T$ of order $(D/W)^2$ (Theorem~\ref{thm:three}). An argument that uses only the local germ of the band at the bubble cannot give Theorem~\ref{conj:linear}: an explicit affine pencil (the formula is proved, the accompanying table is numerical) has a lowest band bubble of size $\lambda$ with gap $D$ such that $D/(W\lambda)\to0$ as slowly as one likes, so every exponent between $1$ and $2$ in $D\sim\lambda^p$ is consistent with what happens near the bubble. The proof of (Q) is global: it uses a test function that is periodic on the torus.
+
+\begin{theorem}[linear law with a separated partner]\label{thm:E}
+Fix $N\ge2$, $d\ge1$, $m\in\{2,\dots,N\}$, $\eta\in(0,1]$. Consider lowest isolated bands with $|C|=1$ of $N$ band models of range $d$ (for the highest band apply this to $-H$) such that for all $k$
+\begin{enumerate}[label=(\roman*)]
+\item $E_m(k)-E_2(k)\le D/8$ (void if $m=2$), and
+\item $E_{m+1}(k)-E_m(k)\ge\eta W$ (void if $m=N$).
+\end{enumerate}
+Then there is $c=c(N,d,m,\eta)>0$ with $T\ge c\,r$ on this class. Moreover, along every sequence in the class with $r\to0$, $\liminf T/r$ is at least $1/(2\pi d^2(1+\eta^{-2}))$ if $m=2<N$; $3/(8\pi d^2(1+\eta^{-2}))$ if $3\le m<N$; $3/(8\pi d^2)$ if $m=N\ge3$; and $1/(2\pi d^2)$ if $m=N=2$.
+\end{theorem}
+
+In particular the linear law holds for the lowest band whenever bands $1$ and $2$ together are separated from band $3$ by a fixed fraction of $W$. For $N=2$ the theorem reproduces the linear law with a constant four times weaker than Theorem~\ref{thm:U}.
+
+The proof rests on an elementary inequality for the lowest band (Lemma~\ref{lem:G}, Appendix~\ref{app:extremal}): for a unit vector $e$, $t(k)=|\langle e,\psi_1(k)\rangle|^2$, a disc $D_\rho(c_0)$ and a point $c$ in it with $t(c)<\min_{\partial D_\rho}t$ and $\min_{\partial D_\rho}t\ge1/2$,
+\[
+D\,\bigl(\min_{\partial D_\rho}t-t(c)\bigr)\ \le\ \max_{\partial D_\rho}\langle e,(H-E_2)_+e\rangle+\frac{d^2W\rho^2}{2}.
+\]
+It uses Ky Fan's principle, Bernstein's inequality and a minimum principle, and is false for middle bands. The term $\langle e,(H-E_2)_+e\rangle$ is the admixture of higher bands weighted by their energy above band $2$; it vanishes for two bands.
+
+The next result is an earlier reduction, kept for the record; Theorem~\ref{conj:linear} does not use it.
+
+\begin{theorem}[earlier reduction to an admixture estimate, superseded]\label{thm:F}
+Suppose the following admixture estimate (M) holds for given $N,d$: there are $\delta_M>0$ and $C_M<\infty$ such that every lowest isolated band with $|C|=1$ and $T\le\delta_M$ admits a unit vector $e$, a disc $D_\rho(c_0)$ with $\rho\le3\lambda_\pi$ and a point $c\in D_\rho(c_0)$ with
+\[
+t(c)\le\tfrac14,\qquad\min_{\partial D_\rho(c_0)}t\ge\tfrac34,\qquad\max_{\partial D_\rho(c_0)}\langle e,(H-E_2)_+e\rangle\le C_M\,W\,T .
+\]
+If (M) holds for the lowest bands of $H$ and of $-H$, then every extremal isolated band with $|C|=1$ satisfies $T\ge c\,r$ with $c=\min(\delta_M,1/(2C_M+9d^2/c_N))$, $c_N$ from Theorem~\ref{thm:R}. If the weaker estimate with $C_MWT^q$, $q\in(1/2,1]$, holds, then $T\ge c_q\,r^{1/q}$ with $c_q=\min(\delta'_M,(2C_M+9d^2/c_N)^{-1/q})$, $\delta'_M=\min(\delta_M,1)$.
+\end{theorem}
+
+The first two conditions in (M) can always be met when $T$ is small. The content of (M) is the third; it was not proved, nor its version with $T^q$ for any $q>0$. Whether (M) itself holds is still open; it is no longer needed.
+
+The reduction that is used replaces (M), which mixes the map with the spectrum of $H$, by a statement about maps only. A \emph{line map} is $L(k)=$ the projector onto $a+\overline{(k_x+ik_y-z_0)}\,b$, with $a,b\in\C^N$ independent; its plane is $\Pi_L=\operatorname{span}(a,b)$. Matrix norms below are Hilbert Schmidt norms for $P-L$ and operator norms for $H$ and its derivatives.
+
+\begin{quote}
+\textbf{(Q)} ($L^2$ rigidity at the bubble scale; proved as Theorem~\ref{thm:Q}). For given $N$ there are $\delta_Q>0$ and $0<C_Q<\infty$ such that for every smooth $P:\Tor\to\CP^{N-1}$ with $C=1$ (a band with $C=-1$ is first reflected by $k_y\mapsto-k_y$, which changes none of $T$, $D$, $W$, $d$, $\lambda_\pi$) and $T\le\delta_Q$, with $\lambda=\lambda_\pi(P)$ and $c^*$ any point with $\int_{D_\lambda(c^*)}\tr g=\pi$, there is a line map $L$ with
+\begin{enumerate}[label=(Q\arabic*)]
+\item $\int_{D_{3.2\lambda}(c^*)}\|P-L\|^2\,d^2k\le C_Q\,\lambda^2\,T$, and
+\item in the orthonormal basis $(\hat a,\hat b)$ of $\Pi_L$ for which $L=[s\lambda\hat a+\overline{(z-z_L)}\,\hat b]$ with $s>0$: $|z_L-c^*|\le\lambda/8$ and $7/8\le s\le8/7$.
+\end{enumerate}
+\end{quote}
+
+\begin{theorem}[reduction to (Q)]\label{thm:Fprime}
+If (Q) holds for $N$, then every extremal isolated band with $|C|=1$ of an $N$ band model of range $d$ with orbitals at the same position satisfies $T\ge c\,r$ with
+\[
+c=\min\Bigl(\delta_Q,\ \frac{1}{2\cdot10^4\,C_Q},\ \frac{1}{43648\,C_Q+36d^2/c_N}\Bigr),
+\]
+$c_N$ from Theorem~\ref{thm:R}. The numbers are not optimised.
+\end{theorem}
+
+The proof uses both (Q1) and (Q2) and does not use (M). The new ingredient is the real trigonometric polynomial $u(k)=(\langle\hat b,H(k)\hat b\rangle-\langle\hat a,H(k)\hat a\rangle)/2$, with $|\Delta u|\le d^2W$. A pointwise lemma (Lemma~\ref{lem:Q1}) shows: if the lowest eigenvector lies in $\Pi_L$ up to an out of plane part of size $\delta$, then $u\le3W\delta^2$ where the band is close to $\hat b$ and $u\ge D/8-5W\delta^2$ where it is close to $\hat a$, with no threshold in terms of the gap. Averaging the mean value inequality for $u$ over centres in $D_{\lambda/8}(c^*)$ and circles of radius $2.85\lambda$, and estimating the set where $\|P-L\|\ge1/16$ by (Q1), gives $r\le(43648\,C_Q+36d^2/c_N)\,T$. For two bands $u$ is the third component of $h$ and this is the Bernstein step of Theorem~\ref{thm:U}. Appendix~\ref{app:Fprime}.
+
+Two referees (Codex and Neon) found Lemma~\ref{lem:Q1} and Theorem~\ref{thm:Fprime} correct under (Q), with no fatal finding. The source also states that (Q) with $\lambda^2T^q$, $q\in(1/2,1]$, gives $T\ge c\,r^{1/q}$ by the same proof, with the threshold $\min(\delta_Q,1,(2\cdot10^4C_Q)^{-1/q})$; with Theorem~\ref{thm:Q} this variant is not needed.
+
+\begin{theorem}[$L^2$ rigidity at the bubble scale]\label{thm:Q}
+For every $N\ge2$ the estimate (Q) holds with $C_Q=2.4\times10^{18}$, a number independent of $N$, and some $\delta_Q(N)>0$. The disc $D_{3.2\lambda}(c^*)$ is embedded in $\Tor$ when $T\le\delta_Q$, and (Q1), (Q2) hold for one and the same line map.
+\end{theorem}
+
+$\delta_Q(N)$ comes from a compactness argument at fixed $N$ and is not explicit; whether it can be taken independent of $N$ is not known. The number $2.4\times10^{18}$ is not optimised; the referee recomputed the final coefficient as at most $2.330\times10^{18}$. The exponent $1/2$ cannot be improved: a conic core $[1:\bar\kappa:\varepsilon\bar\kappa^2]$ cut off on a fixed rescaled annulus has $L^2$ distance of order $\varepsilon$ from lines and $T$ of order $\varepsilon^2+\lambda^2$ (a computation in the review records of the reduction file, not rechecked by the author of \texttt{proof\_Q.md}). Such a conic is antiholomorphic on every disc, so no local argument can exclude it; what bounds its coefficient by $T^{1/2}$ is global.
+
+\emph{Proof sketch.} The new tool is a weighted flux identity (Lemma~\ref{lem:QA}). For a unit vector $e$, $t=|\langle e,\psi\rangle|^2$, the chart $y=\psi/\langle e,\psi\rangle-e$ and a cut off $\theta(t)$ that rises from $0$ to $1$ on $[\tau_1,\tau_2]$,
+\[
+\int_\Omega(1-\theta(t))F+2\int_\Omega\theta'(t)\,t^3|\langle y,\dzb y\rangle|^2=\delta_\Omega(P,e)+2\int_\Omega\theta'(t)\,t^3|\langle y,\dz y\rangle|^2 ,
+\]
+where the defect $\delta_\Omega$ lies in $2\pi\Z$ for the regions used (discs, the torus, complements of discs) and $t^3|\langle y,\dz y\rangle|^2\le e_z$. Where the defect vanishes, this bounds by the excess alone both the flux of every excursion of the map away from $[e]$ and the antiholomorphic derivative of $t$ in the transition layer. (a) Interior: the truncated chart $V=\theta(t)\psi/\langle\hat a,\psi\rangle$ on the bubble disc has $\|\dz V\|_{L^2}^2\le K\int e_z$; a Cauchy transform splits $V=h+S$ with $h$ antiholomorphic and $\|S\|_{L^2}^2\lesssim T$, so $P$ is within $T^{1/2}$ of the antiholomorphic curve $[h]$ in $L^2$. This step does not exclude the conic. (b) Exterior: the chart around the value at infinity of the bubble is one smooth function on the whole torus outside the bubble disc, with $\|\dz V^b\|_{L^2}^2\lesssim T$ there. Pairing it with the periodic antiholomorphic functions $\overline{\zeta(z-a)-\zeta(z)}$, $\zeta$ the Weierstrass zeta function of $2\pi\Z+2\pi i\Z$, evaluates the regular part of the curve at $a$ and shows that it is constant up to $C\,T^{1/2}$; Theorem~\ref{thm:R} absorbs a lattice correction of order $\lambda^2$. What remains of $[h]$ is a line. The argument is by contradiction along a sequence with $T_j\to0$ and uses Proposition~5, Lemma~3 and Theorem~R of the rigidity file, hence H\'elein's theorem. Appendix~\ref{app:Q}.
+
+The following corollary of Theorem~\ref{thm:E} was proved before Theorem~\ref{thm:Q}. By Theorem~\ref{conj:linear} no sequence satisfies its hypothesis, so it is now vacuous; we keep it because its proof shows which local spectral configurations Theorem~\ref{thm:E} alone cannot handle.
+
+\begin{corollary}[where a counterexample would have had to live]\label{cor:E2}
+Let $N\ge3$ and let the lowest bands of models $H_j$ of range $d$ be isolated with $|C|=1$ and $T_j/r_j\to0$. Let $c_j$ be centres of discs of radius $\lambda_j=\lambda_\pi(P_j)$ carrying energy $\pi$, and $B_j$ the closed disc of radius $3\lambda_j$ around $c_j$. Then:
+\begin{enumerate}[label=(\arabic*)]
+\item $\min_{B_j}(E_3-E_2)/W_j\to0$;
+\item for every $m\in\{3,\dots,N-1\}$ and every $\eta>0$, for all sufficiently large $j$, either $\max_{B_j}(E_m-E_2)>D_j/8$ or $\min_{B_j}(E_{m+1}-E_m)/W_j<\eta$; and $\max_{B_j}(E_N-E_2)>D_j/8$ for all sufficiently large $j$;
+\item for $N=3$: for all large $j$ there is a point of $B_j$ with $E_3-E_2>D_j/8$, and $\min_{B_j}(E_3-E_2)=o(W_j)$.
+\end{enumerate}
+\end{corollary}
+
+\paragraph{Numerical evidence (lowest band).} A local optimisation of the lowest band of three band models of range one, started from the best two band model, gave $T/r=0.609$ at $r=0.0301$ and $T/r=0.641$ at $r=0.0126$ (the second not converged), against about $0.615$ and $0.63$ for the two band curve at the same $r$. So at these points no gain from a third orbital was found for the lowest band, and in these runs $T/r$ did not decrease as $r$ decreased. An optimisation from random starts gave $T/r$ about $0.76$ at $r=0.033$. In a three band lattice family built on the admixture mechanism, the excess caused by an intermediate band was about $1$ to $1.3$ times the square of the coupling amplitude parameter, independent of $r$ and of the distance of the intermediate band, and the intermediate band never lowered $T/r$. These are local searches and one family; they are consistent with Theorem~\ref{conj:linear}, and they say nothing about the size of its constant, which is not explicit.
+
+\section{Many-body checks}\label{sec:manybody}
+
+Everything in this section is numerical: exact diagonalisation on small clusters, in the flat band limit (the interaction projected to one band, the band dispersion dropped) except in the paragraph ``Without projection'', with no proof and no outside reading. A small $T$ is not by itself evidence for a fractional Chern insulator, and these runs test what $T$ and $\sigma_F$ do and do not control on such clusters. $T$ and $\sigma_F$ are computed in the embedding with all orbitals at the same position, in which the Bloch projector is periodic; both depend on the embedding, while the spectrum under an on site interaction does not \cite{SimonRudner,CanoWang,LedwithVishwanathParker}.
+
+\paragraph{Bosons at half filling.} Bosons fill half of a $|C|=1$ band, with the on site repulsion $(U/2)\,n(n-1)$, $U=1$, where $n=\sum_an_a$ is the total density on a site, so the interaction is invariant under orbital rotations. Clusters: $3\times4$ ($N=6$ bosons) and $4\times4$ ($N=8$). The code was validated on the checkerboard model, a known bosonic fractional Chern insulator with orbitals on two sublattices: a quasi degenerate pair at $(0,0),(0,2)$ on $3\times4$ (spread $0.00027$, gap $0.0825$) and at $(0,0),(0,0)$ on $4\times4$ (spread $0.00059$, gap $0.0894$).
+
+Every $|C|=1$ band tried has a twofold quasi degenerate ground state at the momenta of the checkerboard state on the same cluster, separated by a gap from the rest. The bands tried are the two orbital range one family $h=(\rho q_1,\rho q_2,p-\rho^2/2)$ at $\rho=1.4$, $1$, $0.7$, $0.5$ (gaps $0.097$ to $0.013$ on $3\times4$, $0.087$ to $0.031$ on $4\times4$), five models with minimal $T$ at fixed $\int F^2$ (the frontier of Section~\ref{sec:uncertainty}; gaps $0.053$ to $0.095$), models off that frontier, and the middle band of the three orbital family at $\rho=1$, $0.7$, $0.5$ (gaps $0.065$, $0.037$, $0.021$). On $4\times4$ both states are at $(0,0)$, which a period two stripe would not give. For the two orbital family the ground energy per particle and the gap change by at most $25$ percent under shifts of the momentum mesh, $\theta=(0,0)$, $(\tfrac12,\tfrac12)$, $(\tfrac12,0)$. Under flux insertion along one direction (twist from $0$ to $2$ in steps of $0.2$, $3\times4$, $\rho=1$) the gap above the pair stays between $0.057$ and $0.063$. The momentum labels of the two states exchange during the cycle, but the same exchange occurs in the $C=0$ control, so we do not use it as evidence; only the open gap is.
+
+The control is the same two orbital family with the shift chosen so that $C=0$: no gap above the second level on $3\times4$ ($\rho=1.4$, $1$, $0.5$), a gap over spread ratio of $0.03$ on $4\times4$ ($\rho=1$), and under flux insertion the gap closes at some twists.
+
+Particle entanglement spectrum: for the equal mixture of the two lowest states, traced down to $N_A=3$ particles, the Laughlin quasihole counting is $112$ on $3\times4$ and $352$ on $4\times4$. The largest gap of the sorted entanglement spectrum sits exactly after level $112$ for the two orbital family at $\rho=1.4$, $1$, $0.7$ on $3\times4$ (entanglement gaps $3.03$, $4.06$, $5.22$), and after level $352$ at $\rho=1$ on $4\times4$ (entanglement gap $2.73$). With $N_A=4$ on $4\times4$ ($\rho=1$) the Laughlin count is $660$, and the largest gap among the first $1980$ levels, $2.37$, sits exactly after level $660$. The checkerboard state gives $112$ with gap $4.84$. The $C=0$ control has no gap at $112$ (the spacing there is $0.02$); its largest gap is after level $220$. So the two orbital family has a Laughlin-like ground state on clusters up to $N=8$. We make no claim about the thermodynamic limit. For $N_A=4$ at $\rho=1.4$ on $4\times4$ the largest gap, $2.06$, also sits exactly after level $660$. A third cluster, $3\times6$ with $N=9$ at $\rho=1.0$, has the pair at $(0,3)$ and $(0,0)$ with spread $0.0011$ and gap $0.0616$; the gap at this $\rho$ is $0.0567$, $0.0606$, $0.0616$ for $N=6,8,9$, so it does not decrease with size on the clusters available. No entanglement spectrum was computed on $3\times6$, and no checkerboard run was made on that cluster.
+
+\paragraph{What $T$ and $\sigma_F$ control.} At fixed $T=0.313$ (two orbitals, range one, starting from a frontier model), raising $\int F^2$ from $2.2$ to $6.5$, that is $\sigma_F$ from $1.10$ to $2.34$, changes the ground energy per particle $E_0/N$ by less than $20$ percent ($0.0064$ to $0.0078$) and the gap by $6$ percent ($0.075$ to $0.080$) on $3\times4$. So for bosons with a contact interaction the curvature fluctuation is not the controlling quantity in this range. $T$ is not either: two models with about the same $(T,\sigma_F)\approx(0.30,1.48)$, reached by different deformations, have twist averaged $E_0/N$ of about $0.0077$ and $0.0031$. (The second kind of model is not resolved by the mesh: over five mesh shifts its $E_0/N$ ranges from $0.0017$ to $0.0044$.) Along each near optimal family $E_0/N$ falls with $T$ roughly as a power, with a family dependent exponent: about $2.07$ for the two orbital family, $1.74$ on the frontier and $1.34$ for the three orbital middle band, each from three or four points on $3\times4$. The gap falls with $T$ as well, with gap over $T$ between $0.2$ and $0.38$ in the two orbital family, $0.19$ to $0.21$ for three orbitals and $0.27$ down to $0.07$ on the frontier. There is no single law. On the frontier the gap is largest near $T=0.5$ to $0.75$.
+
+\paragraph{The interaction matters.} For the Qi Wu Zhang model $\sin k_x\sigma_x+\sin k_y\sigma_y+(1-\cos k_x-\cos k_y)\sigma_z$ ($T=0.425$, $\sigma_F=1.29$, $3\times4$), the total density interaction gives the gapped pair (gap $0.087$, gap over spread $5.6$), and so does the model with $\sigma_x$ and $\sigma_z$ exchanged, with identical numbers, as it must since that interaction is invariant under orbital rotations. With the orbital resolved interaction $(U/2)\sum_an_a(n_a-1)$ the original model has no clear pair (gap over spread $1.3$) and the rotated one has a clear one (gap over spread $81$). This matches Okuma and Mizoguchi \cite{OkumaMizoguchi}: their interaction (Eq.~1 there) is $U\sum_{R,i}n_{R,i}(n_{R,i}-1)$, orbital resolved, projected to the lowest band, and their Table~1 reports no fractional Chern insulator like ground state at $\nu=1/2$ on $4\times4$ for the Qi Wu Zhang model at $m=1$ and one for the model with $\sigma_x$ and $\sigma_z$ exchanged (their criterion is the ground state degeneracy; no gap values are given). They note that the projected Hamiltonian is not invariant under the change of basis although curvature and metric are. So all statements of this section are for the rotation invariant contact interaction; for orbital resolved interactions the orbital basis matters and the band geometry alone decides nothing.
+
+\paragraph{Without projection.} All of the above is in the flat band limit. We also diagonalised the full Hamiltonian, both orbitals and the kinetic term kept, on $3\times4$ with six bosons, for the two orbital family at $\rho=1$ with the scalar term $h_0(k)=-0.2222(\cos k_x+\cos k_y)-0.1178(\cos(k_x+k_y)+\cos(k_x-k_y))$ added, the range one least squares flattening of the lower band (band width $0.19$, band gap $1.00$). The code reproduces the projected numbers when $H$ is replaced by $-G P$ with $U\ll G$. For $U=4,8,16,64$ the two lowest states are at $(0,0)$ and $(0,2)$, the gap above them is $0.091,0.114,0.130,0.144$, and the largest gap of the particle entanglement spectrum ($N_A=3$, $2600$ levels) is after level $112$, the Laughlin count ($1.60$, $1.70$, $1.68$, $1.60$, against $4.06$ in the projected state). At $U=1$ the pair is there but the entanglement gap at $112$ is not the largest; for $U\le0.5$, and for every $U$ tried when $h_0$ is omitted (band width equal to the band gap), there is no pair. So band mixing at $U$ several times the band gap does not destroy the state, dispersion does. A caution about the evidence: the $C=0$ control band, treated in the same way, also has a nearly degenerate pair at $(0,0)$, $(0,2)$ at $U=4$ and $16$ (these are also the momenta of a stripe of period two on this cluster); its entanglement spectrum has no gap at $112$ ($0.17$ and $0.007$). Its gap also stays open under flux insertion ($0.051$ to $0.055$ at $U=16$), as does that of the $C=1$ model ($0.091$ to $0.103$ at $U=4$), so on this cluster neither the momenta nor the flux response separate the two, and the evidence is the entanglement counting alone. Fractional Chern states of strongly repulsive bosons without projection are known in other lattice models; what this run adds is that for the present class a range one flattening of the band is enough. One cluster and one model; $4\times4$ was not attempted without projection.
+
+\paragraph{Fermions (negative).} Fermions at filling $1/3$ with a nearest neighbour repulsion on the total density, with or without an inter orbital on site term, were run on $4\times6$ ($N=8$) and $3\times6$ ($N=6$). The code reproduces the checkerboard triplet at $(0,0),(0,2),(0,4)$ on $4\times6$ (spread $0.0021$, gap $0.080$). In the two orbital family ($\rho=1$, $1.4$), the frontier models ($\sigma_F$ from $1.48$ to $0.45$) and the three orbital middle band ($\rho=1$), the six lowest levels on $4\times6$ lie at the momenta $\{0,2\}\times\{0,2,4\}$, the pattern of a charge density wave with a $2\times3$ supercell, and no triplet separates; the three orbital band at $\rho=0.5$ has a fourfold level at $(1,0),(3,0),(1,3),(3,3)$. Identification is by momentum counting only.
+
+\paragraph{Relation to Theorem~\ref{thm:V}.} Theorem~\ref{thm:V} forbids a band of a fixed number of orbitals from having both a small $T$ and nearly uniform curvature: as $T\to0$, $\sigma_F^2$ must be at least about $2/(3T)$. The boson data say what this concentration costs on these clusters and what it does not. At fixed $T$, doubling $\sigma_F$ moved the energy by less than $20$ percent and the gap by $6$ percent, and along every family tried the Laughlin-like pair persisted as $T$ decreased while $\sigma_F$ grew to about $4$. So in the range tested the concentration forced by Theorem~\ref{thm:V} did not destroy the state. What it does not settle: the gap falls as $T$ decreases along every family (on the frontier after a maximum near $T=0.5$ to $0.75$), so on these clusters a nearly ideal band of this class has a small gap in units of the interaction, and we cannot separate how much of that is due to $T$ and how much to the curvature concentration that comes with it. The literature has both kinds of statement: for ideal bands ($T=0$) short range repulsion gives exact zero energy Laughlin states whatever the curvature distribution \cite{WangCanoMillisLiuYang,LedwithVishwanathParker,WangKlevtsovLiu}, while the gap does depend on inhomogeneity \cite{SarkarZhangSun,ShiCanoMoralesDuran,MoitraSodemann}. Our fixed $T$ result is in line with the first and should be stated only for the range tested; it does not test the second at $T=0$.
+
+\paragraph{Limits.} Small clusters ($3\times4$ and $4\times4$ for bosons, $4\times6$ and $3\times6$ for fermions); the flat band limit, with no band dispersion and no interaction comparable to the band gap, except for the one unprojected model on $3\times4$; one interaction type per particle statistics; momentum counting for fermions; for small $\rho$ the bubble is smaller than the mesh spacing, so those rows test lattice scale structure, not the continuum bubble; and $T$, $\sigma_F$ are embedding dependent (our embedding: all orbitals at the same position). Prior work in our notes: Jackson, M\"oller and Roy \cite{JacksonMollerRoy} (bosons, on site interaction, $N=8$) find that at fixed curvature spread the gap decreases roughly linearly as $T$ increases, and Andrews et al.\ \cite{Andrews} (bosons with contact interaction in Hofstadter bands, 735 runs) find the gap not monotonic in $T$; neither varies $\sigma_F$ at fixed $T$. Ledwith, Vishwanath and Parker \cite{LedwithVishwanathParker} ask whether a quantitative relation between small $T$ and the many body gap can be derived. We did not find the fixed $T$ test or the falling energy and gap along bubble families in this form; the search was one scan of 36 queries with 15 papers read in full text through a text conversion. A heuristic for an energy of order $U\,T^2$ in the source is not used, because the measured exponents differ between families.
+
+\section{What is proved and what is numerical}\label{sec:status}
+
+The table below lists the status of each statement. ``Proved'' means that a complete written proof is in the appendices of this paper, under the dependencies named in the text; the Notes column records which AI readings the source of that proof had. The appendices were transcribed from the source files by AI agents and compared with the sources by two AI referees. Two inherited lemmas are stated with a pointer to their source and are not reproved here: Lemma A3 of the companion file on general limits (used in Theorem~\ref{thm:K}) and Lemma 1 of the companion file on displaced orbitals (used in Theorem~\ref{thm:rangeD}); they were checked by the AI authors of the files that use them and had no separate referee. ``Conditional'' means proved under a hypothesis that is not proved. ``CA'' marks a computer assisted step in exact arithmetic. ``Numerical'' means computed in floating point, not proved. No statement has been read by a human expert.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+Statement & Status & Notes\\
+\midrule
+\endhead
+$J(11/32)=31\pi/96$ (Prop.~\ref{prop:J}) & proved, CA & exact rational arithmetic\\
+$\kappa^+_1\le31/48$, explicit family (Thm.~\ref{thm:family}) & proved & one AI reader\\
+$\kappa^-_d\ge2/(\pi d^2)$, every sequence (Thm.~\ref{thm:U}) & proved & one AI referee; the two lemmas from a companion file are proved in Appendix~\ref{app:U}\\
+$\kappa^+_d\le31/(48d^2)$ (Thm.~\ref{thm:rangeD}) & proved & one AI referee\\
+$\lim d^2\kappa^\pm_d=2/\pi$ (Thm.~\ref{thm:larged}) & proved & one AI referee; $J_m$ values numerical\\
+$\lim T^*_1(r)/r=31/48$, unique profile (Thm.~\ref{thm:K}) & proved, CA & two AI referees; certificate on 625 cells\\
+General lattice bound (Thm.~\ref{thm:Uprime}) & proved & one AI referee (three gaps repaired); $a^*(S)$ values numerical except nearest neighbour and the square box\\
+Exact $\kappa^\pm_d$ for $d\ge2$; existence of the limit & open & $d=2$ numerics consistent with $31/192$\\
+Next order term of $T^*_1(r)$; approach from below & numerical & \\
+Slopes $5/3$ (square, nearest neighbour), $5/6$ (triangular) & numerical & identifications, not proofs\\
+\midrule
+$T\ge c_N\lambda_\pi^2$, $T\ge2c_Nr^2/d^2$ (Thm.~\ref{thm:R}, Cor.~\ref{cor:R2}) & proved & cites H\'elein; $c_N$ not computed; two AI referees\\
+$T\ge2c_0r^2/(d^2\log(\pi ed^2/r^2))$ (Prop.~\ref{prop:logbound}) & proved & $c_0$ absolute, not computed; no H\'elein; one AI referee\\
+$\liminf T\Lambda^2\ge1/\pi$, $\liminf T/r^2\ge2/(\pi d^2)$ (Thm.~\ref{thm:S}, Cor.~\ref{cor:S1}) & proved & asymptotic lower bound, attainment not known; cites H\'elein; for $N\ge3$ uses the selection step its author doubts most; two AI referees\\
+Extremal bands have no bubble at the gap scale (Thm.~\ref{thm:D}) & proved & no H\'elein; one AI referee\\
+Extremal bands: $T/r^2\to\infty$ (Cor.~\ref{cor:R3}) & proved & three line proof from Thm.~\ref{thm:R} and Thm.~\ref{thm:D}; the referee verdicts name Thms.~R, S and Cor.~R2 explicitly, not R3\\
+Three band family: gap $\rho$, $|C|=1$, $T/\rho^2\to c(\mu,\kappa)$, flat band (Thm.~\ref{thm:three}) & proved & no H\'elein; one AI referee\\
+$2c_3r^2\le T_3(r)\le C_1r^2$ (Cor.~\ref{cor:three}) & proved & combination made in this paper; lower bound cites H\'elein via Thm.~\ref{thm:R}\\
+$c(0.3,4)W_0^2=16.314$ & numerical value of a proved constant & minimality over $(\mu,\kappa)$ from a scan\\
+$T/r^2=4.07$ at $r=0.02205$ & numerical & one $r$, run not converged\\
+Rate $c-T/\rho^2\approx\rho^2(A\log(1/\rho)+B)$ & numerical & \\
+\midrule
+$T(1+\sigma_F^2)\ge c'_N$ (Thm.~\ref{thm:V}(a)) & proved & source file dated 2026-11-28; cites H\'elein via Thm.~\ref{thm:R}; $c'_N$ not computed; two AI referees (Codex, Neon), no fatal finding\\
+$\liminf T(1+\sigma_F^2)\ge2/3$ (Thm.~\ref{thm:V}(b)) & proved & source file dated 2026-11-28; asymptotic lower bound, attainment not known; uses Thm.~\ref{thm:S}; two AI referees (Codex, Neon), no fatal finding\\
+$T\int F^2\to0.676$ on the range one family; local minimum $0.6059$ at $T=0.0932$ over two orbital range one models & numerical & grid sums; L-BFGS converged on grids 384 and 768; so $2/3$ is not a bound at finite $T$\\
+\midrule
+Linear law $T\ge c(N,d)\,r$ for extremal bands, every $N$ (Thm.~\ref{conj:linear}) & proved & from Thms.~\ref{thm:Fprime} and~\ref{thm:Q}; $c(N,d)$ not explicit; cites H\'elein; the status of Thm.~\ref{thm:Q} applies\\
+$L^2$ rigidity (Q) (Thm.~\ref{thm:Q}) & proved & source file dated 2026-11-28; written by an AI agent; read line by line by the session lead; two AI referees (Codex, Neon): no fatal finding, one fixable gap (the same in both), patched; $\delta_Q(N)$ not explicit; cites H\'elein\\
+Linear law with separated partner (Thm.~\ref{thm:E}) & proved & cites H\'elein via Thms.~\ref{thm:R}, \ref{thm:S}; one AI referee\\
+Earlier reduction to (M) (Thm.~\ref{thm:F}); Cor.~\ref{cor:E2} & conditional on (M) (Thm.~\ref{thm:F}); proved, now vacuous (Cor.~\ref{cor:E2}) & one AI referee; superseded; (M) itself not proved\\
+Reduction to (Q) (Thm.~\ref{thm:Fprime}) & proved (as an implication) & source file dated 2026-11-28; cites H\'elein via Thm.~\ref{thm:R}; two AI referees (Codex, Neon), no fatal finding\\
+Lowest band of three band models: no gain found over two bands & numerical & local searches and one family\\
+Bosons at $\nu=1/2$, on site repulsion on the total density: twofold gapped ground state with Laughlin entanglement counting ($112$ on $3\times4$ and $352$ on $4\times4$ for $N_A=3$; $660$ on $4\times4$ for $N_A=4$) in every $|C|=1$ band tried, absent at $C=0$ (Section~\ref{sec:manybody}) & numerical & clusters $3\times4$, $4\times4$ ($N\le8$), flat band limit, one interaction; no claim for the thermodynamic limit\\
+At fixed $T=0.313$, $\sigma_F$ from $1.10$ to $2.34$: $E_0/N$ within $20$ percent, gap within $6$ percent; $T$ alone does not fix $E_0$; family dependent exponents & numerical & $3\times4$ only; three or four points per family\\
+Interaction dependence (Qi Wu Zhang model, total density against orbital resolved) & numerical & $3\times4$; agrees with Okuma and Mizoguchi, Table~1\\
+Laughlin like pair without projection, band dispersion kept, $U$ from $4$ to $64$ times the band gap & numerical & $3\times4$ only; entanglement counting at $N_A=3$\\
+Fermions at $\nu=1/3$: charge order, no triplet & numerical & $4\times6$, $3\times6$, momentum counting only\\
+\bottomrule
+\end{longtable}}
+{\sloppy\noindent Status of the results. Referee counts are those recorded in the review records at the end of the source files. For Theorems~\ref{thm:V} and~\ref{thm:Fprime} the records list two referees, Codex (\texttt{out\_codex\_referee\_new.txt}) and Neon (\texttt{out\_agy\_referee\_new.txt}), both reading only; their patches are applied in this paper. For Theorem~\ref{thm:Q} the record lists the session lead's line by line reading and one referee, Codex (\texttt{out\_codex\_referee\_Q.txt}); a second referee report, Neon (\texttt{out\_agy\_referee\_Q.txt}), arrived later and is not yet in the record. It finds no fatal error, the same fixable gap, and six minor points; the ones that touch the text here (integrality of the defect only for the regions used, a smoothly embedded disc in Lemma~\ref{lem:QAp}(d), locality of the frame identity, $G_0\equiv0$, the energy bound before Lemma~3) are applied in Appendix~\ref{app:Q}.\par}
+
+
+\section{Related work}\label{sec:related}
+
+The statements below about other papers are taken from our literature notes. Several searches were done at abstract level, and several full texts were read through a summarising tool rather than line by line; ``we did not find'' means only that.
+
+\paragraph{Ideal bands and the trace condition.} Zhao, Ge, Ryu and Yu \cite{ZhaoGeRyuYu} show that an exactly ideal band is impossible with finite range hopping for any orbital positions, and that an ideal $C=1$ band can be built with orbitals at different positions and exponentially decaying hopping. They give no quantitative rate; the results here can be read as a quantitative counterpart for orbitals at the same position. Jian, Gu and Qi \cite{JianGuQi} prove the lower bound $\langle R^2\rangle\ge2|C|/\pi$ on the mean square hopping range in models whose bands are all exactly flat, which for two bands is equivalent to $T\ge0$, with no dependence on the gap; they leave the true lower bound for $C=1$ open. Lee, Claassen and Thomale \cite{LeeClaassenThomale} treat $C\ge2$ and plot the deviation from isotropy against the cutoff range, without a relation between $T$ and the gap. Jackson, M\"oller and Roy \cite{JacksonMollerRoy} relate $T$ to many body gaps and report values of $T$ for specific models (in a normalisation that differs from ours by the factor $A_{\rm BZ}/2\pi$, according to our notes), without a minimum or a gap relation. Shavit and Oreg \cite{ShavitOreg} scan the trace violation numerically over hopping parameters. Shiga and Fukui \cite{ShigaFukui} (see also \cite{Fukui}) construct nearly ideal short range models by a gradient flow and show qualitatively that saturation of the Bogomolny bound and uniform Berry curvature cannot coexist in finite dimensional projections; two readers of the full text found no quantitative bound relating $T$ to the gap or the range. Onishi and Fu \cite{OnishiFu} bound the gap from above by the quantum weight, without the band width or the hopping range. The review of Cano and Wang \cite{CanoWang} (Section~6) asks for a criterion relating geometry and stability. Further neighbours from our search: \cite{WangBraunstein} (superfluid stiffness and deviation from vortexability, with a different $T$), \cite{TelleLange} (embedding fits with fixed hopping), \cite{Haldane2018} (the periodic zeta function $\zeta-(\pi/A)\bar z$, which also enters the proof of Theorem~\ref{thm:larged}).
+
+\paragraph{Flatness and range.} The exponential growth of the flatness ratio with the cutoff range is discussed in \cite{arXiv1511.03295,LeeClaassenThomale,arXiv2105.14672}; these papers measure band flatness, not the trace violation. Udagawa and Bergholtz \cite{UdagawaBergholtz} observe numerically a $1/d_c^2$ dependence of the flatness ratio on the cutoff range, with no theorem and no trace condition. Exactly flat Chern bands are incompatible with local hopping \cite{arXiv1311.4956}, and the largest Chern number at finite range is bounded \cite{arXiv2609.31437}; neither concerns the trace condition. We did not find a previous statement of the $1/d^2$ law for $T/r$, of the constants $31/48$ and $2/(\pi d^2)$, or of the use of a positive scalar Chebyshev multiplier saturating Bernstein's inequality. Multivariate Bernstein inequalities \cite{Ganzburg2019,Ganzburg2022} and linear programming duality of Delsarte type \cite{arXiv2603.11792,arXivmath0302193} are related in method to the quantity $a^*(S)$; we did not find $a^*(S)$ itself.
+
+\paragraph{More than two bands.} K\"ahler band flatness improves with the number of bands \cite{arXiv2107.09039}; constant Berry curvature is impossible in two bands and possible in three or more \cite{arXiv2107.06902}; the metric of the middle band at multifold nodes is studied in continuum models \cite{arXiv2004.03609,arXiv2102.04470}; in an $N=3$ sublattice model the middle band is a generalised first Landau level \cite{arXiv2607.08702}; the excess of the central band of a seven orbital model is computed numerically in \cite{arXiv2610.36738}. We did not find the $(D/W)^2$ law for interior bands, or the distinction between interior and extremal bands, in these works. The chiral structure at threefold nodes itself is known.
+
+\paragraph{Curvature fluctuation.} For Theorem~\ref{thm:V} one search was made (about 30 queries, 23 papers read in full text through a text conversion); it did not find the inequality, the constant $2/3$, or any quantitative bound relating the two quantities. Not finding is not a proof of absence. Our notes record that \cite{LeeClaassenThomale} and \cite{arXiv2107.06902} give lower bounds on the Berry curvature fluctuation of two band models by a constant that does not depend on the gap, and that Shiga and Fukui \cite{ShigaFukui} show qualitatively that saturation of the Bogomolny bound and uniform Berry curvature cannot coexist in finite dimensional projections, with a trade-off seen numerically and no inequality. In \cite{arXiv2107.06902} constant curvature is reported to be attainable for three or more bands, which is consistent with Theorem~\ref{thm:V}: there $T$ stays bounded below. Mera and Ozawa \cite{MeraOzawa} are also listed among the nearest works in our notes.
+
+\paragraph{Rigidity of degree one maps.} For target $S^2$ the estimate (Q) is essentially known. Rupflin and Woodward \cite{RupflinWoodward} prove (Theorem~1.1 there, which we read in the arXiv version) that for every degree one map $v\in H^1(\Sigma,S^2)$ from a closed oriented surface of positive genus, with energy defect $\delta_v$, there are a rotation $\mathcal R$, a point $a$ and a scale $\lambda>1$ with $\|v_a-\mathcal R\pi_\lambda\|_{H^1(\mathbb D_\iota,g_{\pi,\lambda})}\le C\delta_v^{1/2}$ and $\lambda^{-1}\le C\delta_v^{1/2}$, where $v_a$ is $v$ in conformal coordinates around $a$, $\pi_\lambda$ the rescaled inverse stereographic projection and $g_{\pi,\lambda}=\pi_\lambda^*g_{S^2}$; the constant depends on the surface and is not explicit, and they state that the exponents are sharp. Since the weight of $g_{\pi,\lambda}$ is of order $\lambda^2$ on a disc of radius of order $1/\lambda$, the $L^2$ part of this bound gives (Q1) for $N=2$ up to the comparison of the two scales, in a stronger norm, and their second inequality is the case $N=2$ of Theorem~\ref{thm:R}. So for $N=2$ Theorems~\ref{thm:R} and~\ref{thm:Q} add only a different proof and, for (Q1), an explicit constant $C_0$. We did not carry out the comparison of scales in detail. Theorem~\ref{thm:Q} does not use their result. Their paper treats only the target $S^2$; we did not find a statement of (Q) for $N\ge3$, where the comparison object is a projective line in $\CP^{N-1}$ and the component transverse to it has to be controlled, or of the weighted flux identity of Lemma~\ref{lem:QA}. The two band linear law (Theorems~\ref{thm:U} and~\ref{thm:K}) does not use (Q).
+
+\paragraph{Harmonic maps and bubbles.} Rupflin and Woodward \cite{RupflinWoodward} prove for every degree one map on the torus that the energy excess is at least a constant times the square of the bubble scale (Theorem~1.1 there; the constant is not explicit and the method differs from ours; we read this paper only in part). The leading coefficient for the model family is known \cite{Sharp,Roberts}: the proof of Lemma~3.1 of \cite{Roberts} gives, after our substitution of $\mathcal J$, $E-4\pi=8\pi^2/\lambda^2$ for the half Dirichlet energy on the flat torus of unit area, $\lambda$ the inverse bubble radius, which in our reading of the normalisation is $T\approx s^2/(2\pi)$ on the square torus for a bubble of size $s$ in that family, the constant that appears in the proof of Theorem~\ref{thm:U} (the lemma reads $E[z]=4\pi-4\pi\mathcal J(a)/\lambda^2+O(\lambda^{-3})$ with $\mathcal J(a)=-2\pi c_\gamma\sum_j|\phi_j(a)|^2$, $\phi_j$ an $L^2$ orthonormal basis of holomorphic one forms and $c_1=1$; the value $\sum_j|\phi_j|^2=1$ on the unit area flat torus and the matching of normalisations are ours, not the authors'); that expansion goes back to Malchiodi, Rupflin and Sharp \cite{MalchiodiRupflinSharp}. That the minimum is not attained for $C=1$ goes back to Eells and Wood \cite{EellsWood}. Rigidity of harmonic maps from the torus to $\CP^n$ is studied in \cite{HashimotoMeraOzawa}. We did not find a lower bound with explicit constant, the Stokes and Cauchy Schwarz argument, the trigonometric polynomial constraint, the ratio $\min|h|/\max|h|$ or Bernstein's inequality combined with these bubble estimates. The removable singularity theorem we use is from Sacks and Uhlenbeck \cite{SacksUhlenbeck}, the regularity theorem from H\'elein \cite{Helein1991,HeleinBook}.
+
+\paragraph{Displaced orbitals.} If the second orbital is displaced, the trade-off relaxes by about three orders of magnitude in our numerics (at $r=0.26$, $T=1.4\times10^{-4}$ instead of $0.133$), with an optimal displacement $|\delta|\approx0.728\sqrt r$. These results are outside the scope of this paper. That the trace sum is quadratic in $\delta$ and that the best $\delta$ solves a linear system is known in the context of superfluid weight \cite{TamPeotta,Huhtinen}; position optimisation for ideality in fixed models appears in \cite{Okuma}; Wang, Raca and Simon \cite{WangRacaSimon} show that the placement minimising $\tr g$ respects the spatial symmetry of the model. Short range models with displaced orbitals that are close to ideal are known, for example the Kapit Mueller model \cite{KapitMueller}; for the nearest neighbour Hofstadter model at flux $1/N$ the expansion $\langle T\rangle\sim\pi^2/(48N^2)+\pi^3/(32N^3)+\dots$ is given in \cite{JacksonBauerRoy} (Eq.~40 there, according to our notes; that its normalisation matches ours was not checked). It concerns one model as a function of flux, not a minimum at fixed gap.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}[label=\arabic*.]
+\item The exact value of $\kappa^\pm_d$ for $d\ge2$, and whether the limit exists. Proved: $2/(\pi d^2)\le\kappa^-_d\le\kappa^+_d\le31/(48d^2)$. For $d\ge2$ the analogue of the range one classification of limit profiles must control additional zeros of the limit field, which for the Chebyshev candidates form curves.
+\item The next term of $T^*_1(r)=(31/48)r+o(r)$: its size and sign.
+\item A proof by hand of the one variable inequality $\kappa(A)>31/48$ for $A\ne1/2$.
+\item Explicit values of $c_N$ and $c_0$, and whether $c_N$ can be taken independent of $N$.
+\item Whether $\liminf T/r^2=2/(\pi d^2)$ is attained for interior bands; the best constant for interior bands. Proved family: $16.3$; numerical: $4.07$ at one $r$ ($r=0.02205$).
+\item An explicit constant in the linear law of Theorem~\ref{conj:linear}, which needs an explicit $\delta_Q(N)$ and an explicit $c_N$; whether $\delta_Q$ can be taken independent of $N$ ($C_Q$ is); the $H^1$ version of (Q) and its sharp constant; whether the admixture estimate (M) holds.
+\item The infimum of $T(1+\sigma_F^2)$ over all smooth degree one maps $\Tor\to\CP^1$, and whether it is attained; whether $2/3$ in Theorem~\ref{thm:V}(b) is approached along some sequence; how $c'_N$ depends on $N$. Numerically the infimum over two orbital range one models is at most about $0.606$.
+\item A self contained proof of the regularity statement now taken from H\'elein's theorem. The limit satisfies a first order equation, stronger than harmonicity; we expect that a direct regularity proof for it can be found in the literature on pseudoholomorphic curves, but we have not located one.
+\item The rate in Theorem~\ref{thm:three}(b), numerically $\rho^2\log(1/\rho)$.
+\item $|C|\ge2$ (for the rigidity estimate (Q), the linear law and Theorem~\ref{thm:V} as well) and displaced orbitals. For $|C|=2$ at range one, with $T=(1/2\pi)\int\tr g-|C|$, a numerical minimisation over all models without a gap constraint found the smallest value $T=0.011318028$ at a model with positive gap ratio, that is at an interior point of the model space and not in a limit $r\to0$; the polished value was the same to about $10^{-13}$ for two, three and four orbitals (\texttt{out\_ideal\_deficit.json}). Numerical; no closed form is known.
+\item Many body (Section~\ref{sec:manybody}): larger clusters (a $3\times6$ boson run was unfinished), band dispersion and interactions comparable to the band gap, whether any interaction gives a fermionic state at $1/3$ in this class, and a bound relating the boson ground energy or gap to $T$.
+\item A reading of all proofs by a human expert, first of all of the proof of Theorem~\ref{thm:Q}, which is the newest.
+\end{enumerate}
+
+\paragraph{How this work was done.} The author chose the problem area, set the direction and the standards (only new results, every claim checked against prior work, referee passes before any statement is called proved), and decided what to keep. The mathematics, the numerics and the text were produced by AI systems: Claude (Anthropic; Claude Fable 5.2 as the lead, with Claude Opus and Sonnet agents) wrote the proofs, the code and this paper; GPT 6.2 Astra (OpenAI, through Codex) and Gemini 4 Neon (Google) acted as hostile referees of the proof files and of the appendices. Their findings were checked and merged; several claims of earlier versions were withdrawn or narrowed in the process, among them a single power law for the many-body energy and the novelty of the $N=2$ case of Theorem~\ref{thm:Q}. No human expert has read the proofs. The author is not a specialist in geometric analysis and cannot vouch for them independently; this draft is circulated in order to find readers who can.
+
+\paragraph{Code.} The scripts named in the text (\texttt{exact\_J.py}, \texttt{exact\_J\_A.py}, \texttt{cert\_kappa1.py} and the numerical checks) the source proof files and the referee reports are at \url{https://github.com/canerganis/chern-band-ideality}. File names quoted in this paper refer to that repository.
+
+\appendix
+\sloppy
+
+\section{The range one family: identities, Proposition~\ref{prop:J}, Theorem~\ref{thm:family}}\label{app:family}
+
+Source: \texttt{proof.md}, Sections 0 to 2 (translated from Turkish). In this appendix $\Dh=|h|+h_3$ (written $D$ in the source; renamed to avoid a clash with the gap) and $\nu=\rho^2/2$ (written $\mu$ in the source).
+
+\subsection{Two identities}
+$h:\Tor\to\R^3\setminus\{0\}$ is a real trigonometric polynomial of range at most $d$, $n=h/|h|$, $|\deg n|=1$, $T=(1/8\pi)\int|\nabla n|^2-1$, $r=\min|h|/\max|h|$. Write $h=(h_\perp,h_3)$ with $h_\perp=h_1+ih_2$, $\Dh=|h|+h_3$ and $w=h_\perp/\Dh$ (stereographic coordinate from the south pole). Fix the orientation, if necessary by the reflection $k_y\mapsto-k_y$, so that
+\begin{equation}\label{eq:O1}
+T=\int_{\Tor}e\,d^2k,\qquad e=\frac{2}{\pi}\,\frac{|\dz w|^2}{(1+|w|^2)^2}\ge0 .
+\end{equation}
+This is the Bogomolny identity $E-4\pi\deg=\int8|\dz w|^2/(1+|w|^2)^2$ with $E=\frac12\int|\nabla n|^2$. Since $1+|w|^2=2|h|/\Dh$, for $h_\perp=\rho q$
+\begin{equation}\label{eq:O2}
+e=\frac{\rho^2}{2\pi}\,\frac{|\mathcal N|^2}{|h|^2\Dh^2},\qquad\mathcal N=\Dh\,\dz q-q\,\dz\Dh .
+\end{equation}
+The density $e$ is invariant under conformal maps of the $k$ plane ($e\,d^2k$ is preserved).
+
+\subsection{The integral}
+\emph{Proposition~\ref{prop:J}.} With $t=\tan(k_x/2)$ and $s=\tan(k_y/2)$ the integrand is rational on $\R^2$ with denominator $(1+s^2)(1+t^2)(s^2t^2+s^2+t^2)^4$. The $s$ integral is the sum of the residues at the two poles in the upper half plane ($s=i$, simple, and $s=it/\sqrt{1+t^2}$, of order four); the $t$ integral, after the substitution $c=t/\sqrt{1+t^2}=2u/(1+u^2)$, is the integral of a rational function. The computation is in \texttt{exact\_J.py}, in exact rational arithmetic, with no numerical identification. Output: $23/40$, $-22/15$, $32/15$, $b^*=11/32$, $2J/\pi=31/48$. [Computer assisted.]
+
+\subsection{Proof of Theorem~\ref{thm:family}}
+Take $b=11/32$, $q=q_b$, $\nu=\rho^2/2$ and $h_\rho=(\rho\operatorname{Re}q,\rho\operatorname{Im}q,p-\nu)$. Since $p=2(1-\cos^2(k_x/2)\cos^2(k_y/2))$, $p\ge0$ with the single zero $k=0$ and $\max p=2$. The zeros of $q$ are the points with $\sin k_x=\sin k_y=0$ (because $1-b+b\cos\ge1-2b>0$). Near $k=0$, $q=z+O(|z|^3)$ and $p=|z|^2/2+O(|z|^4)$.
+
+\emph{Step 1, gap.} $|h|^2-\nu^2=\rho^2(|q|^2-p)+p^2$. Near $k=0$, $|q|^2-p=|z|^2/2+O(|z|^4)\ge0$. Away from $0$, $p\ge c>0$, so on the whole torus there is $K$ with $|q|^2-p\ge-Kp^2$. Hence for $\rho^2\le1/K$, $|h|\ge\nu$, with equality at $k=0$. So $\min|h|=\rho^2/2$ exactly, $\max|h|=2+O(\rho^2)$, and $r(\rho)=(\rho^2/4)(1+O(\rho^2))$, continuous in $\rho$ and tending to $0$: every small value of $r$ is attained.
+
+\emph{Step 2, Chern number.} $n=-\hat z$ only at points with $h_\perp=0$ and $h_3<0$. Of the four zeros of $q$ only $k=0$ has $p-\nu<0$. There $Dh_\perp$ is invertible, so $-\hat z$ is a regular value with one preimage: $|\deg n|=1$.
+
+\emph{Step 3, uniform bound in the core.} Let $H_0=|z|^2/2+\nu$. For $|z|\le\delta_0$ and small $\rho$, with $O$ constants independent of $\rho$:
+\begin{enumerate}[label=\arabic*.]
+\item $|h|^2=2\nu|q|^2+(p-\nu)^2=H_0^2+O(H_0|z|^4)$, so $|h|=H_0(1+O(|z|^2))$.
+\item $\Dh=|h|+p-\nu=|z|^2+O(H_0|z|^2)$.
+\item Using $\dz|h|=(\rho^2\dz|q|^2+2(p-\nu)\dz p)/(2|h|)$: $|h|\,\mathcal N=\Dh(|h|\dz q-q\dz p)-\nu q\dz|q|^2$.
+\item $|h|\dz q-q\dz p=\nu+O(H_0|z|^2)$ and $q\dz|q|^2=|z|^2+O(|z|^4)$.
+\item Multiplying, the terms $\nu|z|^2$ cancel: $|h|\,\mathcal N=O(H_0|z|^4+\nu H_0|z|^2)=O(H_0^2|z|^2)$.
+\end{enumerate}
+Inserting into \eqref{eq:O2}, for $z\ne0$, $e\le C\rho^2H_0^4|z|^4/(H_0^4|z|^4)=C\rho^2$ (at $z=0$, $\Dh=0$ and \eqref{eq:O2} has the form $0/0$; $e$ is continuous, so the bound holds there too). So $e/\rho^2$ is uniformly bounded on the disc $|z|\le\delta_0$. The cancellation expresses that $\mathcal N=0$ for the exact Belavin-Polyakov core, and it needs the choice $\nu=\rho^2/2$.
+
+\emph{Step 4, outer region.} For $|z|\ge\delta$, $p\ge c_\delta>0$, and uniformly $|h|\to p$, $\Dh\to2p$, $\partial\Dh\to2\partial p$. By \eqref{eq:O2}, $e/\rho^2\to(1/2\pi)|\dz(q/p)|^2$ uniformly.
+
+Steps 3 and 4 give $T(\rho)/\rho^2\to J/2\pi$ (the inner disc contributes at most $C\pi\delta^2$, and $\delta$ is arbitrary). With Step 1, $T(\rho)/r(\rho)\to2J/\pi=31/48$. $\square$
+
+\section{Theorems~\ref{thm:rangeD} and~\ref{thm:larged}}\label{app:rangeD}
+
+Source: \texttt{proof.md}, Sections 4b and 4c (translated from Turkish).
+
+\subsection{Proof of Theorem~\ref{thm:rangeD}}
+Let $g_\rho$ be the family of Theorem~\ref{thm:family}; its longitudinal profile is $p=2-(1+\cos k_x)(1+\cos k_y)/2$. Write $w=\cos^2(k_x/2)\cos^2(k_y/2)$ and $c=2w-1$, so $p=1-c$. The multiplier is
+\[
+s_d(c)=\frac{1-\Cheb_d(c)}{d^2(1-c)} .
+\]
+$s_d$ is a polynomial of degree $d-1$ in $c$, $s_d\ge0$ on $[-1,1]$, and $s_d(1)=\Cheb_d'(1)/d^2=1$. Since $w$ has range one, $h=(s_d(c)+\varepsilon)g_\rho$ has range $d$. Take $\varepsilon=\rho^2/(2\sin^2(\pi/d))$ (for $d=1$ the multiplier is $1$).
+\begin{enumerate}[label=\arabic*.]
+\item The multiplier is positive, so $n=h/|h|$ and hence $T$ are those of $g_\rho$: $T/\rho^2\to31/192$.
+\item Maximum. $|g_\rho|=p+O(\rho)$ uniformly, and $s_dp=(1-\Cheb_d(c))/d^2\le2/d^2$, with equality where $\Cheb_d(c)=-1$. So $\max|h|=2/d^2+O(\rho)$ (at finite $\rho$ it may exceed $2/d^2$; the equality is for the limit profile $f=s_dp$). Under the normalisation $\partial^2f(0)=1$ this is the smallest value Bernstein's inequality allows.
+\item Minimum. At $k=0$, $|h|=(1+\varepsilon)\rho^2/2$. Elsewhere $|h|$ is larger, as seen in three regions. In the core ($|z|\le\delta_0$), $s_d\ge1-C|z|^2$ and $|g_\rho|\ge(|z|^2/2+\nu)(1-C|z|^2)$, and the product is at least $(1+\varepsilon)\nu+|z|^2(1/2-O(\nu+\delta_0^2))$. On the outer region where $s_d\ge\eta$, $|h|\ge\eta(\min p-\nu)>(1+\varepsilon)\nu$ (the minimum taken outside the core). The region $s_d<\eta$ is near the zeros of $s_d$; there $c\le\cos(2\pi/d)+o(1)$ (the $o(1)$ refers to $\eta\to0$: first $\eta$ is chosen small for fixed $d$, then $\rho$ small), so $p\ge2\sin^2(\pi/d)-o(1)$ and $|h|\ge\varepsilon(p-\nu)=\rho^2(1-o(1))>(1+\varepsilon)\rho^2/2$.
+\item Hence $r=(\rho^2d^2/4)(1+o(1))$ and $T/r\to(31/192)(4/d^2)=31/(48d^2)$. $\square$
+\end{enumerate}
+Numerically (\texttt{cheb\_family.py}), $d^2T/r$ at $\rho=0.05,0.025,0.0125$ is $0.6457,0.6457,0.6458$ for $d=2$ and $0.7002,0.6594,0.6492$ for $d=5$; the limit is $0.6458$. The Chebyshev family is not shown to be optimal for $d\ge2$.
+
+\subsection{Proof of Theorem~\ref{thm:larged}}
+Notation: $p_0=2-(1+\cos k_x)(1+\cos k_y)/2=1-c$; $J(q)=\int_{\Tor}|\dz(q/p_0)|^2$; $Q_m$ the odd ($q(-k)=-q(k)$) complex trigonometric polynomials with harmonics $|r_x|,|r_y|\le m$ and $\dz q(0)=1$, $\dzb q(0)=0$; $J_m=\min_{Q_m}J$.
+
+\emph{(a)} For every $q\in Q_m$ and $D'\ge1$ consider $h=(s_{D'}(c)+\varepsilon)(\rho\operatorname{Re}q,\rho\operatorname{Im}q,p_0-\rho^2/2)$ with $\varepsilon=\rho^2/(2\sin^2(\pi/D'))$ for $D'\ge2$ (multiplier $1$ for $D'=1$). It has range $d=m+D'-1$ and $T/r\to2J(q)/(\pi D'^2)$. (If $\varepsilon$ is kept fixed the limit is $J(q)\max((s_{D'}+\varepsilon)p_0)/(\pi(1+\varepsilon))$, which is larger.) The proof of Theorem~\ref{thm:family} uses about $q$ only that $q=z+O(|z|^3)$ (no second order term because $q$ is odd; the first order term is $z$ by the conditions) and that $k=0$ is an isolated zero of $q$. Step 1: near $0$, $|q|^2-p_0=|z|^2/2+O(|z|^4)\ge0$; away from $0$, $p_0\ge c>0$, so $|q|^2-p_0\ge-p_0\ge-p_0^2/c$; hence $\min|g_\rho|=\rho^2/2$, attained only at $0$. Step 2: for small $\rho$ the only zero of $q$ in $\{p_0<\nu\}$ is $k=0$, where $Dq$ is invertible, so $|\deg|=1$. Steps 3 and 4 go through unchanged, giving $T/\rho^2\to J(q)/2\pi$. The multiplier part is as in Theorem~\ref{thm:rangeD} (the estimates used, $|g_\rho|\ge(\nu+|z|^2/2)(1-C|z|^2)$ in the core and $|g_\rho|=p_0+O(\rho)$ outside, hold for general $q$): $r=(\rho^2D'^2/4)(1+o(1))$ and $T/r\to(J/2\pi)(4/D'^2)$. Harmonic degree: $q$ at most $m$, $s_{D'}(c)$ at most $D'-1$, $p_0s_{D'}(c)$ at most $D'\le m+D'-1$. $J_m$ is a minimum because $Q_m$ is a finite dimensional affine space and $J$ a quadratic form on it. Hence $\kappa^+_d\le2J_m/(\pi(d-m+1)^2)$ for $1\le m\le d$.
+
+\emph{(b), lower bound.} $\int_{\Tor}\dz(q/p_0)\,d^2k=-2\pi$ (the residue of the singularity $2/\bar z$ at $k=0$; Lemma~1 of the companion file \texttt{disp\_theory.md}) and Cauchy Schwarz give $J\ge(2\pi)^2/(4\pi^2)=1$.
+
+\emph{(b), upper bound.} Let $\zeta$ be the Weierstrass zeta function of the lattice $2\pi\Z+2\pi i\Z$. By the square symmetry ($\zeta(iz)=-i\zeta(z)$) and the Legendre relation, $\zeta(z+2\pi)=\zeta(z)+1/2$ and $\zeta(z+2\pi i)=\zeta(z)-i/2$. So $Z(z)=\zeta(z)-\bar z/(4\pi)$ is doubly periodic, odd, real analytic away from the lattice points, $\dzb Z=-1/(4\pi)$, and $Z=1/z-\bar z/(4\pi)+O(|z|^3)$. Put $\varphi=2\overline{Z}$: periodic, odd, $\dz\varphi=-1/(2\pi)$, $\varphi=2/\bar z-z/(2\pi)+O(|z|^3)$. Let $\psi=\varphi p_0$. Then $\int|\dz(\psi/p_0)|^2=4\pi^2(1/2\pi)^2=1$.
+
+Regularity of $\psi$: $p_0=|z|^2/2+p_4+O(|z|^6)$ with $p_4$ homogeneous of degree four, and $\psi=z+2p_4/\bar z-z|z|^2/(4\pi)+R_5$ with $|D^jR_5|\le C|z|^{5-j}$ for $j\le3$. $2p_4/\bar z$ is homogeneous of degree three and smooth away from the origin: its second derivatives are homogeneous of degree one and its third derivatives bounded. So $\psi\in C^{2,1}(\Tor)$, odd, $\dz\psi(0)=1$, $\dzb\psi(0)=0$.
+
+Approximation. Let $\sigma_m\psi$ be the two variable Fej\'er mean: harmonics $|r_x|,|r_y|\le m$, preserves oddness, commutes with derivatives. Since $D^2\psi$ is Lipschitz, $\sigma_mD^2\psi\to D^2\psi$ uniformly with uniformly bounded Lipschitz constants; by interpolation $\|\psi-\sigma_m\psi\|_{C^{2,1/2}}\to0$. Since $e=\psi-\sigma_m\psi$ is odd, $e(0)=0$ and $D^2e(0)=0$. First derivatives: adding $\alpha\sin k_x+\beta\sin k_y$ makes $\dz e(0)=\dzb e(0)=0$ (the $2\times2$ system has determinant $i/2\ne0$, $|\alpha|+|\beta|\le C\|e\|_{C^1}$). For the resulting $q_m\in Q_m$ ($m\ge1$) and $\tilde e=\psi-q_m$, $\epsilon_m=\|\tilde e\|_{C^{2,1/2}}\to0$, $\tilde e(0)=0$, $D\tilde e(0)=0$, $D^2\tilde e(0)=0$. Hence $|D^2\tilde e|\le\epsilon_m|k|^{1/2}$, $|D\tilde e|\le\epsilon_m|k|^{3/2}$, $|\tilde e|\le\epsilon_m|k|^{5/2}$. With $p_0\ge c|k|^2$ and $|\dz p_0|\le C|k|$ on the fundamental square,
+\[
+|\dz(\tilde e/p_0)|\le|\dz\tilde e|/p_0+|\tilde e||\dz p_0|/p_0^2\le C\epsilon_m|k|^{-1/2},
+\]
+which is in $L^2$: $\|\dz(\tilde e/p_0)\|_{L^2}\le C\epsilon_m$. By the triangle inequality $J(q_m)^{1/2}\le1+C\epsilon_m$, so $J_m\to1$.
+
+\emph{(c)} Upper: for $\varepsilon>0$ fix $m$ with $J_m\le1+\varepsilon$; by (a), $d^2\kappa^+_d\le(2/\pi)(1+\varepsilon)(d/(d-m+1))^2\to(2/\pi)(1+\varepsilon)$. Lower: Theorem~\ref{thm:U}, $d^2\kappa^-_d\ge2/\pi$. $\square$
+
+\section{Theorem~\ref{thm:U} and Theorem~\ref{thm:Uprime}}\label{app:U}
+
+\input{app_unconditional}
+
+\section{Theorem~\ref{thm:K}}\label{app:K}
+
+\input{app_kappa1}
+
+\section{$N$ bands: Theorems~\ref{thm:R}, \ref{thm:S}, \ref{thm:D} and Proposition~\ref{prop:logbound}}\label{app:nband}
+
+Source for this appendix: \texttt{proof\_nband.md} and \texttt{proof\_rigidity.md}. Three short lemmas come first; the main proofs follow.
+
+\subsection{Preliminary lemmas}
+
+\begin{lemma}[Bernstein for the matrix]\label{lem:bernsteinmatrix}
+For every multi-index $\alpha\ne0$ and every $k$, $\|\partial^\alpha H(k)\|\le d^{|\alpha|}W/2$ (operator norm).
+\end{lemma}
+\begin{proof}
+Let $E_c$ be the midpoint of the total spectrum, so $\|H(k)-E_c\|\le W/2$ for all $k$. For a fixed unit vector $u$, $k\mapsto\langle u,(H(k)-E_c)u\rangle$ is a real trigonometric polynomial of degree at most $d$ in each variable, bounded by $W/2$. Bernstein's inequality in one variable at a time, $|\alpha|$ times, gives $|\langle u,\partial^\alpha H(k)u\rangle|\le d^{|\alpha|}W/2$. Since $\partial^\alpha H(k)$ is Hermitian, its norm is the supremum of this over $u$.
+\end{proof}
+
+\begin{lemma}[gradient bound]\label{lem:gradient}
+For an isolated band, $\tr g\le d^2W^2/(2D^2)=d^2/(2r^2)$ at every $k$. Hence $\Lambda^2\le d^2/(2r^2)$.
+\end{lemma}
+\begin{proof}
+Differentiate $(H-E_n)\psi=0$ and apply $Q$: $(H-E_n)Q\partial_i\psi=-Q(\partial_iH)\psi$. On the range of $Q$, $H-E_n$ is invertible with inverse of norm at most $1/D$. So $|Q\partial_i\psi|\le\|\partial_iH\|/D\le dW/(2D)$ by Lemma~\ref{lem:bernsteinmatrix}. Sum the squares over $i=x,y$.
+\end{proof}
+
+\begin{lemma}\label{lem:lambdapi}
+$\lambda_\pi(P)$ is well defined, $\lambda_\pi<\pi$, and $\lambda_\pi\ge1/\Lambda$.
+\end{lemma}
+\begin{proof}
+The energy of a disc $D_\rho(c)$ is continuous in $(\rho,c)$, so $E^*(\rho)=\max_c\int_{D_\rho(c)}\tr g$ is continuous and nondecreasing, and $E^*(\rho)\le\pi\rho^2\Lambda^2\to0$. The mean over $c$ of the energy of $D_\pi(c)$ is $(\pi^3/4\pi^2)\,2\pi(1+T)=(\pi^2/2)(1+T)>\pi$, so $E^*(\pi)>\pi$. Hence the minimum exists, lies in $(0,\pi)$, and $E^*(\lambda_\pi)=\pi\le\pi\lambda_\pi^2\Lambda^2$.
+\end{proof}
+
+\emph{Corollaries~\ref{cor:R2}, \ref{cor:S1}, \ref{cor:R3} from the theorems.} Corollary~\ref{cor:R2}: $T\ge c_N\lambda_\pi^2\ge c_N/\Lambda^2\ge2c_Nr^2/d^2$ by Lemmas~\ref{lem:lambdapi} and~\ref{lem:gradient}. Corollary~\ref{cor:S1}: otherwise there are bands with $r_j\to0$ and $T_j<(2/(\pi d^2)-\varepsilon)r_j^2\to0$; by Theorem~\ref{thm:S}, $T_j\Lambda_j^2\ge1/\pi-o(1)$, and $\Lambda_j^2\le d^2/(2r_j^2)$, so $T_j\ge(2/(\pi d^2))r_j^2(1-o(1))$, a contradiction. Corollary~\ref{cor:R3}: otherwise there are extremal bands with $r_j\to0$ and $T_j<Mr_j^2\to0$; by Theorem~\ref{thm:D}, $\varepsilon_j=r_j\Lambda_j\to0$, and by Corollary~\ref{cor:R2}, $T_j\ge c_N/\Lambda_j^2=c_Nr_j^2/\varepsilon_j^2$, so $T_j/r_j^2\to\infty$.
+
+\input{app_rigidity}
+
+\section{The three band family: Theorem~\ref{thm:three}}\label{app:three}
+
+Source: \texttt{proof\_three\_band.md}, Sections 1 to 6. Conventions as in Section~\ref{sec:setting}. Throughout, $C$ is the Chern number in the convention $F=-2\operatorname{Im}\langle\partial_x\psi|Q|\partial_y\psi\rangle$. Notation: $S=(((\kappa+1)m/2)^2+|q|^2)^{1/2}$, $\varepsilon_\pm=(1-\kappa)m/2\pm S$ (the eigenvalues of the block $[[m,-\bar q],[-q,-\kappa m]]$), $g_+=\varepsilon_++m$, $g_-=-m-\varepsilon_-$.
+
+\subsection{Gap, isolation and Chern number: Theorem~\ref{thm:three}(a)}
+
+\begin{lemma}[interlacing]\label{lem:3interl}
+For all $k$ and all real $\rho$: (1) $E_1\le-m\le E_2\le m\le E_3$; (2) $E_1\le-\kappa m$; (3) if $m>0$ then $E_2\le-m+\rho^2/((\kappa-1)m)$.
+\end{lemma}
+\begin{proof}
+The principal submatrix on $(e_1,e_2)$ is $\operatorname{diag}(m,-m)$, and $m\ge0$; Cauchy interlacing gives (1). The principal submatrix on $(e_2,e_3)$ is $[[-m,\rho],[\rho,-\kappa m]]$ with eigenvalues $\lambda_\pm=-(1+\kappa)m/2\pm(((\kappa-1)m/2)^2+\rho^2)^{1/2}$, and interlacing gives $E_1\le\lambda_-\le E_2\le\lambda_+\le E_3$. Now $\lambda_-\le-(1+\kappa)m/2-(\kappa-1)m/2=-\kappa m$, which is (2). For $m>0$ and $a=(\kappa-1)m/2>0$, $(a^2+\rho^2)^{1/2}\le a+\rho^2/(2a)$, so $\lambda_+\le-m+\rho^2/((\kappa-1)m)$, which is (3).
+\end{proof}
+
+\begin{lemma}[characteristic equation]\label{lem:3char}
+Let $f(E)=\det(E-H)$. Then
+\begin{align*}
+f(E)&=(E-m)\bigl[(E+m)(E+\kappa m)-\rho^2\bigr]-|q|^2(E+m)\\
+&=-(E+m)N_E+\rho^2(m-E),
+\end{align*}
+with $N_E=|q|^2+(m-E)(E+\kappa m)$. So $E$ is an eigenvalue if and only if $(E+m)N_E=\rho^2(m-E)$. In the shifted variable $s=E+m$,
+\[
+F(s)=f(s-m)=s\bigl[(s-2m)(s+(\kappa-1)m)-|q|^2\bigr]-\rho^2(s-2m).
+\]
+Further $f(-m)=2m\rho^2$ and $f(m)=-2m|q|^2$.
+\end{lemma}
+\begin{proof}
+$E-H=[[E-m,0,\bar q],[0,E+m,-\rho],[q,-\rho,E+\kappa m]]$. Expanding along the first row gives $(E-m)[(E+m)(E+\kappa m)-\rho^2]+\bar q\,[0\cdot(-\rho)-(E+m)q]$, the first form. Collecting the terms with the factor $(E+m)$ gives the second. The formula for $F$ is the first form with $E-m=s-2m$ and $E+\kappa m=s+(\kappa-1)m$. The two values follow by substitution.
+\end{proof}
+
+\begin{lemma}[$\rho=0$: gapped away from $k=0$]\label{lem:3rho0}
+At $\rho=0$ the eigenvalues are $\varepsilon_-\le-m\le\varepsilon_+$, and $g_+g_-=D_0$, $g_++g_-=2S$, $g_- - g_+=(\kappa-3)m$. Hence $g_+>0$ and $g_->0$ at every $k\ne0$, with $\min(g_+,g_-)\ge D_0/(2S)$, and $g_+=g_-=0$ at $k=0$.
+\end{lemma}
+\begin{proof}
+At $\rho=0$, $e_2$ decouples with eigenvalue $-m$ and the rest is the block with eigenvalues $\varepsilon_\pm$; $\varepsilon_++\varepsilon_-=(1-\kappa)m$, $\varepsilon_+\varepsilon_-=-\kappa m^2-|q|^2$. So $g_+g_-=-[\varepsilon_+\varepsilon_-+m(\varepsilon_++\varepsilon_-)+m^2]=|q|^2+2(\kappa-1)m^2$. The sum and difference are immediate. Two real numbers with sum $2S\ge0$ and product $D_0\ge0$ are both nonnegative, and both positive if $D_0>0$; each is at most $2S$, so the smaller is at least $D_0/(2S)$. Since $\kappa>1$, $D_0=0$ forces $q=0$ and $m=0$, and $m=0$ means $k=0$.
+\end{proof}
+
+The other three zeros of $q$, $(\pi,0),(0,\pi),(\pi,\pi)$, have $m\ge2\mu>0$, so $D_0>0$ there; at $\kappa=1$, $D_0=|q|^2$ vanishes at these points, which is why $\kappa>1$ is needed.
+
+\begin{lemma}\label{lem:3lattice}
+For all $k$: $|q|^2\ge m(2\mu-m)/\mu^2$.
+\end{lemma}
+\begin{proof}
+With $\alpha=1-\cos k_x$, $\beta=1-\cos k_y\in[0,2]$, $\sin^2k_x=\alpha(2-\alpha)$, so $|q|^2=2(\alpha+\beta)-\alpha^2-\beta^2\ge2(\alpha+\beta)-(\alpha+\beta)^2$. With $m=\mu(\alpha+\beta)$ the right side is $(m/\mu)(2-m/\mu)$.
+\end{proof}
+
+\begin{lemma}[three sign tests]\label{lem:3sign}
+Let $s_j=E_j+m$ and $\rho>0$. For every $k$:
+(1) $F(-\rho)=\rho[D_0+(\kappa-1)m\rho]\ge0$, and therefore $s_1\le-\rho$.
+(2) $F(\rho)=\rho[(\kappa-1)m\rho-D_0]$; if $D_0\ge(\kappa-1)m\rho$ then $s_2\le\rho\le s_3$.
+(3) $F(\rho+2m)=(\kappa+3)m\rho^2+2(\kappa+1)m^2\rho-(\rho+2m)|q|^2$; if $|q|^2\ge(\kappa+3)m\rho$ then $s_2\le\rho+2m\le s_3$.
+\end{lemma}
+\begin{proof}
+From the formula for $F$:
+\begin{align*}
+F(-\rho)&=-\rho\bigl[(\rho+2m)(\rho-(\kappa-1)m)-|q|^2\bigr]+\rho^2(\rho+2m)\\
+&=-\rho\bigl[\rho^2+(3-\kappa)m\rho-2(\kappa-1)m^2-|q|^2\bigr]+\rho^3+2m\rho^2\\
+&=\rho\bigl[(\kappa-1)m\rho+D_0\bigr],\\
+F(\rho)&=\rho\bigl[(\rho-2m)(\rho+(\kappa-1)m)-|q|^2\bigr]-\rho^2(\rho-2m)\\
+&=\rho\bigl[\rho^2+(\kappa-3)m\rho-2(\kappa-1)m^2-|q|^2\bigr]-\rho^3+2m\rho^2\\
+&=\rho\bigl[(\kappa-1)m\rho-D_0\bigr],\\
+F(\rho+2m)&=(\rho+2m)\bigl[\rho(\rho+(\kappa+1)m)-|q|^2\bigr]-\rho^3\\
+&=(\kappa+1)m\rho^2+2m\rho^2+2(\kappa+1)m^2\rho-(\rho+2m)|q|^2 .
+\end{align*}
+Since $F(\sigma)=(\sigma-s_1)(\sigma-s_2)(\sigma-s_3)$ with $s_1\le s_2\le s_3$: (R1) if $F(\sigma)\ge0$ and $\sigma<s_2$ then $s_1\le\sigma$; (R2) if $F(\sigma)\le0$ and $\sigma>s_1$ then $s_2\le\sigma\le s_3$. By Lemma~\ref{lem:3interl}, $s_2\ge0$. (1): $-\rho<0\le s_2$, so (R1) gives $s_1\le-\rho$. (2): $F(\rho)\le0$ and $\rho>0>s_1$, so (R2). (3): under the hypothesis $(\rho+2m)|q|^2\ge(\kappa+3)m\rho^2+2(\kappa+3)m^2\rho\ge(\kappa+3)m\rho^2+2(\kappa+1)m^2\rho$, so $F(\rho+2m)\le0$ and $\rho+2m>0>s_1$; (R2) applies.
+\end{proof}
+
+\begin{lemma}[the eigenvector]\label{lem:3vec}
+Let $E=E_2(k)$ and $N=N_E$. Then $V(k)=(\rho\bar q,\,N,\,\rho(m-E))$ satisfies $(H-E)V=0$. Moreover $N\ge|q|^2\ge0$, and $V(k)=0$ if and only if $q=0$ and $E_2=m$.
+\end{lemma}
+\begin{proof}
+Row 1: $(m-E)\rho\bar q-\bar q\rho(m-E)=0$. Row 2: $-(E+m)N+\rho^2(m-E)=f(E)=0$. Row 3: $-q\rho\bar q+\rho N-(\kappa m+E)\rho(m-E)=\rho[N-|q|^2-(m-E)(E+\kappa m)]=0$. By Lemma~\ref{lem:3interl}, $m-E\ge0$ and $E+\kappa m\ge(\kappa-1)m\ge0$, so $N\ge|q|^2$. If $V=0$ then $q=0$ and $m=E$; conversely $q=0$, $E=m$ give $N=0$ and $V=0$.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm:three}(a).}
+\emph{The point $k=0$.} There $m=q=0$, $H=[[0,0,0],[0,0,\rho],[0,\rho,0]]$ with eigenvalues $-\rho,0,\rho$ and middle eigenvector $e_1$.
+\emph{Lower gap.} $E_2-E_1=s_2-s_1\ge s_2+\rho\ge\rho$ by Lemma~\ref{lem:3sign}(1) and $s_2\ge0$. Equality needs $s_2=0$, that is $E_2=-m$, and then $0=f(-m)=2m\rho^2$ gives $m=0$, so $k=0$.
+\emph{Upper gap, region I: $|q|^2\ge(\kappa+3)m\rho$.} By Lemma~\ref{lem:3sign}(3), $s_3\ge\rho+2m$, and $s_2\le2m$ by Lemma~\ref{lem:3interl}. So $E_3-E_2\ge\rho$. Equality needs $E_2=m$, and $0=f(m)=-2m|q|^2$ gives $m=0$ or $q=0$; if $q=0$ the condition of region I reads $0\ge(\kappa+3)m\rho$, so $m=0$. Hence $k=0$.
+\emph{Upper gap, region II: $|q|^2<(\kappa+3)m\rho$.} Then $m>0$, and by Lemma~\ref{lem:3lattice}, $m(2\mu-m)/\mu^2<(\kappa+3)m\rho$, so $m>2\mu-(\kappa+3)\mu^2\rho$. The condition $\rho\le\rho_1$ is equivalent to $2\mu-(\kappa+3)\mu^2\rho\ge c_\kappa\rho$, so $m>c_\kappa\rho$. By Lemma~\ref{lem:3interl}, $E_3\ge m$ and $E_2\le-m+\rho^2/((\kappa-1)m)$, so $E_3-E_2\ge h(m)=2m-\rho^2/((\kappa-1)m)$. $h$ is increasing and $h(c_\kappa\rho)=\rho(2c_\kappa-1/((\kappa-1)c_\kappa))=\rho$, because $c_\kappa$ is the positive root of $2c^2-c-1/(\kappa-1)=0$. So $E_3-E_2>\rho$ in region II.
+\emph{Chern number.} $E_2$ is simple for every $k$, so it is real analytic on the torus (analytic perturbation theory), and so is $V$. $V$ vanishes only where $q=0$ and $E_2=m$. The zeros of $q$ are $k=0$ and $(\pi,0),(0,\pi),(\pi,\pi)$; the last three have $m\ge2\mu>0$ and lie in region II, where $E_2\le-m+\rho^2/((\kappa-1)m)<m$. So $V$ has exactly one zero, at $k=0$. Near $k=0$ take the frame $\psi=Pe_1/|Pe_1|$ (smooth since $P(0)e_1=e_1$). Then $V=\eta\psi$ with $\eta=\langle\psi,V\rangle=V_1/|Pe_1|=\rho\bar q/|Pe_1|$. The winding number of $\eta$ around $0$ is that of $\bar q=\sin k_x-i\sin k_y$, which on a small circle is homotopic to $\bar z$ through nonvanishing functions ($|\bar q-\bar z|\le|k|^3/6<|\bar z|$), hence $-1$. Since $C$ is the sum of the winding numbers of the coefficient of a section around its zeros, $C=-1$ in this convention; $|C|=1$.
+\emph{Width.} $H(\rho)-H(0)=\rho(e_2e_3^\dagger+e_3e_2^\dagger)$ has norm $\rho$, so by Weyl's inequality every eigenvalue moves by at most $\rho$, and $\max E_3$, $\min E_1$ move by at most $\rho$ each. At $\rho=0$ the spectrum is $\{\varepsilon_-,-m,\varepsilon_+\}$ with $\varepsilon_-\le-m\le\varepsilon_+$, so $W_0=\max\varepsilon_+-\min\varepsilon_-$; at $k=(\pi,\pi)$, $q=0$, $m=4\mu$, $\varepsilon_+=4\mu$, $\varepsilon_-=-4\kappa\mu$, so $W_0\ge4(\kappa+1)\mu$. $\square$
+
+\input{app_three_band}
+
+\section{Extremal bands: Theorems~\ref{thm:E}, \ref{thm:F} and Corollary~\ref{cor:E2}}\label{app:extremal}
+
+Source: \texttt{proof\_extremal.md}. Lemma~\ref{lem:G} comes first; the proofs of the theorems follow.
+
+\subsection{The minimum principle and Lemma~\ref{lem:G}}
+
+For a unit vector $e$ put $t(k)=|\langle e,\psi_1(k)\rangle|^2$, $g_e(k)=\langle e,H(k)e\rangle$, and for $m\in\{2,\dots,N\}$, $a_m(k)=\langle e,(H(k)-E_m(k))_+e\rangle$ and $w_m(k)=E_m(k)-E_2(k)\ge0$, where $x_+=\max(x,0)$ is applied by the spectral theorem.
+
+\begin{lemma}[gap from one circle]\label{lem:G}
+Let the lowest band be isolated, $m\in\{2,\dots,N\}$, $\theta\in(0,(m-1)/m]$, $e$ a unit vector, $D_\rho(c_0)$ an open disc in $\R^2$ ($H$ regarded as periodic), $c\in D_\rho(c_0)$, $\tau_1=t(c)$, $\tau_2=\min_{\partial D_\rho(c_0)}t$, with $\tau_1\le1-\theta\le\tau_2$. Then
+\[
+(\tau_2-\tau_1)\,D\ \le\ \theta\,w_m(c)+\max_{\partial D_\rho(c_0)}\bigl[(1-t)w_m+a_m\bigr]+\frac{d^2W\rho^2}{2}.
+\]
+$D$ may be replaced by the smallest value of $E_2-E_1$ on $\{c\}\cup\partial D_\rho(c_0)$. For $m=2$ and $\tau_2\ge1/2$, $\tau_1<\tau_2$: $(\tau_2-\tau_1)D\le\max_{\partial D_\rho(c_0)}a_2+d^2W\rho^2/2$.
+\end{lemma}
+\begin{proof}
+Write $S_m=E_1+\dots+E_m$, $\bar E=(S_m-E_1)/(m-1)$ and
+$\phi=(1-\theta)E_1+\theta\bar E-g_e=c_1S_1+c_mS_m-g_e$ with $c_1=1-\theta m/(m-1)\ge0$, $c_m=\theta/(m-1)>0$.
+
+\emph{Step 1.} Fix $x$. Let $\Pi_1(x)$ project onto $\psi_1(x)$ and $\Pi_m(x)$ be a spectral projector onto eigenvectors of $E_1(x),\dots,E_m(x)$. Put
+\[
+v_x(k)=c_1\tr(\Pi_1(x)H(k))+c_m\tr(\Pi_m(x)H(k))-g_e(k)-(d^2W/2)|k-c_0|^2 .
+\] By Ky Fan's maximum principle, $\tr(\Pi_1(x)H(k))\ge S_1(k)$ and $\tr(\Pi_m(x)H(k))\ge S_m(k)$, with equality at $k=x$; so $v_x\ge\phi-(d^2W/2)|k-c_0|^2$ with equality at $x$. By Lemma~\ref{lem:bernsteinmatrix}, $\|\Delta H\|\le d^2W$, so $\Delta v_x\le(c_1+mc_m)d^2W+d^2W-2d^2W=0$ since $c_1+mc_m=1$. $\phi$ is continuous because eigenvalues are. By the minimum principle below, applied to $u=\phi-(d^2W/2)|k-c_0|^2$, $\phi(c)-(d^2W/2)|c-c_0|^2\ge\min_\partial\phi-(d^2W/2)\rho^2$.
+
+\emph{Minimum principle under touching from above.} Let $D$ be an open disc with centre $c_0$ and radius $\rho$, $u$ continuous on $\bar D$, and suppose that for every $x\in D$ there is a $C^2$ function $v_x$ on a neighbourhood of $x$ with $v_x\ge u$ there, $v_x(x)=u(x)$ and $\Delta v_x\le0$. Then $\min_{\bar D}u=\min_{\partial D}u$. Indeed, suppose $\min_{\bar D}u=u(x_0)<\min_{\partial D}u-2\mu'$ with $x_0\in D$, $\mu'>0$. Let $u_\epsilon=u-\epsilon|k-c_0|^2$ with $\epsilon\rho^2<\mu'$. Then $\min_{\bar D}u_\epsilon\le u(x_0)<\min_{\partial D}u-2\mu'<\min_{\partial D}u_\epsilon-\mu'$, so $u_\epsilon$ has a minimum at an interior point $x$. The function $V=v_x-\epsilon|k-c_0|^2$ satisfies $V\ge u_\epsilon$ near $x$ with equality at $x$, so $V$ has a local minimum at $x$ and $\Delta V(x)\ge0$. But $\Delta V=\Delta v_x-4\epsilon<0$, a contradiction.
+
+\emph{Step 2, the inner point.} Expand $e$ in an eigenbasis at $c$, coefficients $c_i=\langle\psi_i,e\rangle$, $|c_1|^2=t$. Since every $E_i$ with $i\ge2$ is at least $E_2$ (this is where the band is used as the lowest one),
+\[
+g_e-E_1=(E_2-E_1)(1-t)+\sum_{i\ge2}(E_i-E_2)|c_i|^2\ge(E_2-E_1)(1-t).
+\]
+With $\phi=(E_1-g_e)+\theta(\bar E-E_1)$ and $\bar E-E_1\le(E_2-E_1)+w_m$: $\phi(c)\le-(1-\theta-\tau_1)D+\theta w_m(c)$.
+
+\emph{Step 3, the circle.} On $\partial D_\rho(c_0)$, using $\bar E\ge E_2$, $-\phi\le(E_2-E_1)(1-t-\theta)+\sum_{i\ge2}(E_i-E_2)|c_i|^2$. For $2\le i\le m$, $E_i-E_2\le w_m$; for $i>m$, $E_i-E_2=(E_i-E_m)+w_m$, and $\sum_{i>m}(E_i-E_m)|c_i|^2=a_m$. So the sum is at most $(1-t)w_m+a_m$. Since $t\ge\tau_2\ge1-\theta$, $(E_2-E_1)(1-t-\theta)\le-(\tau_2-1+\theta)D$. So $-\phi\le-(\tau_2-1+\theta)D+(1-t)w_m+a_m$ on the circle.
+
+\emph{Step 4.} Combining Steps 1 to 3: $(1-\theta-\tau_1)D-\theta w_m(c)\le-(\tau_2-1+\theta)D+\max_\partial[(1-t)w_m+a_m]+d^2W\rho^2/2$, which is the claim. For $m=2$ take $\theta=1-\tau_2\in(0,1/2]$ if $\tau_2<1$, and let $\theta\to0$ if $\tau_2=1$.
+\end{proof}
+
+Where extremality enters: only in Step 2. For a middle band the analogue is false; for the pencil $[[0,0,-\bar q],[0,0,\rho],[-q,\rho,0]]$ with $e=e_2$, $c=0$ and the circle $|q|=R\ge\rho$ the left side is positive while the analogue of the right side vanishes.
+
+\input{app_extremal}
+
+\section{Theorem~\ref{thm:V}}\label{app:V}
+
+Source: \texttt{proof\_uncertainty.md}, Sections 1 and 2, with the patches of its review record applied (two referees: Codex, \texttt{out\_codex\_referee\_new.txt}, and Neon, \texttt{out\_agy\_referee\_new.txt}). Conventions as in Section~\ref{sec:setting}; after the reflection $k_y\mapsto-k_y$, which changes neither $T$ nor $\int F^2$, $C=1$, $F=\tr g-4e_z$ and $T=(2/\pi)\int e_z$. Since the Brillouin zone has area $4\pi^2$ and $\langle F\rangle=1/(2\pi)$, $1+\sigma_F^2=\int_{\Tor}F^2$.
+
+\emph{Proof of (a).} If $T\ge1/4$: by Cauchy Schwarz $\int F^2\ge(\int F)^2/(4\pi^2)=1$, so $T\int F^2\ge1/4$. If $T<1/4$: let $\lambda=\lambda_\pi(P)<\pi$ and $D$ a disc of radius $\lambda$ with $\int_D\tr g=\pi$ (Lemma~\ref{lem:lambdapi}; the disc is embedded in $\Tor$). Then
+\[
+\int_DF=\int_D\tr g-4\int_De_z\ \ge\ \pi-4\cdot\frac{\pi T}{2}=\pi(1-2T)\ \ge\ \frac\pi2 ,
+\]
+and by Cauchy Schwarz $\int_{\Tor}F^2\ge\int_DF^2\ge(\pi/2)^2/(\pi\lambda^2)=\pi/(4\lambda^2)$. By Theorem~\ref{thm:R}, $\lambda^2\le T/c_N$. So $T\int F^2\ge\pi c_N/4$. $\square$
+
+\emph{Proof of (b).} Apply the reflection to every $P_j$ with $C_j=-1$; it leaves $T_j$, $\lambda_\pi(P_j)$ and $\int F_j^2$ unchanged, so $C_j=1$ for all $j$. Let $T_j\to0$, $\lambda_j=\lambda_\pi(P_j)$, and $c_j$ centres with $\int_{D_{\lambda_j}(c_j)}\tr g=\pi$. It suffices to show that every subsequence has a further subsequence along which $\liminf T_j\int F_j^2\ge2/3$. Take the subsequence of Proposition~5 of \texttt{proof\_rigidity.md}: $\lambda_j\to0$ and, for $\tilde P_j(\kappa)=P_j(c_j+\lambda_j\kappa)$, $\tr g(\tilde P_j)\,d^2\kappa\to2(1+|\kappa|^2)^{-2}d^2\kappa$ vaguely on $\R^2$. Put $\tilde F_j(\kappa)=\lambda_j^2F_j(c_j+\lambda_j\kappa)$, the curvature of $\tilde P_j$. Since $\tilde F_j=\tr g(\tilde P_j)-4e_z(\tilde P_j)$ and $\int_{D_R}e_z(\tilde P_j)\le\pi T_j/2\to0$ whenever $R\lambda_j<\pi$, also $\tilde F_j\,d^2\kappa\to2(1+|\kappa|^2)^{-2}d^2\kappa$ vaguely. Let $A=\liminf_j\lambda_j^2\int F_j^2$. If $A<\infty$ pass to a subsequence with $\lambda_j^2\int F_j^2\to A$. For fixed $R$ and large $j$,
+\[
+\int_{D_R}\tilde F_j^2\,d^2\kappa=\lambda_j^2\int_{D_{R\lambda_j}(c_j)}F_j^2\,d^2k\le\lambda_j^2\int_{\Tor}F_j^2 ,
+\]
+so $\tilde F_j$ is bounded in $L^2(D_R)$; a subsequence converges weakly in $L^2(D_R)$, the limit is $2(1+|\kappa|^2)^{-2}$ by the vague convergence, and lower semicontinuity of the norm gives $\int_{D_R}4(1+|\kappa|^2)^{-4}d^2\kappa\le A$. As $R\to\infty$, $\int_{\R^2}4(1+|\kappa|^2)^{-4}d^2\kappa=8\pi\int_0^\infty\varrho(1+\varrho^2)^{-4}d\varrho=4\pi/3$. So $\liminf\lambda_j^2\int F_j^2\ge4\pi/3$ in all cases. By Theorem~\ref{thm:S}, $\liminf T_j/\lambda_j^2\ge1/(2\pi)$. Both sequences are nonnegative and both lower limits are positive, so $\liminf T_j\int F_j^2\ge(1/2\pi)(4\pi/3)=2/3$. $\square$
+
+\emph{Remarks.} (1) The same argument with the maximum gives $\liminf T_j\max|F_j|\ge1/\pi$. (2) The value $2/3$ is the product of two asymptotic lower bounds. The source attributes it to a ``free bubble'' with $T=s^2/(2\pi)$; the referee pointed out that an exactly ideal plane bubble has $T=0$, so that attribution is not used here, and we make no claim that $2/3$ is approached. For the same reason we do not repeat the source's statement that $c'_N$ must tend to $0$ as $N\to\infty$. (3) The referee found that the grid of the numerical check (\texttt{uncertainty\_check.py}) is coarser than the source states; the numbers in Section~\ref{sec:uncertainty} are reported as grid samples for that reason.
+
+\section{Theorem~\ref{thm:Fprime}}\label{app:Fprime}
+
+Source: \texttt{proof\_extremal\_reduction.md}, Sections 1 to 3, with the patches of its review record (two referees, Codex and Neon) applied. The statement is for $C=1$; a band with $C=-1$ is first reflected by $k_y\mapsto-k_y$. If $3.2\lambda\ge\pi$, Theorem~\ref{thm:R} alone gives $T\ge c_N(\pi/3.2)^2\ge c_N(\pi/3.2)^2r$, so we may assume $3.2\lambda<\pi$. Further: $\|\Delta H(k)\|\le d^2W$ holds for the operator norm (Lemma~\ref{lem:bernsteinmatrix}), not for the Hilbert Schmidt norm; $\|P-L\|$ is the Hilbert Schmidt norm. Lowest band isolated with gap $D$, $\psi_1$ its eigenvector, $P$ its projector; for the highest band replace $H$ by $-H$.
+
+\begin{lemma}[pointwise]\label{lem:Q1}
+Let $M$ be a positive semidefinite Hermitian $N\times N$ matrix with $M\le W$, $\psi$ a unit vector with $M\psi=0$ and $M\ge D(1-|\psi\rangle\langle\psi|)$. Let $\Pi$ be a two dimensional subspace with orthonormal basis $(\hat a,\hat b)$, $\eta=(1-p_\Pi)\psi$, $\delta=|\eta|$ and $v=\langle\hat b,M\hat b\rangle-\langle\hat a,M\hat a\rangle$. If $\delta^2\le1/2$, put $t'=|\langle\hat b,\psi\rangle|^2/(1-\delta^2)$; then (i) $t'\ge3/4$ implies $v\le6W\delta^2$; (ii) $t'\le1/4$ implies $v\ge D/4-10W\delta^2$; (iii) $|v|\le W$ for every $\delta$, by $0\le M\le W$.
+\end{lemma}
+\begin{proof}
+$\varphi=p_\Pi\psi/(1-\delta^2)^{1/2}$ is a unit vector of $\Pi$; let $\chi\in\Pi$ be a unit vector orthogonal to it. Write $\hat b=\alpha\varphi+\beta\chi$, so $|\alpha|^2=t'$, $|\beta|^2=1-t'$, and $\hat a=e^{i\theta}(-\bar\beta\varphi+\bar\alpha\chi)$. Then $v=(2t'-1)(M_{\varphi\varphi}-M_{\chi\chi})+4\operatorname{Re}(\bar\alpha\beta M_{\varphi\chi})$. Since $M\psi=0$ and $p_\Pi\psi=\psi-\eta$, $M_{\varphi\varphi}=\langle\eta,M\eta\rangle/(1-\delta^2)\le2W\delta^2=:m$. By Cauchy Schwarz for the semidefinite form, $|M_{\varphi\chi}|\le(mX)^{1/2}$ with $X=M_{\chi\chi}\ge0$, and $|\bar\alpha\beta|\le1/2$. (i) $v\le m-X/2+2(mX)^{1/2}\le3m$. (ii) $v\ge X/2-m-2(mX)^{1/2}\ge X/4-5m$, and $\chi\perp p_\Pi\psi$, $\chi\perp\eta$ give $\chi\perp\psi$, so $X\ge D$. (iii) Both diagonal entries lie in $[0,W]$.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm:Fprime}.} If $T>\delta':=\min(\delta_Q,1/(2\cdot10^4C_Q))$ then $T>\delta'r$ since $r\le1$. Let $T\le\delta'$, $\lambda=\lambda_\pi(P)$, $c^*$ a centre, $L$ the line map of (Q) with the basis of (Q2), translated so that $z_L=0$; then $|c^*|\le\lambda/8$.
+
+\emph{Step 1.} $u=(\langle\hat b,H\hat b\rangle-\langle\hat a,H\hat a\rangle)/2$ is a real trigonometric polynomial with $|\Delta u|\le\|\Delta H\|_{\rm op}\le d^2W$. The mean value formula gives $u(c)\le\operatorname{mean}_{\partial D_\rho(c)}u+d^2W\rho^2/4$ for every $c$ and $\rho$ ($H$ regarded as periodic on $\R^2$). With $M=H(k)-E_1(k)$ and $\psi=\psi_1(k)$, $2u(k)=v(k)$ of Lemma~\ref{lem:Q1}.
+
+\emph{Step 2.} Let $\delta(k)=|(1-p_\Pi)\psi_1(k)|$ and $t_L(k)=\tr(L(k)|\hat b\rangle\langle\hat b|)=|k|^2/(s^2\lambda^2+|k|^2)$. Then $2\delta^2\le\|P-L\|^2$ and $|t-t_L|\le\|P-L\|$ for $t=|\langle\hat b,\psi_1\rangle|^2$. Call $k$ bad if $\|P(k)-L(k)\|\ge1/16$. On the inner disc $B=D_{\lambda/8}(c^*)$, good points have $t'<1/4$; on the annulus $\{2.7\lambda\le|k-c^*|\le3\lambda\}$, good points have $t'>3/4$ (this uses $|z_L-c^*|\le\lambda/8$ and $7/8\le s\le8/7$ from (Q2)).
+
+\emph{Step 3.} Fix $\rho=2.85\lambda$ and average the mean value inequality over $c\in B$. The right side becomes $\int u\,d\nu$ with a probability density $\nu\le1/(2\lambda^2)$ supported in the annulus. With $I=\int_{D_{3.2\lambda}(c^*)}\|P-L\|^2\le C_Q\lambda^2T$, the set of bad points in $D_{3.2\lambda}(c^*)$, which contains $B$ and the annulus, has measure at most $256\,I$. Lemma~\ref{lem:Q1} gives $\operatorname{mean}_Bu\ge(D/8)(1-5216C_QT)-55C_QWT-2608C_QWT$ and $\int u\,d\nu\le65C_QWT$.
+
+\emph{Step 4.} So $(D/8)(1-5216C_QT)\le2728C_QWT+d^2W\rho^2/4$. With $T\le1/(2\cdot10^4C_Q)$ the bracket is at least $1/2$, and $\rho^2\le9\lambda^2\le9T/c_N$ by Theorem~\ref{thm:R}. Hence $r\le(43648\,C_Q+36d^2/c_N)\,T$. $\square$
+
+The referee checked each threshold and constant ($t_L\le4/53$ on $B$, $t_L\ge1225/1481>0.82$ on the annulus, the arc length bound for $\nu$, $16384/\pi<5216$, $32/\pi<11$, $64.75<65$, $55+2608+65=2728$, $16\cdot2728=43648$). If one insists that $D_{3.2\lambda}(c^*)$ be embedded in $\Tor$, the case $3.2\lambda\ge\pi$ is treated separately; there Theorem~\ref{thm:R} alone gives a stronger bound (referee remark).
+
+\section{Theorem~\ref{thm:Q}}\label{app:Q}
+
+Source: \texttt{proof\_Q.md}, Sections 1 to 7, with the patches P1 to P4 of its review record applied in place. Conventions: $P$ a smooth field of rank one projectors, $\psi$ a local unit vector in its range, $Q=1-P$, $e_z=|Q\dz\psi|^2$, $e_{\bar z}=|Q\dzb\psi|^2$, $\tr g=2(e_z+e_{\bar z})$, $F=2(e_{\bar z}-e_z)$, $C=1$, $T=(2/\pi)\int_{\Tor}e_z$, so $\int_Ae_z\le\pi T/2$ for every $A$. Inner products are conjugate linear in the first argument. $\|\cdot\|$ on matrices is the Hilbert Schmidt norm; $[v]$ is the projector onto $\C v$. A function $f$ of $\kappa$ is antiholomorphic if $\partial_\kappa f=0$. For nonzero $u,v$,
+\begin{equation}\label{eq:Q11}
+\|[u]-[v]\|\le\sqrt2\,|u-v|/|v| .
+\end{equation}
+For a unit vector $e$ put $t=t_e=|\langle e,\psi\rangle|^2$; on $\{t>0\}$ let $Y=\psi/\langle e,\psi\rangle$, $y=Y-e\perp e$ (so $1+|y|^2=1/t$), $\psi_e=Pe/t^{1/2}$ and $a_e=i\langle\psi_e,d\psi_e\rangle$. Inherited from the rigidity file: on a closed disc a smooth unit frame exists and $d\,a(\psi)=F\,dx\wedge dy$ for every smooth local unit frame (its Lemma~1; the proof there is local, so it applies on any open set); Lemma~3 (one good circle); Proposition~5 (Section~\ref{sec:nband}); Theorem~\ref{thm:R}; and $T>0$. Cited: the Cauchy Pompeiu formula and Young's inequality; Cauchy's theorem, the residue theorem, the mean value property, the maximum principle, Rouch\'e's theorem and removable singularities; the Weierstrass zeta function $\zeta$ of $\Gamma=2\pi\Z+2\pi i\Z$, with simple poles of residue $1$ at $\Gamma$, $\zeta_r=\zeta-1/z$ holomorphic in $|z|<2\pi$, and $\zeta(z-a)-\zeta(z)$ $\Gamma$ periodic; Stokes in the form $\int_A\partial_z\Psi\,dx\,dy=(i/2)\oint_{\partial A}\Psi\,d\bar z$.
+
+\begin{lemma}[chart formulas]\label{lem:Q0}
+With $s=\langle e,\psi\rangle$, $p=\langle y,\dzb y\rangle$ and $q=\langle y,\dz y\rangle$: (1) $|\dz y|^2=|\dz Y|^2\le e_z/t^2$; (2) $q=-\langle e,Q\dz\psi\rangle/(\bar ss^2)$, so $t^3|q|^2\le(1-t)e_z\le e_z$; (3) $\dz t=-t^2(\bar p+q)$; (4) $a_e=-t\operatorname{Im}\langle y,dy\rangle$; (5) $dt\wedge a_e=-2t^3(|p|^2-|q|^2)\,dx\wedge dy$.
+\end{lemma}
+\begin{proof}
+(1) $\dz(\psi/s)=Q\dz\psi/s-\psi\langle e,Q\dz\psi\rangle/s^2$; the two terms are orthogonal and $|\langle e,Q\dz\psi\rangle|^2\le(1-t)e_z$, so $|\dz Y|^2\le e_z/t+(1-t)e_z/t^2=e_z/t^2$. (2) $\langle e,\dz y\rangle=0$, so $q=\langle Y,\dz Y\rangle$, which is the stated value. (3) $t=1/(1+|y|^2)$. (4) $\langle\psi_e,d\psi_e\rangle=i\operatorname{Im}\langle Y,dY\rangle/|Y|^2$ and $\langle Y,dY\rangle=\langle y,dy\rangle$. (5) With $\beta=\langle y,dy\rangle=q\,dz+p\,d\bar z$, $dt=-2t^2\operatorname{Re}\beta$, $a_e=-t\operatorname{Im}\beta$ and $\operatorname{Re}\beta\wedge\operatorname{Im}\beta=(|q|^2-|p|^2)\,dx\wedge dy$.
+\end{proof}
+
+A cut off pair is $0<\tau_1<\tau_2<1$ with a smooth nondecreasing $\theta:\R\to[0,1]$, $\theta=0$ on $(-\infty,\tau_1]$, $\theta=1$ on $[\tau_2,\infty)$ and $\vartheta:=\sup\theta'\le2/(\tau_2-\tau_1)$; $\chi=1-\theta$.
+
+\begin{lemma}[weighted flux identity]\label{lem:QA}
+Let $\Omega$ be a compact surface with smooth boundary in $\Tor$ or $\R^2$ ($\Omega=\Tor$ allowed), $P$ smooth near $\Omega$, $e$ a unit vector, $(\tau_1,\tau_2,\theta)$ a cut off pair, and $t>\tau_2$ on $\partial\Omega$. With the defect $\delta_\Omega(P,e)=\int_\Omega F-\oint_{\partial\Omega}a_e$,
+\[
+\int_\Omega\chi(t)F+2\int_\Omega\theta'(t)\,t^3|p|^2=\delta_\Omega(P,e)+2\int_\Omega\theta'(t)\,t^3|q|^2 .
+\]
+\end{lemma}
+\begin{proof}
+$\theta(t)a_e$, extended by $0$ to $\{t<\tau_1\}$, is a smooth form near $\Omega$, and $d(\theta(t)a_e)=\theta'(t)\,dt\wedge a_e+\theta(t)F\,dx\wedge dy$. By Stokes and $\theta(t)=1$ on $\partial\Omega$, $\oint_{\partial\Omega}a_e=\int_\Omega\theta'\,dt\wedge a_e+\int_\Omega\theta F$. Subtract from $\int_\Omega F$ and use Lemma~\ref{lem:Q0}(5).
+\end{proof}
+
+\begin{lemma}[the defect]\label{lem:QAp}
+(a) For an open disc $D$ with $t_e>0$ on $\partial D$, $\delta_D(P,e)=-2\pi$ times the winding number of $\langle e,\psi\rangle$ along $\partial D$ for a frame $\psi$ on $\bar D$, so $\delta_D\in2\pi\Z$; and $a_e=-\operatorname{Im}\langle e,P(dP)e\rangle/t_e$. (b) If $P_j\to\Phi$ uniformly on $\partial D$ with $\sup_j\oint_{\partial D}\|\partial_\tau P_j\|^2ds<\infty$, $t_e(\Phi)>0$ on $\partial D$ and $\int_DF(P_j)\to\int_DF(\Phi)$, then $\delta_D(P_j,e)=\delta_D(\Phi,e)$ for large $j$. (c) For $\Phi=[\hat a+\bar\kappa\hat b]$ and $D=D_R$: $\delta_D(\Phi,\hat a)=0$, $\delta_D(\Phi,\hat b)=2\pi$. (d) For $C=1$, an open disc $D$ whose closure is a smoothly embedded closed disc in $\Tor$ (radius $<\pi$), and $\Omega=\Tor\setminus D$: $\delta_\Omega(P,e)=2\pi-\delta_D(P,e)$. Integrality holds for discs, the torus and disc complements, which are the only regions used (patch P2; for a general connected compact $\Omega$ with nonempty boundary the pulled back line bundle is trivial and the same winding formula holds).
+\end{lemma}
+\begin{proof}
+(a) On $\partial D$, $\psi_e=e^{-i\vartheta}\psi$ with $e^{i\vartheta}=s/|s|$, so $a_e=a(\psi)+d\vartheta$ and $\int_DF=\oint a(\psi)$. (b) By (a) it suffices that $\oint\langle e,(P_j/t_j)(\partial_\tau P_j)e\rangle\,ds\to\oint\langle e,(\Phi/t_\Phi)(\partial_\tau\Phi)e\rangle\,ds$; the difference splits into a term bounded by $\sup\|P_j/t_j-\Phi/t_\Phi\|\,(|\partial D|\oint\|\partial_\tau P_j\|^2)^{1/2}\to0$ and a term that, after integration by parts on the closed curve, is $-\oint\langle e,\partial_\tau(\Phi/t_\Phi)(P_j-\Phi)e\rangle\to0$. Both sides lie in $2\pi\Z$. (c) $t_{\hat a}(\Phi)>0$ on $\bar D_R$; for $\hat b$, $\psi_{\hat b}=(\kappa/|\kappa|)\psi_\Phi$. (d) $\int_\Omega F=2\pi-\int_DF$ and $\partial\Omega=-\partial D$.
+\end{proof}
+
+For a unit vector $e$ and a cut off pair let $V_e=\theta(t_e)\,Pe/t_e$, a smooth function of $P$ ($V_e=0$ where $t_e\le\tau_1$), with $|V_e|\le\tau_1^{-1/2}$ and $P=[V_e]$ where $\theta(t_e)>0$.
+
+\begin{lemma}\label{lem:QB}
+In the setting of Lemma~\ref{lem:QA} with $\delta_\Omega(P,e)=0$: $\int_\Omega\theta'(t)t^3|p|^2\le(\vartheta+1)\int_\Omega e_z$, and $\int_\Omega|\dz V_e|^2\le K\int_\Omega e_z$ with $K=K(\tau_1,\tau_2)=2/\tau_1^2+8\vartheta^2+4\vartheta$.
+\end{lemma}
+\begin{proof}
+$F\ge-2e_z$ and Lemma~\ref{lem:Q0}(2) in Lemma~\ref{lem:QA} give the first bound. Then $\dz V_e=\theta\dz Y+\theta'(\dz t)Y$, $|\theta\dz Y|^2\le e_z/\tau_1^2$, and $|\theta'(\dz t)Y|^2=\theta'^2t^3|\bar p+q|^2\le2\vartheta\theta't^3|p|^2+2\vartheta^2e_z$.
+\end{proof}
+
+Lemma~\ref{lem:QA} also gives $\int_\Omega\chi(t)\tr g\le(4+2\vartheta)\int_\Omega e_z$: this bounds the energy where $\chi=1$ and the weighted energy of the transition layer, not the unweighted energy of all of $\{t<\tau_2\}$ (patch P3).
+
+\begin{lemma}[Cauchy transform]\label{lem:QC}
+For $f$ smooth near $\bar D_R$, $S(\kappa)=\pi^{-1}\int_{D_R}f(\kappa')/\overline{(\kappa-\kappa')}\,d^2\kappa'$ is smooth in $D_R$, $\partial_\kappa S=f$ there, and $\|S\|_{L^2(D_R)}\le4R\|f\|_{L^2(D_R)}$ (Young's inequality with the kernel $1/(\pi\bar\kappa)$ on $D_{2R}$, of $L^1$ norm $4R$).
+\end{lemma}
+
+Fixed data. Interior pair $\tau_1=1/200$, $\tau_2=1/100$, $\vartheta\le400$, $K_a\le1361600$, $V^a=V_{\hat a}$. Exterior pair $\sigma_1=1/4$, $\sigma_2=1/2$, $\vartheta\le8$, $K_b\le576$, $V^b=V_{\hat b}$.
+
+\begin{proposition}[interior]\label{prop:QD}
+Let $P_j$ be smooth with $C=1$, $T_j\to0$, $\lambda_j=\lambda_\pi(P_j)$, $\int_{D_{\lambda_j}(c_j)}\tr g=\pi$, $\tilde P_j(\kappa)=P_j(c_j+\lambda_j\kappa)\to\Phi=[\hat a+\bar\kappa\hat b]$ as in Proposition~5, and for some $R_2\in(6,7)$ let $\tilde P_j\to\Phi$ uniformly on $\partial D_{R_2}$ with bounded $\oint\|\partial_\tau\tilde P_j\|^2$. Then for large $j$ there are antiholomorphic $h_j$ on $D_{R_2}$ with $h_j\to\hat a+\bar\kappa\hat b$ uniformly on $\bar D_{5.5}$ and $\int_{D_{5.5}}\|\tilde P_j-[h_j]\|^2\le C_BT_j$, $C_B=3136\pi K_a\le1.35\times10^{10}$.
+\end{proposition}
+\begin{proof}
+On $\bar D=\bar D_{R_2}$, $t_{\hat a}(\Phi)\ge1/50>\tau_2$, so $t_{\hat a}(\tilde P_j)>\tau_2$ on $\partial D$ for large $j$. Energies converge on $D$ and $\int_De_z\to0$, so fluxes converge, and Lemma~\ref{lem:QAp}(b), (c) give $\delta_D(\tilde P_j,\hat a)=0$. Lemma~\ref{lem:QB}: $\int_D|\partial_\kappa V^a_j|^2\le K_a\pi T_j/2$. Let $S_j$ be the Cauchy transform of $\partial_\kappa V^a_j$ (Lemma~\ref{lem:QC}) and $h_j=V^a_j-S_j$, antiholomorphic, with $\|S_j\|^2_{L^2(D)}\le392\pi K_aT_j$. $V^a_j\to\hat a+\bar\kappa\hat b$ in $L^2(D)$ (Lipschitz dependence on $P$ and $L^2$ convergence), so $h_j\to\hat a+\bar\kappa\hat b$ in $L^2(D)$ and, by the mean value property on discs of radius $1/2$, uniformly on $\bar D_{5.5}$. For large $j$, $|h_j|\ge1/2$ on $\bar D_{5.5}$. Let $B_j=\{\kappa\in D_{5.5}:\theta(t_{\hat a}(\tilde P_j))=0\}$ (patch P1). On $B_j$, $V^a_j=0$, $S_j=-h_j$, $|S_j|\ge1/2$ and $\|\tilde P_j-[h_j]\|^2\le2\le8|S_j|^2$. Off $B_j$, $\tilde P_j=[V^a_j]=[h_j+S_j]$ and \eqref{eq:Q11} gives $\|\tilde P_j-[h_j]\|^2\le8|S_j|^2$. Integrate.
+\end{proof}
+
+On the rescaled torus with fundamental square $Q_j=[-\pi/\lambda_j,\pi/\lambda_j)^2$ let $\eta$ be a smooth periodic cut off with $\eta=0$ on $|\kappa|\le4$, $\eta=1$ on $|\kappa|\ge5$ in $Q_j$, $|\partial_\kappa\eta|\le1$, $\partial_\kappa\eta$ supported in the annulus $A=\{4\le|\kappa|\le5\}$. For $|\alpha|\le3.2$ put $G_\alpha(\kappa)=\overline{\lambda_j[\zeta(\lambda_j(\kappa-\alpha))-\zeta(\lambda_j\kappa)]}$, periodic and antiholomorphic off its poles, which for $\alpha\ne0$ are $\alpha$ and $0$ in $D_4$ ($G_0\equiv0$; patch P4). Let $K_\zeta=\max_{|w|\le5.5}|\zeta_r'(w)|$.
+
+\begin{lemma}[test function]\label{lem:QZ}
+If $3.2\lambda_j\le1$, then on $\bar Q_j$, $G_\alpha=1/\overline{(\kappa-\alpha)}-1/\bar\kappa+E_\alpha$ with $|E_\alpha|\le K_\zeta|\alpha|\lambda_j^2$ and $E_\alpha$ antiholomorphic on $|\kappa|<5.2/\lambda_j$; $\sup_A|G_\alpha|\le1+3.2K_\zeta\lambda_j^2$ and $\|G_\alpha\|_{L^2(Q_j\setminus D_4)}\le7.1+21K_\zeta\lambda_j$.
+\end{lemma}
+\begin{proof}
+$\zeta=1/z+\zeta_r$; the segment from $\lambda_j\kappa$ to $\lambda_j(\kappa-\alpha)$ stays in $|w|\le5.45$. For $|\kappa|\ge4$, $|\kappa-\alpha|\ge|\kappa|/5$, which gives the bound on $A$ and $\int_{|\kappa|>4}|\alpha|^2|\kappa|^{-2}|\kappa-\alpha|^{-2}\le3.2^2\cdot25\pi/16$.
+\end{proof}
+
+\begin{proposition}[exterior]\label{prop:QE}
+In the setting of Proposition~\ref{prop:QD}, let also $\tilde P_j\to\Phi$ uniformly on $\partial D_{R_1}$, $R_1\in(3.5,4)$, with bounded $\oint\|\partial_\tau\tilde P_j\|^2$, and $V^b_j=V_{\hat b}(\tilde P_j)$. For large $j$: (i) $\int_{Q_j\setminus D_4}|\partial_\kappa V^b_j|^2\le K_b\pi T_j/2$; (ii) $|\int_AV^b_jG_\alpha\partial_\kappa\eta|\le\|G_\alpha\|_{L^2(Q_j\setminus D_4)}(K_b\pi T_j/2)^{1/2}$ for every $|\alpha|\le3.2$.
+\end{proposition}
+\begin{proof}
+(i) With $D=D_{R_1\lambda_j}(c_j)$ and $\Omega=\Tor\setminus D$: $t_{\hat b}>0.92>\sigma_2$ on $\partial\Omega$ for large $j$, $\delta_D(P_j,\hat b)=2\pi$ by Lemma~\ref{lem:QAp}(b), (c), so $\delta_\Omega=0$ by (d), and Lemma~\ref{lem:QB} applies on $\Omega\supset Q_j\setminus D_4$. (ii) $\int_{Q_j}\partial_\kappa(V^b_j\eta G_\alpha)=0$ by periodicity, and $\partial_\kappa(\eta G_\alpha)=G_\alpha\partial_\kappa\eta$; so $\int_AV^b_jG_\alpha\partial_\kappa\eta=-\int\eta G_\alpha\partial_\kappa V^b_j$; Cauchy Schwarz.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm:Q}.} Suppose not: there are $P_j$ with $T_j\le1/j$ and centres $c_j$ for which the conclusion with $C_Q=2.4\times10^{18}$ fails. By Proposition~5 and Lemma~3 of the rigidity file (applied twice on $D_8$, where $E(\tilde P_j;D_8)\le2\pi(1+T_j)$ once $8\lambda_j<\pi$) pass to a subsequence with $\tilde P_j\to\Phi$ and good circles of radii $R_2\in(6,7)$, $R_1\in(3.5,4)$; take $j$ large. Write $h_j=h^a\hat a+h^b\hat b+h^\perp$.
+
+\emph{Step 1.} By Rouch\'e, $\overline{h^b}$ has one simple zero $\kappa_0\to0$ in $D_{5.5}$, and $h^b=\overline{(\kappa-\kappa_0)}\,g$ with $g\to1$ uniformly on $\bar D_{5.5}$.
+
+\emph{Step 2.} $H=h_j/h^b=\hat b+\rho/\overline{(\kappa-\kappa_0)}+H_r$ with $\rho=n(\kappa_0)/g(\kappa_0)$, $n=h^a\hat a+h^\perp$, and $H_r$ antiholomorphic on $D_{5.5}$, orthogonal to $\hat b$, $H_r\to0$ uniformly and $\rho\to\hat a$. So $h_j=g[\rho+\overline{(\kappa-\kappa_0)}(\hat b+H_r)]$.
+
+\emph{Step 3.} On $A$, $V_{\hat b}([h_j])=H$, and $|V_{\hat b}(P)-V_{\hat b}(P')|\le52\|P-P'\|$; with Proposition~\ref{prop:QD}, $\int_A|V^b_j-H|\le52(9\pi)^{1/2}(C_BT_j)^{1/2}$.
+
+\emph{Step 4.} By Stokes and residues, $\int_AH\,G_\alpha\,\partial_\kappa\eta=(i/2)\oint_{|\kappa|=5}H\,G_\alpha\,d\bar\kappa=\pi[H_r(\alpha)-H_r(0)]+\pi\rho\,E_\alpha(\kappa_0)$: the constant part of $\bar H$ against $1/(\kappa-\alpha)-1/\kappa$ gives $0$; the pole part against the same rational function is $O(|\kappa|^{-3})$ with all poles inside, so $0$; the pole part against $\bar E_\alpha$ gives the $E_\alpha(\kappa_0)$ term; $\overline{H_r}$ against $1/(\kappa-\alpha)-1/\kappa$ gives $\overline{H_r(\alpha)-H_r(0)}$.
+
+\emph{Step 5.} With Step 3, Proposition~\ref{prop:QE}(ii), Lemma~\ref{lem:QZ} and $\lambda_j^2\le\lambda_j(T_j/c_N)^{1/2}$ (Theorem~\ref{thm:R}), for large $j$ and all $|\alpha|\le3.2$, $|H_r(\alpha)-H_r(0)|\le C_HT_j^{1/2}$ with $C_H=(104(9\pi)^{1/2}C_B^{1/2}+8(\pi K_b/2)^{1/2}+1)/\pi\le2.04\times10^7$.
+
+\emph{Step 6.} Let $b'=\hat b+H_r(0)$, $\ell=\rho+\overline{(\kappa-\kappa_0)}\,b'$, $\tilde L_j=[\ell]$, a line map with $|\ell|\ge1/2$ on $D_{3.2}$. Then $[h_j]=[\ell+\varepsilon_j]$ with $|\varepsilon_j|\le3.3\,C_HT_j^{1/2}$, so $\|[h_j]-\tilde L_j\|\le2\sqrt2\cdot3.3\,C_HT_j^{1/2}$ on $D_{3.2}$ by \eqref{eq:Q11}, and $\int_{D_{3.2}}\|\tilde P_j-\tilde L_j\|^2\le(2C_B+2\pi\cdot3.2^2\cdot8\cdot3.3^2C_H^2)T_j\le2.4\times10^{18}\,T_j$. Undoing the rescaling ($d^2k=\lambda_j^2d^2\kappa$, $3.2\lambda_j<\pi$) gives (Q1).
+
+\emph{Step 7.} Writing $\ell=\rho_\perp+\overline{(\kappa-\kappa_L)}\,b'$ with $\rho_\perp\perp b'$, the normal form has $s=|\rho_\perp|/|b'|\to1$ and $\kappa_L\to0$, which gives (Q2) for the same line map. Contradiction. $\square$
+
+The referee recomputed $C_B\le1.3415\times10^{10}$, $C_H\le2.0388\times10^7$ and the final coefficient $\le2.330\times10^{18}$. Through Theorem~\ref{thm:R}, the proof depends indirectly on Lemma~8 of the rigidity file and, for $N\ge3$, on its projection lemma (patch P4). The numerical checks of the source (\texttt{q\_check.py}) test the identity of Lemma~\ref{lem:QA} on one map and the periodicity of $\zeta(z-a)-\zeta(z)$; they do not test (Q1) on a family with $T\to0$.
+
+\section{Correspondence with the source files}\label{app:map}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{9.4cm}}
+\toprule
+This paper & Source\\
+\midrule
+\endhead
+Proposition~\ref{prop:J} & \texttt{proof.md} Proposition 1 (\texttt{exact\_J.py})\\
+Theorem~\ref{thm:family} & \texttt{proof.md} Theorem 1\\
+Theorem~\ref{thm:U} & \texttt{proof\_unconditional.md} Theorem U, Corollaries U1 to U3\\
+Theorem~\ref{thm:rangeD} & \texttt{proof.md} Theorem 3 (Section 4b)\\
+Theorem~\ref{thm:K} & \texttt{proof\_kappa1.md} Theorem K, Corollaries K1, K2, Proposition R\\
+Theorem~\ref{thm:larged} & \texttt{proof.md} Theorem 4 (Section 4c)\\
+Theorem~\ref{thm:Uprime} & \texttt{proof\_unconditional.md} Theorem U$'$ (Section 5b)\\
+Theorem~\ref{thm:R}, Corollary~\ref{cor:R2} & \texttt{proof\_rigidity.md} Theorem R, Corollaries R1, R2\\
+Proposition~\ref{prop:logbound} & \texttt{proof\_nband.md} Theorem A, Corollary A1\\
+Theorem~\ref{thm:S}, Corollary~\ref{cor:S1} & \texttt{proof\_rigidity.md} Theorem S, Corollary S1\\
+Corollary~\ref{cor:R3} & \texttt{proof\_rigidity.md} Corollary R3\\
+Theorem~\ref{thm:D} & \texttt{proof\_nband.md} Theorem D, Proposition D1\\
+Theorem~\ref{thm:three} & \texttt{proof\_three\_band.md} Theorem 1, Proposition 2, Theorem 3, Corollary 4\\
+Corollary~\ref{cor:three} & (a) \texttt{proof\_rigidity.md} Corollary R2 with $N=3$, $d=1$; (b) \texttt{proof\_three\_band.md} Corollary 4 item 2. The combination is made in this paper; \texttt{proof\_three\_band.md} Corollary 5 states the lower bound with a logarithm (its item 2) or in the gap scale class (its item 3)\\
+Section~\ref{sec:uncertainty}, Theorem~\ref{thm:V}, Appendix~\ref{app:V} & \texttt{proof\_uncertainty.md} Theorem V (a), (b), Sections 1, 2; numbers from its Section 3 table [NUMERICAL]; review record patches 1 to 7 (Codex and Neon)\\
+(Q), Theorem~\ref{thm:Fprime}, Lemma~\ref{lem:Q1}, Appendix~\ref{app:Fprime} & \texttt{proof\_extremal\_reduction.md} (Q), Lemma 1, Theorem F$'$; review record patches 1 to 9 (Codex and Neon)\\
+Theorem~\ref{conj:linear} & \texttt{proof\_Q.md} Corollary Q1 (Theorem Q with \texttt{proof\_extremal\_reduction.md} Theorem F$'$); the question is \texttt{proof\_nband.md} Section 6.3; $N=2$ from \texttt{proof\_unconditional.md} Theorem U, Corollary U1\\
+(Q), Theorem~\ref{thm:Q}, Lemmas~\ref{lem:Q0} to~\ref{lem:QZ}, Propositions~\ref{prop:QD}, \ref{prop:QE}, Appendix~\ref{app:Q} & \texttt{proof\_Q.md} Theorem Q, Lemmas 0, A, A$'$, B, C, Z, Propositions D, E, Sections 1 to 7, patches P1 to P4 of its review record; status from that record, \texttt{out\_codex\_referee\_Q.txt} and \texttt{out\_agy\_referee\_Q.txt} (findings 1 to 6)\\
+Section~\ref{sec:manybody} & \texttt{many\_body.md} Sections 0 (corrected list), 1, 2, 3, 3b, 3c, 3d, 4, 6b [NUMERICAL]; Section 6 there is withdrawn and not used; \texttt{out\_fci\_boson\_pes.txt} for the entanglement counts; \texttt{README.md} ``2026-11-28 eklemeleri'' item 3 for the $3\times6$ fermion cluster\\
+Numerical minimum $T\int F^2=0.6059$ & \texttt{proof\_uncertainty.md} review record patch 3 (\texttt{uncertainty\_opt.py}) [NUMERICAL]; the three orbital rerun is reported by the session lead only\\
+Related work on curvature fluctuation and on Rupflin and Woodward & \texttt{README.md} section ``2026-11-28 eklemeleri'' items 1, 2\\
+Theorem~\ref{thm:E}, Lemma~\ref{lem:G} & \texttt{proof\_extremal.md} Theorem E, Lemma G$_m$\\
+Theorem~\ref{thm:F}, Corollary~\ref{cor:E2} & \texttt{proof\_extremal.md} Theorem F, Corollary E2 (patched)\\
+Lemmas~\ref{lem:bernsteinmatrix}, \ref{lem:gradient}, \ref{lem:lambdapi} & \texttt{proof\_nband.md} Lemmas 1, 2; \texttt{proof\_rigidity.md} Lemma 0\\
+Lemmas~\ref{lem:3interl} to~\ref{lem:3vec} & \texttt{proof\_three\_band.md} Lemmas 1, 2, 3, 4, 5, 6 (in this order)\\
+Section~\ref{sec:twoband} numerical observations & \texttt{README.md} table and Section ``Neye dayan\i yor''; \texttt{proof\_kappa1.md} Sections 6 and 7 item 2; \texttt{proof.md} Section 4b\\
+Section~\ref{sec:physical} numbers & \texttt{three\_band.md} Section 1 [NUMERICAL]; \texttt{proof\_unconditional.md} Section 5b ``Physical reading''\\
+$T/r^2=4.07$ at $r=0.02205$ & \texttt{three\_band.md} Section 3 (third stage, \texttt{out\_nband\_mid\_stage3.txt}) [NUMERICAL]; the value 4.6 in \texttt{README.md} is the earlier second stage\\
+Numerical evidence (lowest band) & \texttt{three\_band.md} Section 4; \texttt{proof\_extremal.md} Section 7 C, D [NUMERICAL]\\
+$T/\lambda_\pi^2\approx0.208$ for a bubble family & \texttt{proof\_rigidity.md} Section 9 A [NUMERICAL]\\
+Open problem on $|C|=2$ & \texttt{README.md} ``Ayr\i\ g\"ozlem''; \texttt{out\_ideal\_deficit.json} [NUMERICAL]\\
+Related work & \texttt{genellemeler.md} Section 5; \texttt{three\_band.md} Section 6; \texttt{README.md}; \texttt{proof\_rigidity.md} Section 8\\
+\bottomrule
+\end{longtable}}
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

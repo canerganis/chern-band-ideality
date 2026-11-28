@@ -2,7 +2,7 @@
 
 Draft, 28 November 2026. The proofs have not been read by an independent human expert.
 
-This repository holds the code, the saved outputs, the source proof files and the referee reports for the paper "Ideal quantum geometry versus band gap in finite range Chern bands with orbitals at the same position" (M. C. Erganis, draft). The paper itself is distributed separately; a link will be added here.
+This repository holds the code, the saved outputs, the source proof files and the referee reports for the paper "Ideal quantum geometry versus band gap in finite range Chern bands with orbitals at the same position" (M. C. Erganis, draft). The PDF of the paper is distributed separately; a link will be added here. Its LaTeX source is in `paper/`.
 
 ## What is claimed
 
@@ -27,6 +27,7 @@ No mathematician has read the proofs. The author is not a specialist in geometri
 
 | Folder | What |
 |---|---|
+| `paper/` | LaTeX source of the paper and of the two page summary (no PDF here). `CHECK_REPORT.md` is an earlier claim by claim check of the main text against the proof files. |
 | `proofs/` | The Markdown proof files the appendices were transcribed from, with their review records. |
 | `referee_reports/` | AI referee reports and the prompts they were given. |
 | `code/` | Python scripts, their saved outputs (`out_*.txt`) and saved model parameters (`*.npy`, `*.pt`, `*.json`). |

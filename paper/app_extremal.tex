@@ -1,0 +1,136 @@
+% Appendix body: proofs of Theorem thm:E, Corollary cor:E2, Theorem thm:F and Lemma appE:H.
+% Source: proof_extremal.md, Sections 1, 3, 4, 5, with patches 1 to 6 of its review record merged.
+% To be \input after the remark that follows Lemma lem:G in Appendix app:extremal.
+
+\subsection{Conventions and inherited results}\label{appE:sec:conv}
+
+The notation $t$, $g_e$, $a_m$, $w_m$ is that fixed before Lemma~\ref{lem:G}; we write $a=a_2$. In this appendix $\|\cdot\|$ on matrices is the operator norm, and $E(P;A)=\int_A\tr g\,d^2k$ is the energy of $P$ on a set $A$. Everything is stated for the lowest band, isolated with gap $D=\min_k(E_2-E_1)>0$, with lowest eigenvector $\psi_1$ and projector $P$. For the highest band replace $H$ by $-H$; this keeps $d$, $W$, $D$ and $T$ and makes the band the lowest one. A band with $C=-1$ is first reflected by $k_y\mapsto-k_y$: $H(k_x,-k_y)$ is again a model of range $d$ with orbitals at the same position, its spectrum at $(k_x,-k_y)$ is that of $H$ at $(k_x,k_y)$, so $D$, $W$, $T$ and $\lambda_\pi$ are unchanged, discs go to discs of the same radius and energy, and pointwise conditions on the eigenvalues are preserved; the Chern number changes sign. So wherever Proposition~5 of the rigidity file is used below we may assume $C=1$.
+
+\emph{Bernstein.} By Lemma~\ref{lem:bernsteinmatrix}, $\|\Delta H\|\le\|\partial_x^2H\|+\|\partial_y^2H\|\le d^2W$, and for a unit vector $u\in\R^2$,
+\begin{equation}\label{appE:eq:E1}
+\|\partial_uH\|\le|u_x|\,\|\partial_xH\|+|u_y|\,\|\partial_yH\|\le(|u_x|+|u_y|)\,\frac{dW}{2}\le\frac{dW}{\sqrt2}.
+\end{equation}
+
+\emph{Inherited from \texttt{proof\_rigidity.md}} (the rigidity file, proved in Appendix~\ref{app:nband}), used as stated there except that for (E3b) the hypotheses are checked below. (E3a), (E3c) and (E3d) rest on H\'elein's regularity theorem \cite{Helein1991}; the proof of Lemma~3 in (E3b) does not, but its hypothesis that $\Phi$ is smooth is supplied here by (E3a).
+\begin{enumerate}[label=(E3\alph*)]
+\item\label{appE:I1} \emph{Proposition~5 (i).} Let $P_j:\Tor\to\CP^{N-1}$ be smooth with $C=1$ and $T_j\to0$, $\lambda_j=\lambda_\pi(P_j)$, and $c_j$ any point with $E(P_j;D_{\lambda_j}(c_j))=\pi$. Then $\lambda_j\to0$, and every subsequence has a further subsequence along which $\tilde P_j(\kappa):=P_j(c_j+\lambda_j\kappa)$ (with $P_j$ regarded as periodic on $\R^2$) converges weakly in $H^1$ on every disc and almost everywhere on $\R^2$ to $\Phi(\kappa)=[\hat a+\bar\kappa\hat b]$, the projector onto $\hat a+\bar\kappa\hat b$, with orthonormal $\hat a,\hat b\in\C^N$.
+\item\label{appE:I2} \emph{Lemma~3 (one good circle)}, applied to the subsequence of \ref{appE:I1} on $U=D_4$, as in Appendix~\ref{app:Q}. Its hypotheses (the setting of Lemma~2 of the rigidity file with $\Phi$ smooth) hold there: $E(\tilde P_j;D_4)\le2\pi(1+T_j)$ once $4\lambda_j<\pi$ (the bound (4.1) in the proof of Proposition~5), $\tilde P_j\to\Phi$ weakly in $H^1(D_4)$, and $\Phi$ is smooth. Conclusion: for $0<R_1<R_2<4$ there are $R\in(R_1,R_2)$ and a further subsequence along which $\tilde P_j\to\Phi$ uniformly on the circle $|\kappa|=R$. A further subsequence keeps the almost everywhere convergence of \ref{appE:I1}.
+\item\label{appE:I3} Theorem~\ref{thm:R}: $T\ge c_N\lambda_\pi(P)^2$ for every smooth $P:\Tor\to\CP^{N-1}$ with $|C|=1$.
+\item\label{appE:I4} Theorem~\ref{thm:S}, first statement: if $T_j\to0$ then $\liminf_jT_j/\lambda_\pi(P_j)^2\ge1/(2\pi)$.
+\end{enumerate}
+
+For the rank one projector $P(k)$ and a unit vector $e$, $t(k)=|\langle e,\psi_1(k)\rangle|^2=\tr(P(k)\,|e\rangle\langle e|)$, and for $v\ne0$, $\tr([v]\,|e\rangle\langle e|)=|\langle e,v\rangle|^2/|v|^2$. In particular
+\begin{equation}\label{appE:eq:tPhi}
+\tr\bigl(\Phi(\kappa)\,|\hat b\rangle\langle\hat b|\bigr)=\frac{|\kappa|^2}{1+|\kappa|^2}.
+\end{equation}
+
+\begin{lemma}[derivative of a spectral projector across a gap]\label{appE:lem:proj}
+Let $m<N$, $U\subset\R^2$ open, $\gamma>0$, and $E_{m+1}(k)-E_m(k)\ge\gamma$ for $k\in U$. Then the projector $\Pi(k)$ onto the eigenvectors of $E_1(k),\dots,E_m(k)$ is smooth on $U$, and $\|\partial_u\Pi\|\le\|\partial_uH\|/\gamma$ on $U$ for every unit vector $u\in\R^2$.
+\end{lemma}
+\begin{proof}
+Smoothness: near a point of $U$, $\Pi=(2\pi i)^{-1}\oint(\zeta-H)^{-1}d\zeta$ over a fixed contour that separates $E_1,\dots,E_m$ from $E_{m+1},\dots,E_N$; by continuity of the eigenvalues the same contour works in a neighbourhood. Write $\partial=\partial_u$ and $\Pi^\perp=1-\Pi$. Differentiating $\Pi^2=\Pi$ gives $(\partial\Pi)\Pi+\Pi(\partial\Pi)=\partial\Pi$; multiplying by $\Pi$ on both sides gives $\Pi(\partial\Pi)\Pi=0$, and by $\Pi^\perp$ on both sides gives $\Pi^\perp(\partial\Pi)\Pi^\perp=0$. Differentiate $[H,\Pi]=0$: $[\partial H,\Pi]+[H,\partial\Pi]=0$. Multiply by $\Pi^\perp$ on the left and $\Pi$ on the right and use $\Pi^\perp H=\Pi^\perp H\Pi^\perp$, $H\Pi=\Pi H\Pi$. With $X:=\Pi^\perp(\partial\Pi)\Pi$, $\nu=(E_m+E_{m+1})/2$ at the point considered, $A=\Pi^\perp(H-\nu)\Pi^\perp$ on $\operatorname{ran}\Pi^\perp$, $B=\Pi(H-\nu)\Pi$ on $\operatorname{ran}\Pi$ and $Z=-\Pi^\perp(\partial H)\Pi$, this reads
+\[
+AX-XB=Z,
+\]
+because the terms with $\nu$ cancel ($\Pi^\perp X=X=X\Pi$). The eigenvalues of $A$ are $E_i-\nu\ge\gamma/2$ ($i>m$) and those of $B$ are $E_i-\nu\le-\gamma/2$ ($i\le m$), so $\|e^{-sA}\|\le e^{-s\gamma/2}$ and $\|e^{sB}\|\le e^{-s\gamma/2}$ for $s\ge0$. Differentiating directly, $\frac{d}{ds}\bigl(e^{-sA}Xe^{sB}\bigr)=-e^{-sA}(AX-XB)e^{sB}=-e^{-sA}Ze^{sB}$, and $e^{-sA}Xe^{sB}\to0$ as $s\to\infty$; integrating over $s\in[0,\infty)$,
+\[
+X=\int_0^\infty e^{-sA}Ze^{sB}\,ds,\qquad\|X\|\le\int_0^\infty e^{-s\gamma}\|Z\|\,ds=\frac{\|Z\|}{\gamma}\le\frac{\|\partial H\|}{\gamma}.
+\]
+Finally $\partial\Pi=X+X^\dagger$ ($\partial\Pi$ is Hermitian and its diagonal blocks vanish), and for this block off diagonal matrix $(\partial\Pi)^2=X^\dagger X+XX^\dagger$ is block diagonal, so $\|\partial\Pi\|=\|X\|$.
+\end{proof}
+
+\subsection{Admissible circles exist when $T$ is small}\label{appE:sec:H}
+
+\begin{lemma}[Lemma H]\label{appE:H}
+For every $N\ge2$ there is $\delta_H(N)>0$ with the following property. Let $P:\Tor\to\CP^{N-1}$ be smooth with $|C|=1$, $T\le\delta_H$, $\lambda=\lambda_\pi(P)$, and $c_0$ any point with $E(P;D_\lambda(c_0))=\pi$. Then there are a unit vector $e$, a radius $\rho\in[2\lambda,3\lambda]$ and a point $c\in D_{\lambda/2}(c_0)$ with $t(c)\le1/4$ and $\min_{\partial D_\rho(c_0)}t\ge3/4$.
+\end{lemma}
+\begin{proof}
+By the reflection of Section~\ref{appE:sec:conv} we may assume $C=1$. If the lemma fails, there are $P_j$ with $T_j\to0$ and centres $c_j$ for which no triple $(e,\rho,c)$ works. Apply \ref{appE:I1} to $(P_j,c_j)$: on a subsequence $\tilde P_j\to\Phi=[\hat a+\bar\kappa\hat b]$ almost everywhere. By \ref{appE:I2} with $R_1=2$, $R_2=3$ there are $R\in(2,3)$ and a further subsequence with $\tilde P_j\to\Phi$ uniformly on $|\kappa|=R$. Take $e=\hat b$ and $\rho=R\lambda_j\in(2\lambda_j,3\lambda_j)$. On the circle $|k-c_j|=R\lambda_j$, $t=\tr(\tilde P_j(\kappa)|\hat b\rangle\langle\hat b|)\to R^2/(1+R^2)>4/5$ uniformly, by \eqref{appE:eq:tPhi}. Pick $\kappa_0$ with $|\kappa_0|<1/2$ at which $\tilde P_j(\kappa_0)\to\Phi(\kappa_0)$ (almost every $\kappa_0$ will do); then $t(c_j+\lambda_j\kappa_0)\to|\kappa_0|^2/(1+|\kappa_0|^2)<1/5$. So for large $j$ the triple $(\hat b,R\lambda_j,c_j+\lambda_j\kappa_0)$ works, with $c_j+\lambda_j\kappa_0\in D_{\lambda_j/2}(c_j)$, a contradiction.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:E}}\label{appE:sec:E}
+
+Let $\mathcal C$ be the class of Theorem~\ref{thm:E}: lowest isolated bands with $|C|=1$ of $N$ band models of range $d$ satisfying (i) and (ii) for all $k$. Put $\iota=1$ if $m<N$ and $\iota=0$ if $m=N$ (so the term $\eta^{-2}$ is present only when (ii) is), and $\omega=1/8$ if $m\ge3$, $\omega=0$ if $m=2$.
+
+\emph{Step 0, reduction.} Put
+\[
+\beta(R,\tau)=\frac{d^2R^2(1+\iota\eta^{-2})}{2\bigl(R^2/(1+R^2)-\tau-\omega\bigr)},
+\]
+which is continuous near $(R,\tau)=(1,0)$ with $\beta(1,0)=d^2(1+\iota\eta^{-2})/(2(1/2-\omega))$, and
+\[
+K=\frac{1}{2\pi\beta(1,0)}=\frac{1/2-\omega}{\pi d^2(1+\iota\eta^{-2})}.
+\]
+For $m=2$ this is $1/(2\pi d^2(1+\iota\eta^{-2}))$, for $m\ge3$ it is $3/(8\pi d^2(1+\iota\eta^{-2}))$; with the values of $\iota$ these are the four constants of Theorem~\ref{thm:E}. It suffices to show: for every sequence in $\mathcal C$ with $T_j\to0$, every $1<R_1<R_2<3$ and every $\tau\in(0,1/8)$,
+\begin{equation}\label{appE:eq:40}
+\liminf_j\frac{T_j}{r_j}\ \ge\ \frac{1}{2\pi\max_{R\in[R_1,R_2]}\beta(R,\tau)} .
+\end{equation}
+The right side is positive (the denominator of $\beta$ is at least $1/2-1/8-1/8>0$ for $R>1$, $\tau<1/8$) and tends to $K$ as $R_1,R_2\to1$ and $\tau\to0$. Indeed, if $T\ge c\,r$ failed on $\mathcal C$ for every $c>0$, there would be bands in $\mathcal C$ with $T_j/r_j\to0$, hence $T_j\to0$ (since $r_j\le1$), contradicting \eqref{appE:eq:40}. And a sequence in $\mathcal C$ with $r_j\to0$ and $\liminf T_j/r_j<K$ has a subsequence along which $T_j/r_j$ converges to a limit $L<K$; then $T_j\to0$, and \eqref{appE:eq:40} for this subsequence and all admissible $R_1,R_2,\tau$ gives $L\ge K$, a contradiction.
+
+Fix $R_1,R_2,\tau$ and a sequence in $\mathcal C$ with $T_j\to0$. By the reflection of Section~\ref{appE:sec:conv} we may assume $C_j=1$. Let $\lambda_j=\lambda_\pi(P_j)$ and $c_j$ a centre with $E(P_j;D_{\lambda_j}(c_j))=\pi$, and let $B_j$ be the closed disc of radius $3\lambda_j$ around $c_j$. Take any subsequence, and a further subsequence as in \ref{appE:I1}: $\lambda_j\to0$ and $\tilde P_j\to\Phi=[\hat a+\bar\kappa\hat b]$ almost everywhere on $\R^2$.
+
+\emph{Step 1, the vector $e_j$.} If $m=N$ put $e_j=\hat b$. If $m<N$, let $\Pi_j(k)$ be the projector onto the eigenvectors of $E_1(k),\dots,E_m(k)$ of $H_j$. By (ii) on the interior of $B_j$, Lemma~\ref{appE:lem:proj} with $\gamma=\eta W_j$ and \eqref{appE:eq:E1}, $\Pi_j$ is smooth there with $\|\partial_u\Pi_j\|\le(dW_j/\sqrt2)/(\eta W_j)=d/(\sqrt2\eta)$. Integrating along the segment from $c_j$ to $k$ (and using continuity of $\Pi_j$ on $B_j$, where the gap is at least $\eta W_j$, for $k$ on the boundary), for $|k-c_j|\le3\lambda_j$
+\begin{equation}\label{appE:eq:41}
+\|\Pi_j(k)-\Pi_j(c_j)\|\le|k-c_j|\,\frac{d}{\sqrt2\,\eta}\le\frac{3\lambda_jd}{\sqrt2\,\eta}\to0 .
+\end{equation}
+Pass to a subsequence with $\Pi_j(c_j)\to\Pi_\infty$, a projector of rank $m$. For every $|\kappa|<3$, $\tilde P_j(\kappa)\le\Pi_j(c_j+\lambda_j\kappa)$ (the lowest eigenvector lies in the range of $\Pi_j$), so $\tr\bigl(\tilde P_j(\kappa)(1-\Pi_j(c_j+\lambda_j\kappa))\bigr)=0$. By \eqref{appE:eq:41}, $\Pi_j(c_j+\lambda_j\kappa)\to\Pi_\infty$, so at every $|\kappa|<3$ where $\tilde P_j(\kappa)\to\Phi(\kappa)$, that is for almost every $|\kappa|<3$, $\tr(\Phi(\kappa)(1-\Pi_\infty))=0$, that is $(1-\Pi_\infty)(\hat a+\bar\kappa\hat b)=0$. So $\hat a+\bar\kappa\hat b\in\operatorname{ran}\Pi_\infty$ for almost every $|\kappa|<3$; taking two such $\kappa$ with different $\bar\kappa$ and subtracting, $\hat b$ and then $\hat a$ lie in $\operatorname{ran}\Pi_\infty$. Put $e_j=\Pi_j(c_j)\hat b/|\Pi_j(c_j)\hat b|$; since $\Pi_j(c_j)\hat b\to\Pi_\infty\hat b=\hat b$, $e_j$ is defined for large $j$ and $e_j\to\hat b$.
+
+\emph{Step 2, the bound on $a_m$.} Let $m<N$ and $|k-c_j|\le3\lambda_j$. Since $e_j\in\operatorname{ran}\Pi_j(c_j)$, $(1-\Pi_j(k))e_j=(\Pi_j(c_j)-\Pi_j(k))e_j$, of norm at most $|k-c_j|\,d/(\sqrt2\eta)$ by \eqref{appE:eq:41}. With $\psi_{i}$ the eigenvectors of $H_j(k)$, $(H_j-E_m)_+=\sum_i(E_i-E_m)_+|\psi_i\rangle\langle\psi_i|$, and the terms with $i\le m$ vanish; by (ii) at $k$ the eigenvectors with $i>m$ span $\operatorname{ran}(1-\Pi_j(k))$. Since $E_i-E_m\le E_N-E_1\le W_j$,
+\[
+a_m(k)=\sum_{i>m}(E_i-E_m)|\langle\psi_i,e_j\rangle|^2\le(E_N-E_m)\,|(1-\Pi_j(k))e_j|^2\le W_j\,\frac{|k-c_j|^2d^2}{2\eta^2}.
+\]
+For $m=N$, $(H_j-E_N)_+=0$, so $a_N\equiv0$.
+
+\emph{Step 3, the circle and the inner point.} By \ref{appE:I2} there are $R\in(R_1,R_2)$ and a further subsequence with $\tilde P_j\to\Phi$ uniformly on $|\kappa|=R$. With $t_j(k)=|\langle e_j,\psi_{1,j}(k)\rangle|^2=\tr(P_j(k)|e_j\rangle\langle e_j|)$ and $e_j\to\hat b$, \eqref{appE:eq:tPhi} gives
+\[
+\tau_{2,j}:=\min_{|k-c_j|=R\lambda_j}t_j\ \to\ \frac{R^2}{1+R^2}>\frac12 .
+\]
+Choose $\kappa_0$ with $|\kappa_0|^2/(1+|\kappa_0|^2)<\tau$ at which $\tilde P_j(\kappa_0)\to\Phi(\kappa_0)$; then $\tau_{1,j}:=t_j(c_j+\lambda_j\kappa_0)\to|\kappa_0|^2/(1+|\kappa_0|^2)<\tau$. Since $\tau<1/8$, $|\kappa_0|<1<R$, so $c_j+\lambda_j\kappa_0\in D_{R\lambda_j}(c_j)$.
+
+\emph{Step 4, Lemma~\ref{lem:G}.} For large $j$, $\tau_{1,j}\le1/2\le\tau_{2,j}$. Apply Lemma~\ref{lem:G} with $\theta=1/2$ (allowed, since $(m-1)/m\ge1/2$), $e=e_j$, $c_0=c_j$, $\rho=R\lambda_j$, $c=c_j+\lambda_j\kappa_0$:
+\[
+(\tau_{2,j}-\tau_{1,j})D_j\le\tfrac12w_m(c)+\max_{|k-c_j|=R\lambda_j}\bigl[(1-t_j)w_m+a_m\bigr]+\frac{d^2W_jR^2\lambda_j^2}{2}.
+\]
+If $m=2$, $w_2\equiv0$. If $m\ge3$, by (i) at $c$ and on the circle (both in $B_j$), $\tfrac12w_m(c)\le D_j/16$ and, since $1-t_j\le1-\tau_{2,j}\le1/2$ on the circle, $(1-t_j)w_m\le\tfrac12\cdot D_j/8=D_j/16$ there. So the $w$ terms add up to at most $\omega D_j$. By Step 2 on the circle, $\max a_m\le\iota\,W_jR^2\lambda_j^2d^2/(2\eta^2)$. Hence
+\[
+(\tau_{2,j}-\tau_{1,j}-\omega)\,D_j\le\frac{d^2W_jR^2\lambda_j^2}{2}\,(1+\iota\eta^{-2}).
+\]
+The left factor tends to $R^2/(1+R^2)-|\kappa_0|^2/(1+|\kappa_0|^2)-\omega$, so for large $j$ it exceeds $R^2/(1+R^2)-\tau-\omega\ge1/2-1/8-1/8>0$. Hence for large $j$
+\[
+r_j=\frac{D_j}{W_j}\le\beta(R,\tau)\,\lambda_j^2\le\max_{[R_1,R_2]}\beta(\cdot,\tau)\,\lambda_j^2 .
+\]
+
+\emph{Step 5.} By \ref{appE:I4}, $\liminf_jT_j/\lambda_j^2\ge1/(2\pi)$. With Step 4, \eqref{appE:eq:40} holds along the subsequence. Every subsequence of the original sequence has such a further subsequence, so \eqref{appE:eq:40} holds for the sequence. $\square$
+
+\emph{Remarks.} (1) For the existence of $c>0$, not its value, Theorem~\ref{thm:R} ($T\ge c_N\lambda_\pi^2$, \ref{appE:I3}) can replace Theorem~\ref{thm:S} in Step 5: it gives \eqref{appE:eq:40} with $c_N$ in place of $1/(2\pi)$, which is still positive. (2) Two bands. For $N=2$ only $m=N=2$ is possible, (i) and (ii) are void, and the class is that of all lowest isolated bands with $|C|=1$; the theorem gives $\liminf T/r\ge1/(2\pi d^2)$ as $r\to0$. Theorem~\ref{thm:U}, with the passage from $r_h$ to $D/W$ in Section~\ref{sec:physical}, gives the lower bound $2/(\pi d^2)$, four times larger (it is not attained at $d=1$, where the exact constant is $31/48$, Theorem~\ref{thm:K}); what this route shows is only that, given Theorem~\ref{thm:S}, the two band linear law follows from Lemma~\ref{lem:G} with no blow up of the polynomial. (3) Locality. Hypotheses (i) and (ii) are used only on $B_j$: Step 1 uses (ii) on the interior of $B_j$ and on segments from $c_j$ inside $B_j$, Step 2 uses it on $B_j$ (in fact on the circle $|k-c_j|=R\lambda_j$), and Step 4 uses (i) at $c$ and on that circle, both in $B_j$. The remaining inputs, Lemma~\ref{lem:G} (with the global gap $D_j$ and Lemma~\ref{lem:bernsteinmatrix}) and \ref{appE:I1} to \ref{appE:I4}, need no spectral hypothesis beyond an isolated lowest band with $|C|=1$.
+
+\subsection{Proof of Corollary~\ref{cor:E2}}\label{appE:sec:E2}
+
+The bands are lowest bands, isolated with $|C|=1$, and $T_j/r_j\to0$, hence $T_j\to0$ since $r_j\le1$. By Remark (3) above, the proof of Theorem~\ref{thm:E} applies verbatim to a sequence that satisfies (i) and (ii) only on $B_j$, for the given centres $c_j$ (Proposition~5 allows any centres of discs of radius $\lambda_j$ with energy $\pi$), with Lemma~\ref{appE:lem:proj} applied on the open disc $\operatorname{int}(B_j)$; it then gives \eqref{appE:eq:40}, so $\liminf T_j/r_j>0$. If an item failed along a subsequence, that subsequence would satisfy these local hypotheses for some $m$ and $\eta$, contradicting $T_j/r_j\to0$:
+
+(1) If $\min_{B_j}(E_3-E_2)/W_j\not\to0$, there are $\eta\in(0,1]$ and a subsequence with $E_3-E_2\ge\eta W_j$ on $B_j$. This is (ii) on $B_j$ with $m=2<N$; (i) is void.
+
+(2) Fix $m\in\{3,\dots,N-1\}$ and $\eta>0$. If the alternative failed for infinitely many $j$, then along those $j$, $E_m-E_2\le D_j/8$ and $E_{m+1}-E_m\ge\eta W_j$ on $B_j$; this is (i) and (ii) on $B_j$ (and then necessarily $\eta\le1$, since $E_{m+1}-E_m\le E_N-E_1\le W_j$). So the alternative holds for all $j$ beyond a threshold that depends on $m$ and $\eta$. For $m=N$: if $\max_{B_j}(E_N-E_2)\le D_j/8$ for infinitely many $j$, those $j$ satisfy (i) on $B_j$ with $m=N$, and (ii) is void.
+
+(3) For $N=3$, the second part of (2) with $m=N=3$ gives, for all large $j$, a point of $B_j$ with $E_3-E_2>D_j/8$, and (1) gives $\min_{B_j}(E_3-E_2)=o(W_j)$. $\square$
+
+So for $N=3$ a counterexample to the linear law would have had to have, within three bubble radii of the bubble centre, an intermediate band (band $3$) that comes within $o(W)$ of band $2$ at some point and rises more than $D/8$ above band $2$ at some point. For $N\ge4$ the corollary gives less: band $3$ still comes within $o(W)$ of band $2$ somewhere on $B_j$ (item 1), but only some band $m\ge3$ must exceed $E_2+D_j/8$ on $B_j$ (item 2 with $m=N$).
+
+\subsection{Proof of Theorem~\ref{thm:F}}\label{appE:sec:F}
+
+Let $c_N$ be the constant of Theorem~\ref{thm:R}. For $q\in(0,1]$, (M$_q$) denotes (M) with $C_MWT^q$ in place of $C_MWT$ in the last inequality. For a highest band apply the argument to the lowest band of $-H$, for which (M) is assumed as well. Let the band have excess $T$, gap $D$ and $r=D/W\le1$.
+
+\emph{The estimate (M).} If $T>\delta_M$ then $T>\delta_M\ge\delta_M r$. Otherwise take $(e,c_0,\rho,c)$ from (M). Then $\tau_2=\min_{\partial D_\rho(c_0)}t\ge3/4\ge1/2$ and $\tau_1=t(c)\le1/4<\tau_2$, so the case $m=2$ of Lemma~\ref{lem:G} applies, with $\tau_2-\tau_1\ge1/2$:
+\[
+\frac D2\le(\tau_2-\tau_1)D\le\max_{\partial D_\rho(c_0)}a+\frac{d^2W\rho^2}{2}\le C_MWT+\frac{9d^2}{2}W\lambda_\pi^2\le C_MWT+\frac{9d^2}{2c_N}WT,
+\]
+using $\rho\le3\lambda_\pi$ and $\lambda_\pi^2\le T/c_N$ (Theorem~\ref{thm:R}). Dividing by $W/2$, $r\le(2C_M+9d^2/c_N)\,T$. So $T\ge c\,r$ with $c=\min(\delta_M,1/(2C_M+9d^2/c_N))$.
+
+\emph{The estimate (M$_q$), $q\in(1/2,1]$.} Put $\delta'_M=\min(\delta_M,1)$. If $T>\delta'_M$ then $T>\delta'_M\ge\delta'_M r^{1/q}$, because $r\le1$ and $1/q\ge1$. If $T\le\delta'_M$, then $T\le\delta_M$, so (M$_q$) applies, and $T\le1$, so $T\le T^q$. The same chain gives
+\[
+\frac D2\le C_MWT^q+\frac{9d^2}{2c_N}WT\le\Bigl(C_M+\frac{9d^2}{2c_N}\Bigr)W\,T^q ,
+\]
+so $r\le(2C_M+9d^2/c_N)T^q$ and $T\ge(2C_M+9d^2/c_N)^{-1/q}r^{1/q}$. Hence $T\ge c_q\,r^{1/q}$ with $c_q=\min\bigl(\delta'_M,(2C_M+9d^2/c_N)^{-1/q}\bigr)$, an exponent $1/q\in[1,2)$. $\square$
+
+By Lemma~\ref{appE:H} the first two conditions of (M) can be met whenever $T\le\delta_H$, with $\rho\in[2\lambda_\pi,3\lambda_\pi]$ and $c\in D_{\lambda_\pi/2}(c_0)\subset D_\rho(c_0)$; the content of (M) is the third.
+
+\emph{Remarks.} (1) On the class $\mathcal C$ of Theorem~\ref{thm:E} (for fixed $m$, $\eta$), (M) holds, even with $W\lambda_\pi^2$ in place of $WT$. This is not Step 2 of that proof alone: Step 2 bounds $a_m$, while (M) concerns $a=a_2$, and for $m=N\ge3$ Step 2 gives $a_N\equiv0$ while $a_2$ can be positive. The link is the pointwise bound $a\le(1-t)w_m+a_m$, which is Step 3 of the proof of Lemma~\ref{lem:G} (there $\sum_{i\ge2}(E_i-E_2)|c_i|^2=a$). Claim: with $C'=9\iota d^2/(2\eta^2)+\max_{R\in[2,5/2]}\beta(R,1/16)/32$ there is $\delta>0$ such that every band of $\mathcal C$ with $T\le\delta$ admits $(e,c_0,\rho,c)$ with $\rho\le3\lambda_\pi$, $c\in D_\rho(c_0)$, $t(c)\le1/4$, $\min_{\partial D_\rho(c_0)}t\ge3/4$ and $\max_{\partial D_\rho(c_0)}a\le C'W\lambda_\pi^2$, hence $\le(C'/c_N)WT$ by Theorem~\ref{thm:R}. ($\beta$ is finite on $[2,5/2]\times\{1/16\}$, since there its denominator is at least $4/5-1/16-1/8>0$.) Otherwise there are bands of $\mathcal C$ with $T_j\to0$ that admit no such quadruple; the reflection of Section~\ref{appE:sec:conv} preserves the class and the four conditions, so $C_j=1$. Run the proof of Theorem~\ref{thm:E} on this sequence with $R_1=2$, $R_2=5/2$, $\tau=1/16$, and take $e=e_j$, $c_0=c_j$, $\rho=R\lambda_j$, $c=c_j+\lambda_j\kappa_0$. For large $j$ along the subsequence of that proof, $t(c)=\tau_{1,j}<1/16$ and $\min t=\tau_{2,j}\ge3/4$, because $R^2/(1+R^2)>4/5$. On the circle $1-t\le1/4$ and $w_m\le D_j/8$ by (i) ($w_2\equiv0$), so $a\le a_m+D_j/32$; Step 2 gives $a_m\le9\iota d^2W_j\lambda_j^2/(2\eta^2)$, and Step 4 gives $D_j\le\beta(R,1/16)W_j\lambda_j^2$. So the quadruple works for large $j$, a contradiction. For $m\ge3$ this uses the conclusion of Step 4, so it is a consistency check on $\mathcal C$, not a second route to Theorem~\ref{thm:E}; it says nothing about (M) outside $\mathcal C$. (2) A sufficient condition for (M) that involves only eigenvectors is $|P_{>E_2}(k)e|^2\le C_MT$ on the circle, where $P_{>E_2}(k)$ is the spectral projector of $H(k)$ onto the eigenvalues strictly above $E_2(k)$. Indeed $a=\sum_i(E_i-E_2)_+|\langle\psi_i,e\rangle|^2\le(E_N-E_2)|P_{>E_2}e|^2\le W|P_{>E_2}e|^2$. (3) Without a hypothesis on the bands above band $2$ the general bound is only $a\le(E_N-E_2)(1-t)\le W/4$ on a circle where $t\ge3/4$, a bound with $T^0$ in place of $T^q$, which gives nothing in the proof above. Theorem~\ref{thm:F} shows that (M) is sufficient; whether (M) holds for all lowest isolated bands with $|C|=1$ is open.

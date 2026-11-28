@@ -1,0 +1,284 @@
+% Proofs of Theorem thm:three (b), (c), (d) and of the gap scale lemma.
+% Source: proof_three_band.md, Sections 1 (S3, S4, S5), 4, 5, 6 (Corollary 4, Lemma 9),
+% with the review patches of out_agy_referee_three.txt that concern these parts
+% (finding 6: convention 2m/0=+infinity in C_w; finding 4: rho_3 <= min(rho_1, pi/2)).
+% To be \input in place of the placeholder at the end of Appendix app:three.
+
+\subsection{Conventions, two identities and cited facts}\label{appT:sec:conv}
+
+Source: \texttt{proof\_three\_band.md}, Sections 1, 4, 5 and 6 (Proposition 2, Theorem 3 with Lemmas 7 and 8, Corollary 4, Lemma 9), with the two patches of its review record that concern these parts (the convention $2m/0=+\infty$ in $C_w$, and $\rho_3\le\min(\rho_1,\pi/2)$). Fix $\mu>0$ and $\kappa>1$. For $0<\rho\le\rho_1$ the middle band is isolated and $C=-1$ in the convention of Section~\ref{sec:setting} (proof of Theorem~\ref{thm:three}(a) above). We write $\lambda=|k|$ for $k\in[-\pi,\pi]^2$, $\mathbb{D}_\varepsilon=\{k:|k|<\varepsilon\}$ and $K_\varepsilon=\{k\in[-\pi,\pi]^2:|k|\ge\varepsilon\}$.
+
+\emph{The excess is $e_{\bar z}$.} Since $\int F=2\pi C=-2\pi$ and $F=2(e_{\bar z}-e_z)$, we have $\int e_z=\int e_{\bar z}+\pi$, so for $0<\rho\le\rho_1$
+\begin{equation}\label{appT:eq:T}
+T=\frac{1}{2\pi}\Bigl(2\int_{\Tor}e_z+2\int_{\Tor}e_{\bar z}\Bigr)-1=\frac{2}{\pi}\int_{\Tor}e_{\bar z}\,d^2k .
+\end{equation}
+
+\emph{Density from an unnormalised vector.} Let $u$ be smooth and nonzero on an open set, with $u(k)$ in the eigenline of the band. Then $\psi=u/|u|$ is a local unit eigenvector, and $Q\dzb\psi=Q\dzb u/|u|$, because the derivative of $1/|u|$ multiplies $u$, which $Q$ kills. Hence $e_{\bar z}=|Q\dzb u|^2/|u|^2=(|u|^2|\dzb u|^2-|\langle u,\dzb u\rangle|^2)/|u|^4$. With the Lagrange identity $|a|^2|b|^2-|\langle a,b\rangle|^2=\sum_{i<j}|a_ib_j-a_jb_i|^2$ for $a,b\in\C^3$,
+\begin{equation}\label{appT:eq:dens}
+e_{\bar z}=\frac{\sum_{i<j}|u_i\,\dzb u_j-u_j\,\dzb u_i|^2}{|u|^4},
+\end{equation}
+where $\dzb$ acts on the components. The same holds for $e_z$ with $\dz$ in place of $\dzb$.
+
+\emph{Scaling.} If $\tilde P(x)=P(c+\rho x)$ with $\rho>0$, then by the chain rule $\tr g(\tilde P)(x)=\rho^2\tr g(P)(c+\rho x)$, so $\tr g\,d^2k$ is invariant under $k=c+\rho x$. We also use $\tr g=\tfrac12\sum_{i=x,y}\tr\bigl((\partial_iP)^2\bigr)$, which follows from $P=\psi\psi^\dagger$ and $\operatorname{Re}\langle\psi,\partial_i\psi\rangle=0$: $\tr((\partial_iP)^2)=2(|\partial_i\psi|^2-|\langle\psi,\partial_i\psi\rangle|^2)=2|Q\partial_i\psi|^2$.
+
+\emph{The middle eigenvalue.} By Lemma~\ref{lem:3char} with $E=E_2$ and $s_2=E_2+m$, $s_2N_{E_2}=\rho^2(2m-s_2)$. Since $N_{E_2}\ge0$ (Lemma~\ref{lem:3vec}),
+\begin{equation}\label{appT:eq:s2}
+s_2=\frac{2m\rho^2}{N_{E_2}+\rho^2}.
+\end{equation}
+
+\emph{Cited facts.} (K2) Weyl's inequality: the ordered eigenvalues of Hermitian matrices satisfy $|E_j(A)-E_j(B)|\le\|A-B\|$. (K3) Analytic perturbation theory in several real variables: a simple eigenvalue of a real analytic Hermitian matrix family, and its eigenprojector, are real analytic in the parameters (implicit function theorem for the characteristic polynomial at a simple root, then the Riesz projection). (K5) Riesz projection: $P=(2\pi i)^{-1}\oint(\zeta-H)^{-1}d\zeta$ over a circle that separates one eigenvalue from the others. (K6) $\int_0^\infty X^2(1+X)^{-5}dX=B(3,2)=\Gamma(3)\Gamma(2)/\Gamma(5)=1/12$.
+
+\begin{lemma}[elementary bounds]\label{appT:lem:elem}
+Put $\gamma=(\cos k_x+\cos k_y)/2$ and $\chi=(\cos k_x-\cos k_y)/2$. For all $k$,
+\begin{equation}\label{appT:eq:deriv}
+\dzb m=\mu q/2,\qquad\dzb q=\chi,\qquad\dzb\bar q=\gamma,\qquad\dzb|q|^2=\bar q\chi+q\gamma .
+\end{equation}
+For $k\in[-\pi,\pi]^2$ with $\lambda=|k|\le1$:
+\begin{enumerate}[label=\textup{(B\arabic*)}]
+\item $(\mu\lambda^2/2)(1-\lambda^2/12)\le m\le\mu\lambda^2/2$;
+\item $\lambda^2(1-\lambda^2/3)\le|q|^2\le\lambda^2$; in particular $|q|^2\ge2\lambda^2/3$;
+\item $1-\lambda^2/4\le\gamma\le1$ and $|\chi|\le\lambda^2/4$;
+\item $|\dzb|q|^2|\le|q|(|\chi|+\gamma)\le5\lambda/4$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$\partial_xm=\mu\sin k_x$ and $\partial_ym=\mu\sin k_y$, so $\dzb m=\mu q/2$. $\partial_xq=\cos k_x$ and $\partial_yq=i\cos k_y$, so $\dzb q=(\cos k_x+i\cdot i\cos k_y)/2=\chi$. $\partial_y\bar q=-i\cos k_y$, so $\dzb\bar q=(\cos k_x+\cos k_y)/2=\gamma$. The last identity is the product rule.
+(B1): $x^2/2-x^4/24\le1-\cos x\le x^2/2$ for all real $x$, and $k_x^4+k_y^4\le\lambda^4$. (B2): $\sin^2x=(1-\cos2x)/2\in[x^2-x^4/3,x^2]$ by the same inequality, and $k_x^4+k_y^4\le\lambda^4$; for $\lambda\le1$, $1-\lambda^2/3\ge2/3$. (B3): $\gamma=1-(1-\cos k_x)/2-(1-\cos k_y)/2$, and $|\cos k_x-\cos k_y|=|(1-\cos k_y)-(1-\cos k_x)|\le\max(k_x^2,k_y^2)/2$. (B4): from \eqref{appT:eq:deriv}, $|\dzb|q|^2|\le|q|(|\chi|+\gamma)\le\lambda(\lambda^2/4+1)\le5\lambda/4$, using $\gamma\ge0$ by (B3).
+\end{proof}
+
+These bounds are elementary inequalities for $\sin$ and $\cos$ and use nothing about $H$.
+
+\subsection{The flat band: proof of Theorem~\ref{thm:three}(d)}\label{appT:sec:flat}
+
+$H'(k)=H(k)+m(k)\,1$ has the same eigenvectors as $H$, hence the same $P$, $T$, $C$ and the same direct gaps, and $m$ has only nearest neighbour hopping. Its eigenvalues are $s_j=E_j+m$.
+
+\begin{proposition}\label{appT:prop:flat}
+Let $0<\rho\le\rho_1$. Then:
+\begin{enumerate}[label=(\arabic*)]
+\item $s_1\le-\rho$, $0\le s_2\le\rho$ and $s_3\ge\rho$ for every $k$, and $(s_1,s_2,s_3)=(-\rho,0,\rho)$ at $k=0$.
+\item The width $w(\rho)=\max_ks_2-\min_ks_2=\max_ks_2$ satisfies $w(\rho)\le C_w\rho^2$, where
+\[
+C_w=\sup_{k\ne0}\min\Bigl(\frac{2m}{|q|^2},\frac{1}{(\kappa-1)m}\Bigr)\ \le\ \max\Bigl(\frac{3\mu}{2},\frac{4.2}{(\kappa-1)\mu}\Bigr),
+\]
+with the convention $2m/0=+\infty$.
+\item $w(\rho)/\rho^2\to b^*=\sup_{k\ne0}2m/D_0$ as $\rho\to0$, and $\mu\le b^*\le C_w$.
+\item The indirect gaps are $\min_ks_2-\max_ks_1=\rho$ and $\min_ks_3-\max_ks_2=\rho-w(\rho)$. So the indirect gap of the middle band of $H'$ is exactly $\rho-w(\rho)\ge\rho(1-C_w\rho)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Item 1.} $s_1\le-\rho$ is Lemma~\ref{lem:3sign}(1), and $s_2\ge0$ is Lemma~\ref{lem:3interl}(1). For the rest, by Lemma~\ref{lem:3sign}(2) it is enough to show $D_0\ge(\kappa-1)m\rho$ for all $k$. If $m\le2\mu$, Lemma~\ref{lem:3lattice} gives $D_0\ge m[(2\mu-m)/\mu^2+2(\kappa-1)m]$; the bracket is affine in $m$ with values $2/\mu$ at $m=0$ and $4(\kappa-1)\mu$ at $m=2\mu$. If $m>2\mu$, $D_0\ge2(\kappa-1)m^2\ge4(\kappa-1)\mu m$. So $D_0\ge m\min(2/\mu,4(\kappa-1)\mu)$ always, and the claim holds when $\rho\le\min(2/((\kappa-1)\mu),4\mu)$. Both are implied by $\rho\le\rho_1$: $\rho_1\le2/((\kappa+3)\mu)<2/((\kappa-1)\mu)$, and $\rho_1\le2\mu/c_\kappa<4\mu$ because $c_\kappa>1/2$. The values at $k=0$ are in the proof of Theorem~\ref{thm:three}(a).
+
+\emph{Item 2.} By \eqref{appT:eq:s2} and $N_{E_2}\ge|q|^2$ (Lemma~\ref{lem:3vec}), $s_2\le2m\rho^2/|q|^2$ for $q\ne0$. By Lemma~\ref{lem:3interl}(3), $s_2\le\rho^2/((\kappa-1)m)$ for $m>0$. Every $k\ne0$ has $m>0$, and $s_2=0$ at $k=0$. This gives $w\le C_w\rho^2$. $C_w$ is finite: for $0<|k|\le1$, $m\le\mu|k|^2/2$ and $|q|^2\ge2|k|^2/3$ by (B1), (B2) of Lemma~\ref{appT:lem:elem}, so $2m/|q|^2\le3\mu/2$; for $k\in[-\pi,\pi]^2$ with $|k|\ge1$ some coordinate has modulus at least $2^{-1/2}$, so $m\ge\mu(1-\cos2^{-1/2})\ge0.239\mu$ and $1/((\kappa-1)m)\le4.2/((\kappa-1)\mu)$.
+
+\emph{Item 3.} $b^*\le C_w$ because $D_0\ge|q|^2$ and $D_0\ge2(\kappa-1)m^2$. Write $N=N_{E_2}$. With $E_2=-m+s_2$,
+\[
+N-D_0=(2m-s_2)\bigl((\kappa-1)m+s_2\bigr)-2(\kappa-1)m^2=s_2\bigl((3-\kappa)m-s_2\bigr),
+\]
+so, using $|3-\kappa|\le\kappa+3$ and $m\le4\mu$, $|N-D_0|\le C_w\rho^2\bigl((\kappa+3)\cdot4\mu+C_w\rho^2\bigr)\to0$ uniformly in $k$. Fix $\varepsilon\in(0,1]$. On $K_\varepsilon$, $D_0$ is bounded below by a positive constant (Lemma~\ref{lem:3rho0}), so by \eqref{appT:eq:s2} $s_2/\rho^2\to2m/D_0$ uniformly on $K_\varepsilon$. For $0<|k|<\varepsilon$, $s_2/\rho^2\le2m/|q|^2\le\mu/(1-\varepsilon^2/3)$ by (B1), (B2). And $b^*\ge\liminf_{k\to0}2m/D_0=\mu$, because $2m\ge\mu|k|^2(1-|k|^2/12)$ and $D_0\le|k|^2+(\kappa-1)\mu^2|k|^4/2$. Hence $\limsup w/\rho^2\le\max(b^*,\mu/(1-\varepsilon^2/3))\le b^*/(1-\varepsilon^2/3)$ for every $\varepsilon$, and $\liminf w/\rho^2\ge\sup_{K_\varepsilon}2m/D_0$ for every $\varepsilon$. Let $\varepsilon\to0$.
+
+\emph{Item 4.} By item 1, $\max s_1=-\rho$, $\min s_2=0$ and $\min s_3=\rho$, all attained at $k=0$, and $\max s_2=w$.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm:three}(d).} The first sentence of (d) is the first paragraph of this subsection. The bound on $w$, the limit of $w/\rho^2$ with $b^*\in[\mu,C_w]$, and the two indirect gaps are items 2, 3 and 4 of Proposition~\ref{appT:prop:flat}. $\square$
+
+\subsection{The limit of \texorpdfstring{$T/\rho^2$}{T/rho2}: proof of Theorem~\ref{thm:three}(b)}\label{appT:sec:limit}
+
+Put $a=\bar q/D_0$ and $b=2m/D_0$ for $k\ne0$. We prove: for every $\mu>0$ and $\kappa>1$ the integral $I=\int_{\Tor\setminus\{0\}}(|\dzb a|^2+|\dzb b|^2)\,d^2k$ is finite, and
+\[
+\lim_{\rho\to0}\frac{T(\rho)}{\rho^2}=c(\mu,\kappa)=\frac2\pi\,I+\frac{\mu^2}{6}.
+\]
+In particular $c\ge\mu^2/6>0$. By the proof of Theorem~\ref{thm:three}(a) (isolation and $C=-1$) and \eqref{appT:eq:T}, $T=(2/\pi)\int e_{\bar z}\,d^2k$ for $0<\rho\le\rho_1$.
+
+\begin{lemma}[far region]\label{appT:lem:far}
+Fix $\varepsilon\in(0,1]$. Then $\sup_{k\in K_\varepsilon}\bigl|e_{\bar z}(k;\rho)/\rho^2-(|\dzb a|^2+|\dzb b|^2)(k)\bigr|\to0$ as $\rho\to0$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1, $E_2\to-m$ in $C^1(K_\varepsilon)$.} $H(k;\rho)$ is real analytic in $(k,\rho)\in\Tor\times\R$. Let $k_0\in K_\varepsilon$. At $(k_0,0)$ the eigenvalue $-m(k_0)$ is simple (Lemma~\ref{lem:3rho0}: $g_\pm(k_0)>0$). By (K3) there are a neighbourhood $O$ of $(k_0,0)$ and a real analytic function $\tilde E$ on $O$ which is a simple eigenvalue of $H(k;\rho)$ and equals $-m(k_0)$ at $(k_0,0)$; shrinking $O$, $\tilde E$ is the only eigenvalue within half the gap $\min(g_+,g_-)(k_0)$ of $-m(k_0)$. The ordered eigenvalue $E_2(k;\rho)$ is continuous by (K2) and equals $-m(k_0)$ at $(k_0,0)$, so $E_2=\tilde E$ on a smaller neighbourhood. Hence $E_2$ is $C^\infty$ on an open set containing $K_\varepsilon\times\{0\}$. $K_\varepsilon$ is compact, so (tube lemma) this open set contains $K_\varepsilon\times[-\rho',\rho']$ for some $\rho'>0$, and $E_2$ and its first $k$ derivatives are uniformly continuous on this compact set. So $E_2(\cdot;\rho)\to E_2(\cdot;0)=-m$ in $C^1(K_\varepsilon)$.
+
+\emph{Step 2.} $N=|q|^2+(m-E_2)(E_2+\kappa m)\to|q|^2+2m\cdot(\kappa-1)m=D_0$ in $C^1(K_\varepsilon)$, and $D_0\ge\delta_\varepsilon>0$ on $K_\varepsilon$. So for small $\rho$, $N\ge\delta_\varepsilon/2$ on $K_\varepsilon$, and $A=\bar q/N$, $B=(m-E_2)/N$ converge to $a$ and $2m/D_0=b$ in $C^1(K_\varepsilon)$.
+
+\emph{Step 3.} By Lemma~\ref{lem:3vec}, $u=V/N=(\rho A,1,\rho B)$ is a nonvanishing eigenvector on $K_\varepsilon$. By \eqref{appT:eq:dens}, with the pairs $(2,1)$, $(2,3)$, $(1,3)$,
+\[
+e_{\bar z}=\rho^2\,\frac{|\dzb A|^2+|\dzb B|^2+\rho^2|A\,\dzb B-B\,\dzb A|^2}{\bigl(1+\rho^2(|A|^2+|B|^2)\bigr)^2}.
+\]
+$A$, $B$, $\dzb A$, $\dzb B$ are bounded on $K_\varepsilon$ uniformly in small $\rho$ and converge uniformly, so $e_{\bar z}/\rho^2\to|\dzb a|^2+|\dzb b|^2$ uniformly on $K_\varepsilon$.
+\end{proof}
+
+Write $\lambda=|k|$ and $X=\lambda^2/\rho^2$. The core profile is
+\[
+e_{\mathrm{core}}(k;\rho)=\frac{\mu^2\rho^6\lambda^4}{(\rho^2+\lambda^2)^5}=\frac{M_0^2}{1+X},\qquad M_0=\frac{\mu\rho^2\lambda^2}{(\rho^2+\lambda^2)^2}\le\frac\mu4 .
+\]
+
+\begin{lemma}[uniform estimate on a fixed disc]\label{appT:lem:neck}
+Let $c_1=(\kappa+1)\mu^2$, $c_6=1/3+2c_1$, $c_7=c_6+3\mu^2/2$ and $\varepsilon_0=\min(1,(2c_7)^{-1/2})$. There is $C_0$ depending only on $\mu$ and $\kappa$, given in \eqref{appT:eq:C0}, such that for all $0<\rho\le\rho_1$ and all $k$ with $0<|k|\le\varepsilon_0$,
+\[
+|e_{\bar z}(k;\rho)-e_{\mathrm{core}}(k;\rho)|\le C_0\,\rho^2 .
+\]
+\end{lemma}
+
+On $0<\lambda\le\varepsilon_0$ the same estimate covers the core ($\lambda\le R\rho$), the neck ($R\rho\le\lambda\le\delta$, for any $R>0$ and $\delta\le\varepsilon_0$) and the rest of the disc, with one constant. It says nothing about $\lambda>\varepsilon_0$, even when $R\rho>\varepsilon_0$.
+
+\begin{proof}
+Throughout $0<\lambda\le\varepsilon_0\le1$, so Lemma~\ref{appT:lem:elem} applies. Since $c_7\ge2c_1$, $c_1\varepsilon_0^2\le1/4$ and $c_7\varepsilon_0^2\le1/2$. We write $N=N_{E_2}$.
+
+\emph{Step 1, the scalar unknown.} Here $q\ne0$ and $m>0$ by (B1), (B2), so $N\ge|q|^2>0$ (Lemma~\ref{lem:3vec}). Put $y=N+\rho^2$ and $t=\rho^2/y\in(0,1)$. By \eqref{appT:eq:s2}, $E_2+m=2mt$, so $m-E_2=2m(1-t)$ and $E_2+\kappa m=m(\kappa-1+2t)$, and the definition of $N$ becomes
+\begin{equation}\label{appT:eq:y}
+y=\rho^2+|q|^2+2m^2\Phi(t),\qquad\Phi(t)=(1-t)(\kappa-1+2t).
+\end{equation}
+On $[0,1]$: $0\le\Phi\le\kappa+1$, and $\Phi'(t)=3-\kappa-4t$ lies in $[-1-\kappa,3-\kappa]$, so $|\Phi'|\le\kappa+1$ ($\kappa>1$). Consequently
+\[
+\rho^2+|q|^2\le y\le\rho^2+|q|^2+2(\kappa+1)m^2,\qquad(\rho^2+\lambda^2)(1-\lambda^2/3)\le y\le(\rho^2+\lambda^2)(1+c_1\lambda^2/2),\tag{B5}
+\]
+the second pair by (B1), (B2).
+
+\emph{Step 2, the derivative of $y$.} $y$ is real analytic ($E_2$ is, by (K3), since $E_2$ is simple for $\rho\le\rho_1$) and \eqref{appT:eq:y} holds identically, so it can be differentiated. With $\dzb t=-(t/y)\dzb y$ and \eqref{appT:eq:deriv}:
+\[
+\dzb y=\dzb|q|^2+2\mu m\Phi q-\theta\,\dzb y,\qquad\theta=2m^2\Phi'(t)\,t/y .
+\]
+Since $t\le1$ and $y\ge|q|^2$, $t/y\le1/|q|^2$, so $|\theta|\le2(\kappa+1)m^2/|q|^2\le2(\kappa+1)(\mu^2\lambda^4/4)/(2\lambda^2/3)=(3/4)c_1\lambda^2\le3/16$. So $\dzb y-\dzb|q|^2=(2\mu m\Phi q-\theta\,\dzb|q|^2)/(1+\theta)$, and with $|2\mu m\Phi q|\le2\mu(\mu\lambda^2/2)(\kappa+1)\lambda=c_1\lambda^3$, (B4) and $1/(1+\theta)\le16/13\le2$:
+\[
+|\dzb y-\dzb|q|^2|\le2\bigl(c_1\lambda^3+(3/4)c_1\lambda^2\cdot(5/4)\lambda\bigr)\le4c_1\lambda^3 .\tag{B6}
+\]
+
+\emph{Step 3, the chart.} $U=V/(\rho\bar q)=(1,U_2,U_3)$ with $U_2=N/(\rho\bar q)$ and $U_3=(m-E_2)/\bar q=2m(1-t)/\bar q$. By \eqref{appT:eq:dens},
+\begin{equation}\label{appT:eq:chart}
+e_{\bar z}=\frac{\mathcal N}{\Delta^2},\qquad\mathcal N=|\dzb U_2|^2+|\dzb U_3|^2+|U_2\,\dzb U_3-U_3\,\dzb U_2|^2,\qquad\Delta=1+|U_2|^2+|U_3|^2 .
+\end{equation}
+
+\emph{Derivative of $U_2$.} $\dzb N=\dzb y$, so $\dzb U_2=(\bar q\,\dzb y-N\gamma)/(\rho\bar q^2)$. Now $\bar q\,\dzb|q|^2=\bar q^2\chi+|q|^2\gamma$ and $N=|q|^2+2m^2\Phi$, hence
+\[
+\dzb U_2=\frac{\chi}{\rho}+\frac{\dzb y-\dzb|q|^2}{\rho\bar q}-\frac{2m^2\Phi\gamma}{\rho\bar q^2}.
+\]
+With (B3), (B6), (B2), (B1): $|\dzb U_2|\le\rho^{-1}\bigl[\lambda^2/4+4c_1\lambda^3/((2/3)^{1/2}\lambda)+2(\kappa+1)(\mu^2\lambda^4/4)/(2\lambda^2/3)\bigr]=(\lambda^2/\rho)\bigl[1/4+4(3/2)^{1/2}c_1+(3/4)c_1\bigr]$, so
+\[
+|\dzb U_2|\le c_2\lambda^2/\rho,\qquad c_2=1/4+6c_1 .\tag{B7}
+\]
+
+\emph{Derivative of $U_3$.} $\dzb(2m/\bar q)=\mu q/\bar q-2m\gamma/\bar q^2=(\mu|q|^2-2m\gamma)/\bar q^2$, and $-(2m/\bar q)\dzb t=(2mt/(\bar qy))\dzb y$. So
+\[
+\dzb U_3=M+r_3,\qquad M=\frac{2mt\gamma q}{\bar q\,y},\qquad r_3=(1-t)\frac{\mu|q|^2-2m\gamma}{\bar q^2}+\frac{2mt}{y}\Bigl(\chi+\frac{\dzb y-\dzb|q|^2}{\bar q}\Bigr).
+\]
+Here the two leading terms $\mu|q|^2$ and $2m\gamma$ cancel: $\mu|q|^2\in[\mu\lambda^2-\mu\lambda^4/3,\mu\lambda^2]$ by (B2), and $2m\gamma\in[\mu\lambda^2(1-\lambda^2/12)(1-\lambda^2/4),\mu\lambda^2]\subset[\mu\lambda^2-\mu\lambda^4/3,\mu\lambda^2]$ by (B1), (B3). So $|\mu|q|^2-2m\gamma|\le\mu\lambda^4/3$, and the first term of $r_3$ is at most $(\mu\lambda^4/3)/(2\lambda^2/3)=\mu\lambda^2/2$. For the second, $2m/y\le\mu\lambda^2/|q|^2\le3\mu/2$ and $|\chi|+|\dzb y-\dzb|q|^2|/|q|\le(1/4+5c_1)\lambda^2$. So
+\[
+|r_3|\le c_3\lambda^2,\qquad c_3=\mu/2+(3\mu/2)(1/4+5c_1).\tag{B8}
+\]
+
+\emph{Step 4, comparison with the model quantities.}
+
+\emph{Size of $M$.} $|M|=2m\gamma\rho^2/y^2$, so $|M|/M_0=(2m/(\mu\lambda^2))\cdot\gamma\cdot((\rho^2+\lambda^2)/y)^2$. By (B1), (B3), (B5) the three factors lie in $[1-\lambda^2/12,1]$, $[1-\lambda^2/4,1]$ and $[(1+c_1\lambda^2/2)^{-2},(1-\lambda^2/3)^{-2}]$. Upper bound: $(1-\lambda^2/3)^{-2}\le1+2\lambda^2$ (for $u=\lambda^2/3\le1/3$, $(1-u)^{-2}=1+u(2-u)/(1-u)^2\le1+4.5u$, since $2-u\le2$ and $(1-u)^2\ge4/9$). Lower bound: $(1-\lambda^2/3)(1-c_1\lambda^2)\ge1-(1/3+c_1)\lambda^2$. Since $\max(2,1/3+c_1)\le2+c_1$, and $M_0\le\mu/4$, $\lambda\le1$,
+\[
+\begin{gathered}
+\bigl||M|-M_0\bigr|\le c_4\lambda^2M_0,\quad c_4=2+c_1;\qquad|M|\le c_5=(1+c_4)\mu/4;\\
+\bigl||M|^2-M_0^2\bigr|\le c_4(2+c_4)\lambda^2M_0^2\le c_4(2+c_4)(\mu^2/16)\lambda^2 .
+\end{gathered}\tag{B9}
+\]
+
+\emph{Size of $U_2$.} $|U_2|=(|q|/\rho)(N/|q|^2)$ and $1\le N/|q|^2\le1+2(\kappa+1)m^2/|q|^2\le1+(3/4)c_1\lambda^2\le19/16$. So $|U_2|\le(5/4)X^{1/2}$, $|U_2|^2\ge|q|^2/\rho^2\ge X(1-\lambda^2/3)$, and $|U_2|^2\le X(1+(3/4)c_1\lambda^2)^2\le X(1+2c_1\lambda^2)$ (as $c_1\lambda^2\le1/4$). Since $\max(1/3,2c_1)\le c_6$,
+\[
+\bigl||U_2|^2-X\bigr|\le c_6\lambda^2X .\tag{B10}
+\]
+
+\emph{Size of $U_3$.} $|U_3|\le2m/|q|\le\mu\lambda^2/((2/3)^{1/2}\lambda)$, so $|U_3|\le(5/4)\mu\lambda$ and $|U_3|^2\le(3/2)\mu^2\lambda^2$.
+
+\emph{Denominator.} $|\Delta-(1+X)|\le c_6\lambda^2X+(3/2)\mu^2\lambda^2\le c_7\lambda^2(1+X)\le(1+X)/2$. So $(1+X)/2\le\Delta\le3(1+X)/2$ and
+\[
+\bigl|\Delta^{-2}-(1+X)^{-2}\bigr|=\frac{|1+X-\Delta|\,(1+X+\Delta)}{\Delta^2(1+X)^2}\le\frac{c_7\lambda^2(1+X)\cdot(5/2)(1+X)\cdot4}{(1+X)^4}=\frac{10c_7\lambda^2}{(1+X)^2}.\tag{B11}
+\]
+
+\emph{Step 5, the numerator.} Let $\mathcal N_0=M_0^2(1+X)$, so that $e_{\mathrm{core}}=\mathcal N_0/(1+X)^2$. Use $\lambda^2=\rho^2X$ and $\lambda\le1$.
+
+(a) $|\dzb U_2|^2\le c_2^2\lambda^4/\rho^2=c_2^2\rho^2X^2$.
+
+(b) $\bigl||\dzb U_3|^2-M_0^2\bigr|\le2|M||r_3|+|r_3|^2+\bigl||M|^2-M_0^2\bigr|\le c_8\lambda^2=c_8\rho^2X$, with $c_8=2c_5c_3+c_3^2+c_4(2+c_4)\mu^2/16$.
+
+(c) $U_2\,\dzb U_3-U_3\,\dzb U_2=U_2M+r_4$ with $r_4=U_2r_3-U_3\,\dzb U_2$, and $|r_4|\le(5/4)X^{1/2}c_3\lambda^2+(5/4)\mu\lambda\cdot c_2\lambda^2/\rho=c_9X^{1/2}\lambda^2$, with $c_9=(5/4)(c_3+\mu c_2)$ (since $\lambda/\rho=X^{1/2}$). Then $\bigl||U_2M+r_4|^2-|U_2|^2|M|^2\bigr|\le2|U_2||M||r_4|+|r_4|^2\le((5/2)c_5c_9+c_9^2)X\lambda^2$, and $\bigl||U_2|^2|M|^2-XM_0^2\bigr|\le c_6\lambda^2X\cdot c_5^2+X\cdot c_4(2+c_4)(\mu^2/16)\lambda^2$. So
+\[
+\bigl||U_2\,\dzb U_3-U_3\,\dzb U_2|^2-XM_0^2\bigr|\le c_{10}X\lambda^2=c_{10}\rho^2X^2,
+\]
+with $c_{10}=(5/2)c_5c_9+c_9^2+c_6c_5^2+c_4(2+c_4)\mu^2/16$.
+Since $X\le(1+X)^2$ and $X^2\le(1+X)^2$: $|\mathcal N-\mathcal N_0|\le c_{11}\rho^2(1+X)^2$, with $c_{11}=c_2^2+c_8+c_{10}$.
+
+\emph{Step 6, conclusion.} By \eqref{appT:eq:chart}, $\Delta\ge(1+X)/2$ and (B11):
+\[
+|e_{\bar z}-e_{\mathrm{core}}|\le\frac{|\mathcal N-\mathcal N_0|}{\Delta^2}+\mathcal N_0\bigl|\Delta^{-2}-(1+X)^{-2}\bigr|\le4c_{11}\rho^2+\frac{10c_7\lambda^2M_0^2}{1+X}\le4c_{11}\rho^2+10c_7\rho^2\cdot\frac{X}{1+X}\cdot\frac{\mu^2}{16}.
+\]
+So the lemma holds with
+\begin{equation}\label{appT:eq:C0}
+C_0=4c_{11}+(5/8)\,c_7\mu^2 .
+\end{equation}
+\end{proof}
+
+For reference, the constants of Lemma~\ref{appT:lem:neck}, in order of definition:
+\begin{align*}
+&c_1=(\kappa+1)\mu^2,\quad c_2=\tfrac14+6c_1,\quad c_3=\tfrac\mu2+\tfrac{3\mu}2\bigl(\tfrac14+5c_1\bigr),\quad c_4=2+c_1,\quad c_5=(1+c_4)\tfrac\mu4,\\
+&c_6=\tfrac13+2c_1,\quad c_7=c_6+\tfrac32\mu^2,\quad c_8=2c_5c_3+c_3^2+c_4(2+c_4)\tfrac{\mu^2}{16},\quad c_9=\tfrac54(c_3+\mu c_2),\\
+&c_{10}=\tfrac52c_5c_9+c_9^2+c_6c_5^2+c_4(2+c_4)\tfrac{\mu^2}{16},\quad c_{11}=c_2^2+c_8+c_{10},\\
+&C_0=4c_{11}+\tfrac58c_7\mu^2,\qquad\varepsilon_0=\min\bigl(1,(2c_7)^{-1/2}\bigr).
+\end{align*}
+
+Two remarks from the source. (1) $M$ is the leading part of $(2m/\bar q)\,\dzb(1-t)$, the derivative of the factor $1-t=N/(N+\rho^2)$ in the third component; the derivative of $2m/\bar q$ itself is $O(\lambda^2)$, by the cancellation in (B8). $M$ enters two squared minors of $\mathcal N$, as $|M|^2$ in $|\dzb U_3|^2$ and as $|U_2|^2|M|^2$ in the third, and their model sum is $\mathcal N_0=M_0^2(1+X)$; every other contribution is $O(\rho^2(1+X)^2)$. This is where $\mu^2/6$ comes from. (2) $C_0$ is crude (about $81$ for $\mu=0.3$, $\kappa=4$, where $\varepsilon_0\approx0.604$; the largest value of $|e_{\bar z}-e_{\mathrm{core}}|/\rho^2$ sampled on a polar grid in $0<|k|\le1$ is about $0.0182$; numerical, not used). Only its independence of $\rho$ matters.
+
+\emph{Proof of Theorem~\ref{thm:three}(b).} Let $J(\rho)=\int_{[-\pi,\pi]^2}e_{\bar z}\,d^2k=(\pi/2)T(\rho)$ for $0<\rho\le\rho_1$, and for $\varepsilon\in(0,\varepsilon_0]$ let $I(\varepsilon)=\int_{K_\varepsilon}(|\dzb a|^2+|\dzb b|^2)\,d^2k$, which is finite because the integrand is continuous on the compact set $K_\varepsilon$. Split the square into $\mathbb{D}_\varepsilon$ and $K_\varepsilon$.
+
+\emph{Disc.} By Lemma~\ref{appT:lem:neck}, $|\int_{\mathbb{D}_\varepsilon}(e_{\bar z}-e_{\mathrm{core}})\,d^2k|\le C_0\rho^2\cdot\pi\varepsilon^2$. With $d^2k=\pi\,d(\lambda^2)=\pi\rho^2\,dX$ after the angular integration,
+\[
+\int_{\mathbb{D}_\varepsilon}e_{\mathrm{core}}\,d^2k=\mu^2\pi\rho^2\int_0^{\varepsilon^2/\rho^2}\frac{X^2}{(1+X)^5}\,dX,\qquad\text{so}\qquad\frac1{\rho^2}\int_{\mathbb{D}_\varepsilon}e_{\mathrm{core}}\,d^2k\to\frac{\pi\mu^2}{12}\quad(\rho\to0)
+\]
+by (K6).
+
+\emph{Complement.} By Lemma~\ref{appT:lem:far}, $\rho^{-2}\int_{K_\varepsilon}e_{\bar z}\,d^2k\to I(\varepsilon)$.
+
+Together: for every $\varepsilon\in(0,\varepsilon_0]$,
+\begin{equation}\label{appT:eq:limsup}
+\limsup_{\rho\to0}\Bigl|\frac{J(\rho)}{\rho^2}-I(\varepsilon)-\frac{\pi\mu^2}{12}\Bigr|\le\pi C_0\varepsilon^2 .
+\end{equation}
+With $\varepsilon=\varepsilon_0$, \eqref{appT:eq:limsup} shows $L=\limsup J/\rho^2<\infty$. Then \eqref{appT:eq:limsup} for general $\varepsilon$ gives $I(\varepsilon)\le L-\pi\mu^2/12+\pi C_0\varepsilon_0^2$ for all $\varepsilon\le\varepsilon_0$. The integrand of $I$ is nonnegative and $K_\varepsilon$ increases to $[-\pi,\pi]^2\setminus\{0\}$ as $\varepsilon\downarrow0$, so by monotone convergence $I(\varepsilon)\uparrow I$ and $I<\infty$. Finally \eqref{appT:eq:limsup} gives $\limsup|J/\rho^2-I-\pi\mu^2/12|\le\pi C_0\varepsilon^2+(I-I(\varepsilon))$ for every $\varepsilon$, and the right side tends to $0$. So $J/\rho^2\to I+\pi\mu^2/12$ and $T/\rho^2=(2/\pi)J/\rho^2\to(2/\pi)I+\mu^2/6$. $\square$
+
+The proof needs no bound for $|\dzb a|^2+|\dzb b|^2$ near $k=0$: integrability at $0$ comes out of \eqref{appT:eq:limsup}.
+
+\subsection{Proof of Theorem~\ref{thm:three}(c)}\label{appT:sec:ratio}
+
+\begin{corollary}\label{appT:cor:ratio}
+Fix $\mu>0$, $\kappa>1$.
+\begin{enumerate}[label=(\arabic*)]
+\item $T/r^2\to c(\mu,\kappa)\,W_0^2$ as $\rho\to0$.
+\item There are $r_0>0$ and $C_1<\infty$ such that for every $r\in(0,r_0]$ there is $\rho\in(0,\rho_1]$ for which the middle band of $H$ is isolated, has $|C|=1$, $D/W=r$ exactly, and $T\le C_1r^2$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Item 1: by Theorem~\ref{thm:three}(a), $D=\rho$, so $r=\rho/W(\rho)$, and $W(\rho)\to W_0>0$ because $|W(\rho)-W_0|\le2\rho$. So $T/r^2=(T/\rho^2)\,W(\rho)^2\to c\,W_0^2$ by Theorem~\ref{thm:three}(b).
+
+Item 2: by (K2) each $E_j(k;\rho)$ is Lipschitz in $\rho$ with constant $1$, uniformly in $k$, since $\|H(k;\rho)-H(k;\rho')\|=|\rho-\rho'|$. So $W(\rho)$ is continuous in $\rho$, and $W(\rho)>0$. Hence $\rho\mapsto\rho/W(\rho)$ is continuous on $(0,\rho_1]$ and tends to $0$ as $\rho\to0$. Since $T/\rho^2\to c$ and $c>0$, choose $\rho_2\in(0,\rho_1]$ with $T\le2c\rho^2$ for $\rho\le\rho_2$, and put $r_0=\rho_2/W(\rho_2)$. By the intermediate value theorem every $r\in(0,r_0]$ equals $\rho/W(\rho)$ for some $\rho\in(0,\rho_2]$. For that $\rho$ the band is isolated with $|C|=1$ and $D/W=r$ by Theorem~\ref{thm:three}(a), and $T\le2c\rho^2=2c\,W(\rho)^2r^2\le2c(W_0+2\rho_1)^2r^2$. So $C_1=2c(W_0+2\rho_1)^2$ works.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm:three}(c).} This is Corollary~\ref{appT:cor:ratio}. $\square$
+
+Values (numerical evaluation of the proved constant, not used in any proof): $c(0.3,4)=0.4511653$, $W_0=6.01335$, $cW_0^2=16.314$; $c(1,2)=0.7267256$, $W_0=12$, $cW_0^2=104.65$.
+
+\subsection{The bubble sits at the gap scale}\label{appT:sec:bubble}
+
+For a band with projector $P$ let $\mathcal{E}_P(R)=\max_c\int_{|k-c|<R}\tr g\,d^2k$ be its concentration function (the source calls it $Q$; it is the function $E^*$ in the proof of Lemma~\ref{lem:lambdapi}).
+
+\begin{lemma}\label{appT:lem:bubble}
+For fixed $\mu$, $\kappa$ there is $\rho_3\in(0,\min(\rho_1,\pi/2)]$ such that for $0<\rho\le\rho_3$
+\[
+\int_{|k|<2\rho}\tr g\,d^2k\ \ge\ \pi .
+\]
+Consequently, for these $\rho$, the middle band satisfies $\mathcal{E}_P(K\,r)\ge\pi$ with $K=\max(1,2(W_0+2\rho_1))$.
+\end{lemma}
+\begin{proof}
+For $x\in\R^2$, $|x|\le3$, let $\tilde H_\rho(x)=H(\rho x)/\rho$ and $\xi=x_1+ix_2$. Its entries are $m(\rho x)/\rho$, $-m(\rho x)/\rho$, $-\kappa m(\rho x)/\rho$, $-q(\rho x)/\rho$, its conjugate $-\bar q(\rho x)/\rho$, and $1$. Since $|m(\rho x)/\rho|\le\mu\rho|x|^2/2$ (from $1-\cos s\le s^2/2$ for all real $s$), $|\partial_{x_i}(m(\rho x)/\rho)|=\mu|\sin\rho x_i|\le\mu\rho|x|$, $|\sin(\rho x_i)/\rho-x_i|\le\rho^2|x|^3/6$ and $|\cos\rho x_i-1|\le\rho^2|x|^2/2$, $\tilde H_\rho\to L$ in $C^1$ on $|x|\le3$, where
+\[
+L(x)=\begin{pmatrix}0&0&-\bar\xi\\0&0&1\\-\xi&1&0\end{pmatrix}.
+\]
+$L(x)$ has eigenvalues $0$ and $\pm(1+|\xi|^2)^{1/2}$ ($\det(E-L)=E(E^2-1-|\xi|^2)$, the first form in Lemma~\ref{lem:3char} read as a polynomial identity in the entries, with $m=0$, $q=\xi$, $\rho=1$) and the eigenvector $(1,\xi,0)$ for $0$. For $\rho$ small, $\|\tilde H_\rho-L\|\le1/4$ on $|x|\le3$, so by (K2) exactly one eigenvalue of $\tilde H_\rho(x)$ lies inside the circle $|\zeta|=1/2$, at distance at least $1/4$ from it, and the others lie outside at distance at least $1/4$. This eigenvalue is $E_2(\rho x)/\rho$ and its projector is $P(\rho x)$. By (K5), $P(\rho x)=(2\pi i)^{-1}\oint(\zeta-\tilde H_\rho(x))^{-1}d\zeta$ with resolvent norm at most $4$ on the circle, and $\partial_{x_i}(\zeta-\tilde H)^{-1}=(\zeta-\tilde H)^{-1}(\partial_{x_i}\tilde H)(\zeta-\tilde H)^{-1}$, so $P(\rho x)\to P_L(x)$ in $C^1$ on $|x|\le3$, where $P_L$ is the eigenprojector of $L$ for $0$. Since $\tr g=\frac12\sum_i\tr((\partial_iP)^2)$ is a continuous function of the first derivatives of $P$, $\tr g(P(\rho\,\cdot))\to\tr g(P_L)$ uniformly on $|x|\le3$. For $2\rho\le\pi$ the disc $|k|<2\rho$ is embedded in $\Tor$, and $\tr g\,d^2k$ is invariant under $k=\rho x$, so
+\[
+\int_{|k|<2\rho}\tr g\,d^2k\ \to\ \int_{|x|<2}\tr g(P_L)\,d^2x=\int_{|x|<2}\frac{2}{(1+|x|^2)^2}\,d^2x=2\pi\cdot\frac45=\frac{8\pi}5>\pi .
+\]
+The density: for $u=(1,\xi,0)$, \eqref{appT:eq:dens} gives $e_{\bar z}=0$ and $e_z=1/(1+|\xi|^2)^2$, so $\tr g=2/(1+|\xi|^2)^2$. Hence there is $\rho_3$ as claimed; we take $\rho_3\le\rho_1$ so that Theorem~\ref{thm:three}(a) applies ($P$ is the projector of an isolated band, $D=\rho$ and $|W(\rho)-W_0|\le2\rho$), and $\rho_3\le\pi/2$ for the embedding. For the last claim, $2\rho=2W(\rho)\,r\le2(W_0+2\rho_1)\,r\le K\,r$, and $\mathcal{E}_P$ is nondecreasing in the radius.
+\end{proof}
+
+In the notation of Section~\ref{sec:setting}, $\mathcal{E}_P(Kr)\ge\pi$ gives $\lambda_\pi\le Kr$, since $\mathcal{E}_P$ is continuous, nondecreasing and tends to $0$ at $0$ (proof of Lemma~\ref{lem:lambdapi}). Lemma~\ref{appT:lem:bubble} is not used in the proof of Theorem~\ref{thm:three} or of Corollary~\ref{cor:three}; in the source it places the family in the class of bands with a bubble at the gap scale.
+
+\emph{Dependencies.} Proposition~\ref{appT:prop:flat}: Lemmas~\ref{lem:3interl}, \ref{lem:3char}, \ref{lem:3rho0}, \ref{lem:3lattice}, \ref{lem:3sign}, \ref{lem:3vec} and (B1), (B2). Theorem~\ref{thm:three}(b): Theorem~\ref{thm:three}(a) and its proof (for isolation, and for $C=-1$ in \eqref{appT:eq:T}), Lemmas~\ref{lem:3rho0}, \ref{lem:3vec}, \ref{appT:lem:far} (with (K2), (K3)) and \ref{appT:lem:neck} (which uses Lemmas~\ref{lem:3interl}, \ref{lem:3vec} and \eqref{appT:eq:s2}, a consequence of Lemma~\ref{lem:3char}), and (K6). Corollary~\ref{appT:cor:ratio}: Theorem~\ref{thm:three}(a), (b) and (K2). Lemma~\ref{appT:lem:bubble}: Theorem~\ref{thm:three}(a), Lemma~\ref{lem:3char}, (K2), (K5) and the scaling invariance of $\tr g\,d^2k$. None of these uses a numerical result, H\'elein's theorem or a conjecture.

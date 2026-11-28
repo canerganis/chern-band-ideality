@@ -1,0 +1,385 @@
+% Appendix body for the proof of Theorem K; input it directly after the appendix heading in main.tex.
+Source: \texttt{proof\_kappa1.md}, Sections 1 to 5, with the patches of its review record applied (an Opus referee, who reran the certificate and recomputed the integrals, and Neon, \texttt{out\_agy\_referee.txt}). Dependencies: Lemmas A3, B, B1 and the identities (I2), (I3) of \texttt{proof\_general.md}; Lemma 1 (the expansion at the start of its proof), Lemma 2 and Proposition 6 of \texttt{disp\_theory.md}; Theorem U, Corollaries U1 and U2 of \texttt{proof\_unconditional.md}; Theorem~\ref{thm:family}. Lemma~\ref{appK:A3} and Lemma~\ref{appK:U2} are stated with a pointer and not reproved; the other dependencies listed are proved in Appendix~\ref{app:U} or below. Corollary~\ref{appK:K1} also uses Theorem~\ref{thm:family} (Appendix~\ref{app:family}), which rests on Proposition~\ref{prop:J} (\texttt{exact\_J.py}). The computer assisted parts of this appendix are: the closed form of Lemma~\ref{appK:closed} for $A>1/2$ (\texttt{exact\_J\_A.py}), the identity \eqref{appK:33} and the polynomial identities of Proposition~\ref{appK:prop5} (\texttt{cert\_kappa1.py}, Part A), and the inequalities of Proposition~\ref{appK:prop5} (\texttt{cert\_kappa1.py}, Part B). What each script certifies is stated where it is used.
+
+Notation differs from the source in the following places, to avoid clashes with each other and with the main text: $\Dh=|h|+h_3$ (source $D$); $\mathcal L$ for the limit of $T_j/r_j$ (source $L$, which also denotes the function $L(t)$, kept here); $v_j$ for the gauge eigenvector (source $e_j$); $\bar p=\max p$ (source $P$); $\mathcal Q$, $\mathcal Q_{\rm fin}$ for the admissible transverse profiles (source $Q$, $Q_{\rm fin}$); $\mathcal M$ for a set of minimisers; $\mathcal R$ for the rotation of $\Tor$ by $90$ degrees; $p^{(0)}=1-\cos k_x\cos k_y$ for $p_A$ at $A=0$ (source $p_0$; in Theorem~\ref{thm:larged} $p_0$ denotes $p_{1/2}$); $\varpi=(1-\cos k_x)(1-\cos k_y)$ (source $g$); $\mathcal N_A$, $\mathcal N^{(0)}$, $\mathcal N^{(1)}$ and $\mathcal F$ in the proof of Lemma~\ref{appK:closed} (source $N$, $N_0$, $N_1$, $F$); $\hat\rho_k,\hat\sigma_k$ for the coefficients in \eqref{appK:33} (source $\rho_k,\sigma_k$); $\xi=\tan(k_x/2)$, $\eta=\tan(k_y/2)$ (source $t,s$), because $t$ denotes $2A-1$; $w_{\max}$ for a bound on $|w_j|$ (source $W$); $\omega=1/A$, $\mathcal W$, $\mathsf h$, $\mathsf g$ in the certificate (source and script $\varepsilon$, $W$, $h$, $g$). In this appendix $\kappa$ is both the blow up variable in $\C$ and the function $\kappa(A)$ of Definition~\ref{appK:defkappa}, and $\mu$ is a bubble parameter; neither refers to the three band family.
+
+\subsection{Conventions and inherited results}\label{appK:sec:conv}
+
+$h:\Tor\to\R^3\setminus\{0\}$ is a real trigonometric polynomial map of range $d$, $n=h/|h|$, $|\deg n|=1$, $T=(1/8\pi)\int|\nabla n|^2-1$, and $r=r_h=\min|h|/\max|h|$. $T$ and $r$ are unchanged under $h\mapsto c\,Rh$ ($c>0$, $R$ a rotation of $\R^3$), under translations of $k$ and under the reflection $k_y\mapsto-k_y$, and these maps preserve the class. A sequence $h_j$ is scaled so that $\max|h_j|=1$, so $r_j=\min|h_j|$. The sequences in this appendix have $r_j\to0$, except in the case $r(h_i)\ge c>0$ of the proof of Corollary~\ref{appK:K1}, which is treated separately there. If $\liminf T_j/r_j<\infty$, a subsequence has $T_j/r_j\to\mathcal L<\infty$, hence $T_j\to0$ (because $r_j\to0$). The reflection is applied where needed so that \eqref{eq:O1} holds, with $w=h_\perp/\Dh$, $h_\perp=h_1+ih_2$; for $h=(\rho q,h_3)$ the density is \eqref{eq:O2}. The energy is $E=\frac12\int|\nabla n|^2=4\pi(1+T)$. We write $N_\mu(\kappa)=B_\mu(\kappa)/|B_\mu(\kappa)|=(2\mu\kappa,|\mu\kappa|^2-1)/(1+|\mu\kappa|^2)$ for the Belavin-Polyakov map, $\kappa\in\C\cong\R^2$, $\mu\in\C\setminus\{0\}$.
+
+Two identities (\texttt{proof\_general.md}, (I2) and (I3)).
+\begin{enumerate}[label=(I\arabic*),start=2]
+\item\label{appK:I2} If $w$ is smooth on the closure of an open set $\Omega$ (that is, $n\ne-\hat z$ there), then $\int_\Omega e\,d^2k\ge(2/\pi)\,|\int_\Omega\dz w\,d^2k|^2/\int_\Omega(1+|w|^2)^2d^2k$. This is \eqref{eq:O1} and Cauchy Schwarz for the product of $\dz w/(1+|w|^2)$ and $1+|w|^2$.
+\item\label{appK:I3} $d(g\,d\bar z)=\dz g\,dz\wedge d\bar z=-2i\,\dz g\,dx\wedge dy$, hence $|\int_\Omega\dz g\,d^2k|=\frac12|\oint_{\partial\Omega}g\,d\bar z|$ for $g$ smooth on the closure of $\Omega$.
+\end{enumerate}
+
+\begin{lemma}[bubble datum; inherited]\label{appK:U2}
+Let $d\ge1$ and let $h_j$ be maps of range $d$ with $|\deg n_j|=1$, the orientation of \eqref{eq:O1}, $\max|h_j|=1$, $r_j\to0$ and $T_j/r_j$ bounded. Then on a subsequence $h_j\to f\,e_\infty$ in every $C^k$ norm, with $f\ge0$, $\max f=1$ and $e_\infty$ a unit vector, and there are points $c_j\to k_0$, scales $\lambda_j\to0$, a rotation $R$ with $Re_\infty=\hat z$, a number $\mu\ne0$ and a constant $S_0>0$ such that, with $M_j=\sup_{|\kappa|\le1}|h_j(c_j+\lambda_j\kappa)|$,
+\[
+R\,h_j(c_j+\lambda_j\kappa)/M_j\to S_0\,B_\mu(\kappa)\quad\text{in }C^\infty\text{ on compact subsets of }\R^2,
+\]
+and $f(k_0)=0$, $\Hess f(k_0)=a\,I$ with $a=\lim2S_0|\mu|^2M_j/\lambda_j^2>0$. Moreover $|h_j(c_j)|/M_j\to S_0$.
+\end{lemma}
+
+This is \texttt{proof\_unconditional.md}, Theorem U (Step 1, with item 2 for the $C^\infty$ blow up, and Step 4) and Corollary U2, that is, Proposition~\ref{appU:precise} (Steps 1 and 4, with the blow up of (S4) there) and Corollary~\ref{appU:U2} of Appendix~\ref{app:U}. The statement of Theorem~\ref{thm:U} in the main text gives neither the unnormalised limit $S_0B_\mu$ nor the formula for $a$, so it is these two results that are used. Appendix~\ref{app:U} fixes the orientation by the reflection $k_y\mapsto-k_y$ in its convention (S2), which is \eqref{eq:O1}; without it the limit is the conjugate profile $S_0B_\mu(\bar\kappa)$, and no rotation of $\R^3$ fixing $\hat z$ turns one into the other. It is not reproved here. The last statement holds because $|S_0B_\mu(0)|=S_0$. Every bubble datum along such a subsequence is of this kind (Corollary U2 there); Proposition~\ref{appK:R} below uses nothing else about $(c_j,\lambda_j)$.
+
+\emph{Gauge} (\texttt{proof\_general.md}, Section 3). Let $h_j\to f\hat z$ with $T_j\to0$. Let $v_j$ be a unit eigenvector for the largest eigenvalue of $\int h_jh_j^{\mathsf T}d^2k$. This matrix tends to $(\int f^2)\,\hat z\hat z^{\mathsf T}$, whose largest eigenvalue is simple, so $v_j\to\hat z$ for the right choice of sign. Rotate $h_j$ by rotations tending to the identity and taking $v_j$ to $\hat z$; $T_j$ and $r_j$ do not change. Write $h_j=(m_j,f_j)$. The eigenvector equation gives $\int f_jm_j\,d^2k=0$. $m_j\not\equiv0$, since otherwise $n_j=\pm\hat z$ and $\deg n_j=0$. Put $\rho_j=\|m_j\|_{L^2(\Tor)}$, $q_j=m_j/\rho_j$; on a subsequence $q_j\to q$ with $\|q\|_{L^2}=1$ and $\int fq=0$. Write
+\[
+J(q,f)=\int_{\{f>0\}}|\dz(q/f)|^2\,d^2k\in[0,\infty].
+\]
+
+\begin{lemma}[\texttt{proof\_general.md}, Lemma B1]\label{appK:B1}
+Let $f$ be a real and $q$ a complex trigonometric polynomial, $f\not\equiv0$. If $\dz(q/f)=0$ on a nonempty open set where $f\ne0$, then $q=c\,f$ for a constant $c$.
+\end{lemma}
+\begin{proof}
+The trigonometric polynomial $f\dz q-q\dz f$ vanishes on an open set, hence identically, also for its extension to complex $(k_x,k_y)$. Use $\zeta=k_x+ik_y$, $\eta'=k_x-ik_y$ on $\C^2$ (on real points $\zeta=z$, $\eta'=\bar z$, $\dz=\partial_\zeta$). A harmonic becomes $\exp(i(mk_x+nk_y))=\exp(\alpha_{mn}\zeta+\beta_{mn}\eta')$ with $\alpha_{mn}=(n+im)/2$, $\beta_{mn}=(-n+im)/2$. Write $F=\sum f_{mn}\exp(\alpha_{mn}\zeta+\beta_{mn}\eta')$ for $f$ and $G=\sum g_{mn}\exp(\alpha_{mn}\zeta+\beta_{mn}\eta')$ for $q$. Then $F\partial_\zeta G-G\partial_\zeta F=0$ on $\C^2$. Fix $\eta'_0$. The numbers $\alpha_{mn}$ are pairwise distinct, so $F(\cdot,\eta'_0)$ is an exponential polynomial in $\zeta$ with a nonzero coefficient, hence not identically zero. Where it is nonzero, $\partial_\zeta(G/F)=0$, so $G(\zeta,\eta'_0)=c(\eta'_0)F(\zeta,\eta'_0)$ for all $\zeta$. Exponentials with distinct frequencies are linearly independent, so $g_{mn}=c(\eta'_0)f_{mn}$ for all $(m,n)$. Choosing $(m,n)$ with $f_{mn}\ne0$ shows that $c$ does not depend on $\eta'_0$. So $G=cF$ and $q=cf$.
+\end{proof}
+
+\begin{lemma}[\texttt{proof\_general.md}, Lemma B]\label{appK:LB}
+Let $h_j\to f\hat z$ with $T_j\to0$, the orientation of \eqref{eq:O1}, $h_j=(\rho_jq_j,f_j)$ and $q_j\to q$. Then
+\[
+\liminf_j T_j/\rho_j^2\ \ge\ J(q,f)/2\pi .
+\]
+This holds in every frame in which $h_j\to f\hat z$. In the gauge above, $J(q,f)>0$.
+\end{lemma}
+\begin{proof}
+All $q_j$ lie in a fixed finite dimensional space, so $q_j\to q$ in $C^1$. On a compact $K\subset\{f>0\}$: $|h_j|\to f$, $\Dh_j\to2f$ and $\dz\Dh_j\to2\dz f$ uniformly (use $\dz|h|=(\rho^2\dz|q|^2+2f_j\dz f_j)/(2|h|)$). By \eqref{eq:O2}, $e_j/\rho_j^2\to(1/2\pi)|\dz(q/f)|^2$ uniformly on $K$. Since $e_j\ge0$, $\liminf T_j/\rho_j^2\ge(1/2\pi)\int_K|\dz(q/f)|^2$, and $K$ is arbitrary. Positivity: if $J(q,f)=0$ then $\dz(q/f)=0$ on $\{f>0\}$, so $q=cf$ by Lemma~\ref{appK:B1}, and $\int fq=0$ forces $c=0$, contradicting $\|q\|=1$.
+\end{proof}
+
+\begin{lemma}[\texttt{proof\_general.md}, Lemma A3; inherited]\label{appK:A3}
+Let $h_j\to f\hat z$ with $T_j\to0$, $\max|h_j|=1$, the orientation of \eqref{eq:O1}, and let $k_1$ be a zero of $f$ with $\Hess f(k_1)$ positive definite. On any subsequence, after passing to a further subsequence, one of the following holds. ($\alpha$) There is $\delta>0$ such that $\sup_{B(k_1,\delta)}|w_j|$ is bounded in $j$. ($\beta$) $n_j(k^1_j+\lambda^1_j\kappa)\to N_{\mu_1}(\kappa)$ in $C^1$ on compact subsets of $\R^2$ for some $\mu_1\ne0$, where $k^1_j\to k_1$ is the minimum point of $f_j$ near $k_1$ and $\lambda^1_j=|f_j(k^1_j)|^{1/2}\to0$.
+\end{lemma}
+
+The proof in \texttt{proof\_general.md} repeats Steps 1 and 2 of its Theorem A (normal form near a nondegenerate minimum, rescaling, and the exclusion of the degenerate blow up limits by an energy estimate and by Steps 3 to 5 of Theorem 2 of \texttt{proof.md}) with a point $y_j\to k_1$ where $|w_j(y_j)|\to\infty$ in place of the south pole point. It is not reproved here.
+
+\subsection{The reduced bound for every sequence}\label{appK:sec:R}
+
+\begin{proposition}[reduced bound]\label{appK:R}
+Let $d\ge1$ and let $h_j$ be maps of range $d$ with $|\deg n_j|=1$, the orientation of \eqref{eq:O1} (after the reflection $k_y\mapsto-k_y$ for those $j$ that need it), $\max|h_j|=1$, $r_j\to0$ and $T_j/r_j\to\mathcal L<\infty$. Then there are a subsequence and rotations $R_j$, converging to a rotation, such that $\tilde h_j=R_jh_j=(m_j,f_j)$ (same $T_j$, $r_j$) satisfies:
+\begin{enumerate}[label=(R\arabic*),start=0]
+\item\label{appK:R0} $\tilde h_j\to(0,0,f)$, $f\ge0$, $\max f=1$; $m_j=\rho_jq_j$ with $\rho_j=\|m_j\|_{L^2}\to0$, $q_j\to q$, $\|q\|=1$, $\int fq=0$.
+\item\label{appK:R1} There is $k_0$ with $f(k_0)=0$ and $\Hess f(k_0)=a\,I$, $a>0$.
+\item\label{appK:R2} $q(k_0)=0$, $\dzb q(k_0)=0$ and $\ell:=|\dz q(k_0)|>0$.
+\item\label{appK:R3} $r_j\le(\rho_j^2\ell^2/(2a))(1+o(1))$.
+\item\label{appK:R4} $\mathcal L\ge(a/(\pi\ell^2))\,J(q,f)$. In particular $J(q,f)<\infty$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Step 1, one frame.} Take the subsequence, the limit $f\,e_\infty$ and the bubble datum of Lemma~\ref{appK:U2}. Let $R_j$ be rotations with $R_jv_j=\hat z$ ($v_j$ the gauge eigenvector) and $R_j\to R'$ with $R'e_\infty=\hat z$. The sequence $\tilde h_j=R_jh_j$ is again a sequence of range $d$ maps with the same $T_j$, $r_j$ and degree, it converges to $f\hat z$, and it is in the gauge. This gives \ref{appK:R0} on a subsequence. Both $R$ and $R'$ send $e_\infty$ to $\hat z$, so $R'=R_z(\varphi_0)R$ for a rotation $R_z(\varphi_0)$ about the $z$ axis, and $R_z(\varphi_0)B_\mu=B_{\mu e^{i\varphi_0}}$. Since $R_j\to R'$ and $M_j$ is rotation invariant,
+\begin{equation}\label{appK:21}
+\tilde h_j(c_j+\lambda_j\kappa)/M_j\to S_0B_{\mu'}(\kappa)\ \text{ in }C^\infty\text{ on compact sets},\qquad|\mu'|=|\mu| .
+\end{equation}
+\ref{appK:R1} is part of Lemma~\ref{appK:U2}; $f$ and its Hessian do not depend on the frame.
+
+\emph{Step 2, the transverse part.} The transverse part of \eqref{appK:21} is $\rho_jq_j(c_j+\lambda_j\kappa)/M_j\to2S_0\mu'\kappa$ in $C^1$ near $\kappa=0$. The value and the two Wirtinger derivatives at $\kappa=0$ give, with $\chi_j=\rho_j\lambda_j/M_j>0$,
+\begin{equation}\label{appK:22}
+(\rho_j/M_j)\,q_j(c_j)\to0,\qquad\chi_j\,\dz q_j(c_j)\to2S_0\mu',\qquad\chi_j\,\dzb q_j(c_j)\to0 .
+\end{equation}
+All $q_j$ lie in a fixed finite dimensional space and $q_j\to q$, so $q_j\to q$ in $C^1$, and $c_j\to k_0$. Hence $\dz q_j(c_j)\to\dz q(k_0)$ and $\dzb q_j(c_j)\to\dzb q(k_0)$. By Lemma~\ref{appK:U2}, $M_j/\lambda_j^2\to a/(2S_0|\mu|^2)\in(0,\infty)$. Also
+\begin{equation}\label{appK:23}
+\rho_j^2/M_j=\chi_j^2\,(M_j/\lambda_j^2) .
+\end{equation}
+
+\emph{Step 3, $\ell>0$.} Suppose $\dz q(k_0)=0$. Then the second relation in \eqref{appK:22} forces $\chi_j\to\infty$, so $\rho_j^2/M_j\to\infty$ by \eqref{appK:23}, that is $M_j=o(\rho_j^2)$. Since $r_j=\min|h_j|\le|h_j(c_j)|\le M_j$, $r_j=o(\rho_j^2)$. By Lemma~\ref{appK:LB} in the gauge, $T_j\ge\rho_j^2(c-o(1))$ with $c=J(q,f)/2\pi>0$ (or $T_j/\rho_j^2\to\infty$). So $T_j/r_j\to\infty$, contradicting $\mathcal L<\infty$. Hence $\ell>0$.
+
+\emph{Step 4, \ref{appK:R2} and \ref{appK:R3}.} With $\ell>0$, \eqref{appK:22} gives $\chi_j\to\chi=2S_0|\mu|/\ell\in(0,\infty)$. Then $\dzb q(k_0)=\lim\chi_j^{-1}\,o(1)=0$, and $q(k_0)=\lim q_j(c_j)=\lim o(M_j/\rho_j)=\lim o(\lambda_j/\chi_j)=0$. From \eqref{appK:23}, $\rho_j^2/M_j\to(4S_0^2|\mu|^2/\ell^2)\,(a/(2S_0|\mu|^2))=2aS_0/\ell^2$. Finally $|h_j(c_j)|/M_j\to|S_0B_{\mu'}(0)|=S_0$, so
+\[
+r_j\le|h_j(c_j)|=M_jS_0(1+o(1))=(\rho_j^2\ell^2/(2a))(1+o(1)).
+\]
+
+\emph{Step 5, \ref{appK:R4}.} By Lemma~\ref{appK:LB}, $T_j\ge\rho_j^2(J(q,f)/2\pi)(1-o(1))$ if $J<\infty$, and $T_j/\rho_j^2\to\infty$ if $J=\infty$. With \ref{appK:R3}, $T_j/r_j\ge(T_j/\rho_j^2)(2a/\ell^2)(1-o(1))$. So $J=\infty$ contradicts $\mathcal L<\infty$, and otherwise $\mathcal L\ge(a/(\pi\ell^2))J(q,f)$.
+\end{proof}
+
+\begin{remark}\label{appK:remR}
+(1) Replacing $q$ by $q+cf$ (a different frame, to first order) changes neither $\ell$ (because $\nabla f(k_0)=0$) nor $\dz(q/f)$, so the bound does not depend on the gauge. The gauge is used only to exclude $q=cf$ in Step 3. (2) $J$ is taken over $\{f>0\}$. If $f$ has zeros other than $k_0$, \ref{appK:R4} is valid but need not be sharp, because $J$ is only lower semicontinuous (\texttt{proof\_general.md}, Section 6). This matters in Section~\ref{appK:sec:A0}.
+\end{remark}
+
+\subsection{Range one: the normal form}\label{appK:sec:normal}
+
+From now on $d=1$ and $(q,f,k_0,a,\ell)$ are as in Proposition~\ref{appK:R}. The normalisations referred to in Theorem~\ref{thm:K} are: $\max|h_j|=1$; the reflection $k_y\mapsto-k_y$ where needed for \eqref{eq:O1}; the rotations $R_j$ of Proposition~\ref{appK:R}; and the translation and rescalings of this subsection.
+
+Replace $\tilde h_j$ by $\tilde h_j(\cdot+k_0)$; the class, $T$ and $r$ are unchanged, so $k_0=0$. Put $p=f/a$ and $\tilde q=e^{-i\varphi}q/\ell$, where $\dz q(0)=\ell e^{i\varphi}$. Then $p$ is a real trigonometric polynomial of range one with $p(0)=0$, $\nabla p(0)=0$, $\Hess p(0)=I$, $p\ge0$, and $\max p=:\bar p=1/a$. The general real range one polynomial with these three conditions at $0$ is (nine coefficients, six linear conditions)
+\[
+p=(A+1)-A(\cos k_x+\cos k_y)-(1-A)\cos k_x\cos k_y+s_1\sin k_x(1-\cos k_y)+s_2\sin k_y(1-\cos k_x)
+\]
+with real $A,s_1,s_2$. Let
+\[
+\mathcal Q=\{\tilde q\text{ complex trigonometric polynomial of range one}:\ \tilde q(0)=0,\ \dz\tilde q(0)=1,\ \dzb\tilde q(0)=0\}.
+\]
+Since $J(q,f)=(\ell^2/a^2)\,J(\tilde q,p)$, \ref{appK:R4} reads
+\begin{equation}\label{appK:31}
+\mathcal L\ \ge\ (\bar p/\pi)\,J(\tilde q,p),\qquad\tilde q\in\mathcal Q,\qquad J(\tilde q,p)=\int_{\{p>0\}}|\dz(\tilde q/p)|^2<\infty .
+\end{equation}
+No parity or lattice symmetry of $\tilde q$ or $p$ is assumed at this point.
+
+\begin{lemma}[expansion at a nondegenerate isotropic zero; \texttt{disp\_theory.md}, Lemma 2]\label{appK:L2}
+Let $p$ and $\tilde q$ be smooth near $0$ with $p=|z|^2/2+p_3+O(|z|^4)$, $p_3=c_3z^3+c_1z^2\bar z+\bar c_1z\bar z^2+\bar c_3\bar z^3$, and $\tilde q=z+q_2+O(|z|^3)$, $q_2=\alpha z^2+\beta z\bar z+\gamma\bar z^2$. Then $\tilde q/p=2/\bar z+g+\mathcal E$ with $\mathcal E=O(|z|)$, $\nabla\mathcal E=O(1)$ and
+\[
+\dz g=-8c_3\,\frac{z}{\bar z^2}+\frac{2\alpha-4c_1}{\bar z}-(2\gamma-4\bar c_3)\,\frac{\bar z}{z^2},
+\]
+and
+\[
+\int_{\varepsilon<|z|<\delta_0}|\dz(\tilde q/p)|^2=2\pi\bigl(64|c_3|^2+|2\alpha-4c_1|^2+|2\gamma-4\bar c_3|^2\bigr)\log(1/\varepsilon)+O\bigl(\sqrt{\log(1/\varepsilon)}\bigr).
+\]
+So $\int_{0<|z|<\delta_0}|\dz(\tilde q/p)|^2$ is finite if and only if $c_3=0$, $\alpha=2c_1$ and $\gamma=0$, and in that case $\dz(\tilde q/p)$ is bounded near $0$.
+\end{lemma}
+\begin{proof}
+Expanding $1/p=2/|z|^2-4p_3/|z|^4+O(1)$, $\tilde q/p=2/\bar z+g+\mathcal E$ with $g=2q_2/|z|^2-4zp_3/|z|^4$ homogeneous of degree $0$, $\mathcal E=O(|z|)$ and $\nabla\mathcal E=O(1)$. From $zp_3=c_3z^4+c_1z^3\bar z+\bar c_1z^2\bar z^2+\bar c_3z\bar z^3$,
+\[
+g=-4c_3(z/\bar z)^2+(2\alpha-4c_1)(z/\bar z)+(2\beta-4\bar c_1)+(2\gamma-4\bar c_3)(\bar z/z),
+\]
+which gives $\dz g$ as stated. The three terms of $\dz g$ have angular dependence $e^{3i\theta},e^{i\theta},e^{-3i\theta}$ divided by $|z|$ and are orthogonal on every circle, so $\int_{\varepsilon<|z|<\delta_0}|\dz g|^2=2\pi(64|c_3|^2+|2\alpha-4c_1|^2+|2\gamma-4\bar c_3|^2)\log(\delta_0/\varepsilon)$. Since $\dz(2/\bar z)=0$ for $z\ne0$ and $\dz\mathcal E$ is bounded, the $L^2$ norm of $\dz(\tilde q/p)$ on the annulus differs from that of $\dz g$ by $O(1)$, which gives the remainder. If the three coefficients vanish, $\dz(\tilde q/p)=\dz\mathcal E$ is bounded.
+\end{proof}
+
+For the range one $p$ above, $p_3=(s_1xy^2+s_2x^2y)/2$ with $z=x+iy$. From $xy^2=-(z^3-z^2\bar z-z\bar z^2+\bar z^3)/8$ and $x^2y=(z^3+z^2\bar z-z\bar z^2-\bar z^3)/(8i)$,
+\begin{equation}\label{appK:c3}
+c_3=-(s_1+is_2)/16,\qquad c_1=(s_1-is_2)/16 .
+\end{equation}
+
+\begin{lemma}[the cubic term of $p$ must vanish]\label{appK:cubic}
+If $(s_1,s_2)\ne0$, then $J(\tilde q,p)=\infty$ for every $\tilde q\in\mathcal Q$.
+\end{lemma}
+\begin{proof}
+By \eqref{appK:c3}, $c_3\ne0$. By Lemma~\ref{appK:L2}, $\int_{\varepsilon<|z|<\delta_0}|\dz(\tilde q/p)|^2\ge\bigl((2\pi\cdot64|c_3|^2\log(\delta_0/\varepsilon))^{1/2}-C\bigr)^2\to\infty$ as $\varepsilon\to0$. $p>0$ on a punctured neighbourhood of $0$ (nondegenerate minimum), so this region lies in $\{p>0\}$.
+\end{proof}
+
+\emph{Consequences.} By \eqref{appK:31}, $s_1=s_2=0$ and $p=p_A$,
+\[
+p_A=(A+1)-A(\cos k_x+\cos k_y)-(1-A)\cos k_x\cos k_y .
+\]
+At the corner $(\pi,\pi)$, $p_A=4A$, so $p\ge0$ forces $A\ge0$. With $\xi=\tan(k_x/2)$, $\eta=\tan(k_y/2)$, direct expansion gives
+\[
+p_A=\frac{2(\xi^2+\eta^2+2A\,\xi^2\eta^2)}{(1+\xi^2)(1+\eta^2)},
+\]
+so for $A>0$ the only zero of $p_A$ is $k=0$, and for $A=0$ the zeros are $0$ and $(\pi,\pi)$. $p_A$ is affine in $\cos k_x$ and in $\cos k_y$, so its maximum is at a corner: $\bar p=\max(2,4A)$. So every range one sequence with $r_j\to0$ and bounded $T/r$ has, after the normalisations above, a limit pair $(\tilde q,p_A)$ with $A\ge0$ and $\tilde q\in\mathcal Q$. Zero curves, rank one zeros and the cubic deformations do not occur. Note $p_{1/2}=p$ of Theorem~\ref{thm:family}.
+
+\subsection{$A>0$: the minimum over $\tilde q$ is attained on the family $q_b$}\label{appK:sec:qb}
+
+Let $q_b=(1-b)(\sin k_x+i\sin k_y)+b(\sin k_x\cos k_y+i\sin k_y\cos k_x)$ as in Section~\ref{sec:twoband}, and $J(A,b)=\int_{\Tor}|\dz(q_b/p_A)|^2$.
+
+\begin{lemma}[\texttt{disp\_theory.md}, Section 6, ``Minimiser in q'']\label{appK:sym}
+For $A>0$, $\min_{\tilde q\in\mathcal Q}J(\tilde q,p_A)=\min_{b\in\R}J(A,b)$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal Q_{\rm fin}=\{\tilde q\in\mathcal Q:J(\tilde q,p_A)<\infty\}$. $p_A$ is even, so $p_3=0$, $c_1=c_3=0$, and $p_A>0$ away from $0$. By Lemma~\ref{appK:L2}, $\mathcal Q_{\rm fin}$ is the affine subspace $\alpha=\gamma=0$ of $\mathcal Q$ (the $z^2$ and $\bar z^2$ coefficients of $\tilde q$ at $0$); it contains every $q_b$, which is odd. On $\mathcal Q_{\rm fin}$, $J$ is a nonnegative quadratic function on a finite dimensional real affine space, so it attains its minimum, and the set $\mathcal M$ of minimisers is a nonempty affine subspace. Consider three maps:
+\[
+\sigma_1q(k)=-q(-k),\qquad\sigma_2q(k)=-i\,q(\mathcal Rk),\ \ \mathcal R(k_x,k_y)=(-k_y,k_x),\qquad\sigma_3q(k)=\overline{q(k_x,-k_y)} .
+\]
+Each is real affine, maps $\mathcal Q$ to $\mathcal Q$ and preserves $J(\cdot,p_A)$: $p_A$ is invariant under $k\mapsto-k$, $\mathcal R$ and $k_y\mapsto-k_y$; in complex notation $\mathcal Rk=iz$, so $\dz(\sigma_2q)=(\dz q)\circ\mathcal R$ and $\dzb(\sigma_2q)=-(\dzb q)\circ\mathcal R$; $\dz(\sigma_3q)(z)=\overline{(\dz q)(\bar z)}$; and $|\dz(\sigma q/p_A)|$ is $|\dz(q/p_A)|$ composed with a measure preserving map. Also $\sigma_2^2=\sigma_1$, $\sigma_2^4=1$ and $\sigma_3\sigma_2=\sigma_2^{-1}\sigma_3$ (both sides send $q$ to $i\,\overline{q(k_y,k_x)}$). Take $q\in\mathcal M$. Then $q'=(q+\sigma_2q+\sigma_2^2q+\sigma_2^3q)/4\in\mathcal M$ is fixed by $\sigma_2$, and $q''=(q'+\sigma_3q')/2\in\mathcal M$ is fixed by $\sigma_3$ and still by $\sigma_2$ ($\sigma_2\sigma_3q'=\sigma_3\sigma_2^{-1}q'=\sigma_3q'$). A fixed point of $\sigma_1=\sigma_2^2$ is odd: $q''=\alpha\sin k_x+\beta\sin k_y+\gamma\sin k_x\cos k_y+\epsilon\cos k_x\sin k_y$. $\sigma_2$ gives $\beta=i\alpha$, $\epsilon=i\gamma$. $\sigma_3$ gives $\alpha,\gamma$ real. $\dz q''(0)=1$ gives $\alpha+\gamma=1$. So $q''=q_b$ with $b=\gamma$.
+\end{proof}
+
+\subsection{The closed form of $J(A,b)$ for all $A>0$}\label{appK:sec:closed}
+
+For $t>-1$ and $n\ge0$ let $L_n(t)=\int_0^1s^{2n}/(1+ts^2)\,ds$ and $L=L_0$. So $L(t)=\arctan(\sqrt t)/\sqrt t$ for $t>0$, $L(0)=1$, and $L(t)=\operatorname{artanh}(\sqrt{-t})/\sqrt{-t}$ for $-1<t<0$. Each $L_n$ is positive and strictly decreasing in $t$, and $L_n=1/(2n+1)-t\,L_{n+1}$ (from $1/(1+x)=1-x/(1+x)$). In particular
+\begin{equation}\label{appK:32}
+L=1-t/3+t^2/5-t^3L_3 .
+\end{equation}
+
+\begin{lemma}[closed form]\label{appK:closed}
+For every $A>0$ with $A\ne1/2$, with $t=2A-1$ and $L=L(t)$,
+\[
+J(A,b)/\pi=j_0+j_1b+j_2b^2,
+\]
+\begin{align*}
+j_0&=\Bigl[\frac{20A^4-24A^3+9A^2-2A+2}{12A}-2A(A-1)^2L\Bigr]\Big/(2A-1)^2,\\
+j_1&=\Bigl[\frac{2(4A^3-7A^2+3A-1)}{3A}-4A(A-1)L\Bigr]\Big/(2A-1)^2,\\
+j_2&=\Bigl[\frac{2(3A^2-2A+1)}{3A}+4A(A-1)L\Bigr]\Big/(2A-1)^2 .
+\end{align*}
+Moreover, for all $A>0$ including $A=1/2$,
+\begin{equation}\label{appK:33}
+A\,j_k=\hat\rho_k(t)-A^2\hat\sigma_k\,t\,L_3(t),\qquad A=(1+t)/2,
+\end{equation}
+\begin{gather*}
+\hat\rho_0=\tfrac{1}{240}(69+20t+7t^2+10t^3-6t^4),\qquad\hat\rho_1=-\tfrac1{30}(22-3t-2t^2+3t^3),\\
+\hat\rho_2=\tfrac1{30}(32+7t-2t^2+3t^3),\qquad\hat\sigma_0=-2(A-1)^2,\quad\hat\sigma_1=-4(A-1),\quad\hat\sigma_2=4(A-1).
+\end{gather*}
+At $t=0$ this gives $j_0=23/40$, $j_1=-22/15$, $j_2=32/15$, the values of Proposition~\ref{prop:J}.
+\end{lemma}
+
+Status of the parts: for $A>1/2$ the closed form is computer assisted (\texttt{disp\_theory.md}, Proposition 6, script \texttt{exact\_J\_A.py}, described next); for $0<A<1/2$ it is proved below by analytic continuation; \eqref{appK:33} is exact polynomial algebra for $A\ne1/2$ (\texttt{cert\_kappa1.py}, Part A) and follows at $A=1/2$ by continuity.
+
+\emph{What \texttt{exact\_J\_A.py} certifies (computer assisted, exact symbolic arithmetic in sympy).} Write $X=\cos k_x$, $Y=\cos k_y$, $\alpha=A+1-AX$, $\beta=A+(1-A)X$, so $p_A=\alpha-\beta Y$. By hand: $\dz q_b=\frac12[(1-b)(X+Y)+2bXY]$ is real, and with $\mathcal N_A=p_A\dz q_b-q_b\dz p_A$,
+\begin{gather*}
+\operatorname{Re}\mathcal N_A=p_A\dz q_b-\tfrac12\bigl[(1-X^2)(1-b+bY)(A+(1-A)Y)+(1-Y^2)(1-b+bX)\beta\bigr],\\
+\operatorname{Im}\mathcal N_A=-\tfrac12\sin k_x\sin k_y\,(Y-X)(1-A-b),
+\end{gather*}
+so $|\dz(q_b/p_A)|^2=G(X,Y)/p_A^4$ with $G=(\operatorname{Re}\mathcal N_A)^2+(1-X^2)(1-Y^2)(Y-X)^2(1-A-b)^2/4$ a polynomial; the script codes $G$ by these two formulas. The script then works with $A=(1+\mathsf h^2)/2$ for a symbol $\mathsf h>0$, so it treats all $A>1/2$ together (with the qualification at the end of this paragraph), and $b$ symbolic. (1) It writes $G=\sum_{j=0}^4c_j(X)\,(\alpha-\beta Y)^j$ exactly and uses the standard integrals $(1/2\pi)\int_{-\pi}^{\pi}(\alpha-\beta\cos y)^{-m}dy=1/S$, $\alpha/S^3$, $(2\alpha^2+\beta^2)/(2S^5)$, $\alpha(2\alpha^2+3\beta^2)/(2S^7)$ for $m=1,\dots,4$, with $S^2=\alpha^2-\beta^2=(1-X)(2A+1-(2A-1)X)$ (asserted as a polynomial identity); these follow from the case $m=1$ by differentiation in $\alpha$. (2) The $k_x$ integral of the part with $m\ge1$ is turned into an integral over $v\in(1,\infty)$ by $v^2=(2A+1-(2A-1)X)/(1+X)$; the change of variables is coded by hand: on $(0,\pi)$, $X=(2A+1-v^2)/(v^2+\mathsf h^2)$, $S\,dk_x=-v\,dX$ and $dX/dv=-8Av/(v^2+\mathsf h^2)^2$, and the integrand is even in $k_x$, which gives the factor $16Av^2/(v^2+\mathsf h^2)^2$ multiplying $S^{-1}\sum_{m\ge1}c_{4-m}M_m$ (with $M_m$ the four values above). The $c_4$ part is integrated in $\xi=\tan(k_x/2)$ over $\R$ with $dk_x=2\,d\xi/(1+\xi^2)$. With $I_v$ and $I_\xi$ the two resulting integrals, $J/\pi=2(I_v+I_\xi)$. (3) For each coefficient of $b^k$, $k=0,1,2$, both integrands are rational functions; sympy computes their partial fraction decompositions and integrates each term exactly. (4) It asserts: after rewriting $\arctan(1/\mathsf h)=\pi/2-\arctan\mathsf h$ and $\arctan\mathsf h=\mathsf hL$, no $\pi$ and no arctangent is left; the result is of the form rational in $\mathsf h$ plus rational in $\mathsf h$ times $L$; it equals the closed form above as an identity of rational functions; and its limit as $\mathsf h\to0$ is $23/40$, $-22/15$, $32/15$, the values computed independently by \texttt{exact\_J.py} (Proposition~\ref{prop:J}). No floating point number is used. What is taken from the computer is therefore the exactness of sympy's partial fractions and of its symbolic integration of each partial fraction term with the parameter $\mathsf h>0$. A decomposition with symbolic $\mathsf h$ is an identity of rational functions for generic $\mathsf h$ and need not specialise at finitely many exceptional values; for example the factors $v^2+\mathsf h^2$ and $\mathsf h^2v^2+1$ of the denominator coincide at $\mathsf h=1$, that is $A=1$. So the script proves the closed form for all $A>1/2$ outside a finite set. At the exceptional values it follows by continuity: $A\mapsto J(A,b)$ is continuous on $A>0$ by item 3 of the proof below, which does not use the closed form, and the right side is continuous for $A\ne1/2$.
+
+\begin{proof}[Proof of the extension to $0<A<1/2$]
+For real $A>0$, $J(A,b)=\int\mathcal N_A\overline{\mathcal N_A}/p_A^4$. Write $p_A=p^{(0)}+A\varpi$ with $p^{(0)}=1-\cos k_x\cos k_y$, $\varpi=(1-\cos k_x)(1-\cos k_y)\ge0$, and $\mathcal N_A=\mathcal N^{(0)}+A\mathcal N^{(1)}$ with trigonometric polynomials $\mathcal N^{(0)},\mathcal N^{(1)}$ independent of $A$. For complex $A$ define $\mathcal F(k;A)=(\mathcal N^{(0)}+A\mathcal N^{(1)})\,\overline{(\mathcal N^{(0)}+\bar A\mathcal N^{(1)})}/(p^{(0)}+A\varpi)^4$. This is a rational function of $A$ for each $k\ne0$ and equals the integrand for real $A$.
+\begin{enumerate}[label=\arabic*.]
+\item Denominator. For $\operatorname{Re}A>0$, $|p^{(0)}+A\varpi|\ge p^{(0)}+\operatorname{Re}(A)\varpi\ge\min(1,\operatorname{Re}A)(p^{(0)}+\varpi)=\min(1,\operatorname{Re}A)(2-\cos k_x-\cos k_y)\ge\min(1,\operatorname{Re}A)(2/\pi^2)|k|^2$ on $[-\pi,\pi]^2$.
+\item Numerator. For real $A\ge0$ the pair $(q_b,p_A)$ has $q_b=z+q_3$ with $q_3=O(|z|^3)$ (odd) and $p_A=|z|^2/2+p_4$ with $p_4=O(|z|^4)$ (even), so (the expansion at the start of the proof of Lemma~1 of \texttt{disp\_theory.md}; only the expansion is used)
+\[
+\mathcal N_A=(|z|^2/2)\dz q_3+p_4(1+\dz q_3)-z\dz p_4-q_3\bar z/2-q_3\dz p_4=O(|z|^4),
+\]
+the terms $(|z|^2/2)\cdot1$ and $-z\cdot\bar z/2$ cancelling. Taking $A=0$ and $A=1$ gives $\mathcal N^{(0)}=O(|z|^4)$ and $\mathcal N^{(1)}=O(|z|^4)$. So $|\mathcal N^{(0)}+A\mathcal N^{(1)}|\le C(1+|A|)|k|^4$.
+\item Hence $|\mathcal F(k;A)|$ is bounded on $\Tor\times K$ for every compact $K\subset\{\operatorname{Re}A>0\}$, $\mathcal F(k;\cdot)$ is holomorphic there for each $k\ne0$, and $A\mapsto\int\mathcal F\,d^2k$ is holomorphic on $\{\operatorname{Re}A>0\}$ (Morera's theorem, or differentiation under the integral).
+\item The right side $j_0+j_1b+j_2b^2$ is holomorphic on $\{\operatorname{Re}A>0\}\setminus\{1/2\}$, because $L(2A-1)=\int_0^1ds/(1+(2A-1)s^2)$ is holomorphic where $2A-1\notin(-\infty,-1]$.
+\item Both sides agree on $(1/2,\infty)$ by the computer assisted part and the continuity argument after it (agreement on an open subinterval is all that is needed here). The set $\{\operatorname{Re}A>0\}\setminus\{1/2\}$ is connected. By the identity theorem they agree on it, in particular on $(0,1/2)$.
+\item The point $A=1/2$. For $A\ne1/2$, \eqref{appK:33} is the closed form rewritten with \eqref{appK:32} (exact algebra, Part A of \texttt{cert\_kappa1.py}, below). The three coefficients of the polynomial $b\mapsto J(A,b)/\pi$ are holomorphic at $A=1/2$ by item 3, and the right side of \eqref{appK:33} is holomorphic there. So \eqref{appK:33} holds at $A=1/2$ by continuity, and Proposition~\ref{prop:J} (the values $23/40$, $-22/15$, $32/15$) is an independent cross check, not an extra assumption.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{definition}\label{appK:defkappa}
+For $A>0$, $\Phi(A)=J_{\min}(A)/\pi=\min_bJ(A,b)/\pi=j_0-j_1^2/(4j_2)$, and $\kappa(A)=\max(2,4A)\,\Phi(A)$.
+\end{definition}
+
+Here $j_2>0$: $j_2\pi=\int|\dz((q_1-q_0)/p_A)|^2$, which vanishes only if $q_1-q_0=c\,p_A$ by Lemma~\ref{appK:B1}; but $q_1-q_0$ is odd and nonzero and $p_A$ is even. By \eqref{appK:31}, Lemma~\ref{appK:cubic} and Lemma~\ref{appK:sym}: if the limit pair has $A>0$, then
+\begin{equation}\label{appK:34}
+\mathcal L\ \ge\ \kappa(A).
+\end{equation}
+
+\subsection{$A=0$: two zeros}\label{appK:sec:A0}
+
+For $A=0$, $p^{(0)}=1-\cos k_x\cos k_y$ has the two zeros $0$ and $k_1=(\pi,\pi)$, both with Hessian $I$, and $p^{(0)}(k+k_1)=p^{(0)}(k)$. The bubble zero is one of them; after a translation by $k_1$ if necessary it is $0$, as in Section~\ref{appK:sec:normal}. Here \eqref{appK:31} alone is not enough: $J(q_b,p^{(0)})$ is finite for every $b$ because $q_b$ is odd about $0$ and about $k_1$ and every nonzero pole term of $q_b/p^{(0)}$ there is antiholomorphic (at $k_1$ it is $2(2b-1)/\bar\zeta$, $\zeta=k-k_1$, which vanishes for $b=1/2$), while $J(A,b)\to\infty$ as $A\to0$ for $b\ne1/2$. The second zero has to be controlled by the map itself.
+
+\begin{lemma}\label{appK:A0}
+If the limit pair has $A=0$, then $\mathcal L\ge1$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1, no second bubble.} By \eqref{appK:21}, $n_j(c_j+\lambda_j\kappa)\to N_{\mu'}(\kappa)$ in $C^1$ on compact sets, so the energy $\frac12\int|\nabla n_j|^2$ over $B(c_j,\varrho\lambda_j)$ tends to the energy of $N_{\mu'}$ on the disc of radius $\varrho$, which tends to $4\pi$ as $\varrho\to\infty$. If alternative ($\beta$) of Lemma~\ref{appK:A3} held at $k_1$ on a subsequence, the same would hold on discs around $k^1_j\to k_1$, disjoint from the first ones for large $j$, and $\liminf\frac12\int|\nabla n_j|^2\ge8\pi$. But the energy is $4\pi(1+T_j)\to4\pi$. So, on a further subsequence, ($\alpha$) holds: $|w_j|\le w_{\max}$ on $B(k_1,\delta_1)$ for all large $j$. (This is the argument of Corollary A2 of \texttt{proof\_general.md}.)
+
+\emph{Step 2, $\tilde q$ and $D\tilde q$ vanish at $k_1$.} Write $\zeta=k-k_1$ and $u=\tilde q/p^{(0)}$; near $k_1$, $p^{(0)}=|\zeta|^2/2+O(|\zeta|^4)$.
+
+Case $\tilde q(k_1)\ne0$. Then $|\dz u|\ge c|\zeta|^{-3}$ near $k_1$ and $J(\tilde q,p^{(0)})=\infty$, contradicting \eqref{appK:31}.
+
+Case $\tilde q(k_1)=0$ and $D\tilde q(k_1)\ne0$. Write $\tilde q=\alpha_1\zeta+\beta_1\bar\zeta+O(|\zeta|^2)$. Then $u=2\alpha_1/\bar\zeta+2\beta_1/\zeta+O(1)$ and $\dz u=-2\beta_1/\zeta^2+O(|\zeta|^{-1})$. If $\beta_1\ne0$ this is not square integrable at $k_1$ and $J=\infty$, again contradicting \eqref{appK:31}. If $\beta_1=0$, then $\alpha_1\ne0$ and $\oint_{|\zeta|=\delta}u\,d\bar z=-4\pi i\,\alpha_1+O(\delta)$. In the original variables $u=(a e^{-i\varphi}/\ell)\,q/f$, and $w_j/\rho_j\to q/(2f)=(\ell e^{i\varphi}/(2a))\,u$ uniformly on the circle $|\zeta|=\delta$ (where $f>0$). By Step 1, $w_j$ is smooth with $|w_j|\le w_{\max}$ on the closed disc for $\delta<\delta_1$. \ref{appK:I2} on the disc and \ref{appK:I3} give
+\[
+T_j\ \ge\ \int_{B(k_1,\delta)}e_j\ \ge\ \frac2\pi\,\frac{\bigl|\frac12\oint_{|\zeta|=\delta}w_j\,d\bar z\bigr|^2}{\pi\delta^2(1+w_{\max}^2)^2},
+\]
+so $\liminf T_j/\rho_j^2\ge(2\ell^2/a^2)\,(|\alpha_1|-C\delta)^2/(\delta^2(1+w_{\max}^2)^2)$ for every small $\delta$, with $C$ independent of $\delta$. The left side does not depend on $\delta$, so $T_j/\rho_j^2\to\infty$, and with \ref{appK:R3}, $T_j/r_j\to\infty$. Contradiction.
+
+So $\tilde q(k_1)=0$ and $D\tilde q(k_1)=0$.
+
+\emph{Step 3, $\tilde q$ is determined.} Write $\tilde q=(\alpha\sin k_x+\beta\sin k_y+\gamma\sin k_x\cos k_y+\epsilon\cos k_x\sin k_y)+(c_0+c_1\cos k_x+c_2\cos k_y+c_3\cos k_x\cos k_y+c_4\sin k_x\sin k_y)$, the general element of the nine dimensional space.
+\begin{enumerate}[label=\arabic*.]
+\item $D\tilde q(0)=z$: $\alpha+\gamma=1$, $\beta+\epsilon=i$.
+\item $D\tilde q(k_1)=0$: the linear part at $k_1$ is $(\gamma-\alpha)\zeta_x+(\epsilon-\beta)\zeta_y$, so $\gamma=\alpha=1/2$, $\epsilon=\beta=i/2$. The odd part is $q_{1/2}$.
+\item $\tilde q(0)=0$ and $\tilde q(k_1)=0$: $c_0+c_1+c_2+c_3=0$ and $c_0-c_1-c_2+c_3=0$, so $c_0=-c_3$, $c_2=-c_1$.
+\item $J<\infty$ at $0$: by Lemma~\ref{appK:L2} with $p_3=0$, the $z^2$ and $\bar z^2$ coefficients of $\tilde q$ at $0$ vanish. The quadratic part of the even part is $-c_3(x^2+y^2)/2-c_1(x^2-y^2)/2+c_4xy$, whose $z^2$ and $\bar z^2$ coefficients are $-c_1/4\mp ic_4/4$. So $c_1=c_4=0$.
+\end{enumerate}
+Hence $\tilde q=q_{1/2}-c_3\,p^{(0)}$ and $J(\tilde q,p^{(0)})=J(q_{1/2},p^{(0)})$.
+
+\emph{Step 4, the value.} With $\xi=\tan(k_x/2)$, $\eta=\tan(k_y/2)$: $q_{1/2}=2(\xi+i\eta)/((1+\xi^2)(1+\eta^2))$ and $p^{(0)}=2(\xi^2+\eta^2)/((1+\xi^2)(1+\eta^2))$, so, using $\partial_x\xi=(1+\xi^2)/2$ and $\partial_y\eta=(1+\eta^2)/2$,
+\[
+u=q_{1/2}/p^{(0)}=\frac1{\xi-i\eta},\qquad\dz u=\frac{\eta^2-\xi^2}{4(\xi-i\eta)^2},\qquad|\dz u|^2=\frac{(\xi^2-\eta^2)^2}{16(\xi^2+\eta^2)^2}.
+\]
+With $d^2k=4\,d\xi\,d\eta/((1+\xi^2)(1+\eta^2))$,
+\[
+J(q_{1/2},p^{(0)})=\frac14\iint_{\R^2}\frac{(\xi^2-\eta^2)^2}{(\xi^2+\eta^2)^2(1+\xi^2)(1+\eta^2)}\,d\xi\,d\eta .
+\]
+In polar coordinates $\xi=\varrho\cos\theta$, $\eta=\varrho\sin\theta$ the integrand is $\cos^22\theta/((1+\varrho^2\cos^2\theta)(1+\varrho^2\sin^2\theta))$, and $\int_0^\infty\varrho\,d\varrho/((1+\varrho^2\cos^2\theta)(1+\varrho^2\sin^2\theta))=\ln|\cot\theta|/\cos2\theta$ (from $\int_0^\infty dv/((1+a'v)(1+b'v))=\ln(a'/b')/(a'-b')$). So the double integral is $\int_0^{2\pi}\cos2\theta\,\ln|\cot\theta|\,d\theta=4\int_0^{\pi/2}\cos2\theta\,\ln\cot\theta\,d\theta$, and integration by parts gives $\int_0^{\pi/2}\cos2\theta\,\ln\cot\theta\,d\theta=[\tfrac12\sin2\theta\,\ln\cot\theta]_0^{\pi/2}+\int_0^{\pi/2}d\theta=\pi/2$. Therefore $J(q_{1/2},p^{(0)})=\frac14\cdot2\pi=\pi/2$.
+
+\emph{Step 5.} $\bar p=2$, so \eqref{appK:31} gives $\mathcal L\ge(2/\pi)(\pi/2)=1$.
+\end{proof}
+
+\subsection{The one variable inequality}\label{appK:sec:prop5}
+
+\begin{proposition}[computer assisted, exact rational arithmetic]\label{appK:prop5}
+$\kappa(A)>31/48$ for all $A>0$ with $A\ne1/2$, and $\kappa(1/2)=31/48$. Equivalently $\Phi(A)>31/96$ on $(0,1/2)$ and $A\,\Phi(A)>31/192$ on $(1/2,\infty)$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1, reduction.} Since $j_2>0$, $\Phi(A)\ge c$ is equivalent to $4j_2(j_0-c)-j_1^2\ge0$, and likewise with strict inequalities. Put
+\[
+\Delta_{\rm I}(A)=4j_2(j_0-31/96)-j_1^2,\qquad\Delta_{\rm II}(A)=4j_2(j_0-31/(192A))-j_1^2 .
+\]
+To prove: $\Delta_{\rm I}>0$ on $(0,1/2)$ and $\Delta_{\rm II}>0$ on $(1/2,\infty)$. At $A=1/2$ both vanish ($4\cdot\frac{32}{15}\cdot(\frac{23}{40}-\frac{31}{96})=(\frac{22}{15})^2$), which is $\kappa(1/2)=31/48$.
+
+\emph{Step 2, exact identities} (computer assisted, Part A of \texttt{cert\_kappa1.py}: sympy, polynomial arithmetic over $\mathbb Q$, all divisions exact with zero remainder). Let $M$ be a variable standing for $L_3(t)$. From \eqref{appK:33},
+\[
+A^2\Delta_{\rm I}=t\,E_{\rm I}(t,L_3(t)),\qquad A^2\Delta_{\rm II}=t\,E_{\rm II}(t,L_3(t)),
+\]
+\begin{align*}
+E_{\rm I}(t,M)={}&-\tfrac14M^2\bigl(t^8+2t^7-t^6-4t^5-t^4+2t^3+t^2\bigr)\\
+&+M\Bigl(\tfrac{t^7}{10}+\tfrac{t^6}{30}-\tfrac{17t^5}{120}+\tfrac{223t^4}{480}+\tfrac{37t^3}{80}-\tfrac{11t^2}{20}-\tfrac{101t}{240}+\tfrac5{96}\Bigr)\\
+&-\tfrac{t^6}{100}+\tfrac{t^5}{75}-\tfrac{17t^4}{1800}-\tfrac{73t^3}{800}+\tfrac{93t^2}{800}+\tfrac{761t}{7200}-\tfrac{497}{7200},\\
+E_{\rm II}(t,M)={}&-\tfrac14M^2\bigl(t^8+2t^7-t^6-4t^5-t^4+2t^3+t^2\bigr)\\
+&+M\Bigl(\tfrac{t^7}{10}+\tfrac{t^6}{30}-\tfrac{17t^5}{120}+\tfrac{17t^4}{120}+\tfrac{67t^3}{480}-\tfrac{109t^2}{480}-\tfrac{47t}{480}+\tfrac5{96}\Bigr)\\
+&-\tfrac{t^6}{100}+\tfrac{t^5}{75}-\tfrac{17t^4}{1800}-\tfrac{2t^3}{75}+\tfrac{527t^2}{7200}+\tfrac{923t}{3600}+\tfrac{4463}{7200}.
+\end{align*}
+$E_{\rm I}(0,1/7)=-97/1575$ and $E_{\rm II}(0,1/7)=988/1575$ ($L_3(0)=1/7$). From the form with $L$, $A\,t^2j_k=r_k+A^2\hat\sigma_kL$ with $r_k$ the numerators in Lemma~\ref{appK:closed} times $A$, one gets two further forms:
+\[
+A^2t^4\Delta_{\rm II}=A^7\,\mathcal W(\omega,L),\qquad\omega=1/A,\qquad\mathcal W=L\,U(\omega,L)+\omega\,V(\omega),
+\]
+\begin{align*}
+U&=\tfrac{80}{3}-\tfrac{160\omega}{3}+\tfrac{53\omega^2}{3}+\tfrac{50\omega^3}{3}-\tfrac{91\omega^4}{12}-\tfrac{\omega^5}{12}+L\bigl(-32+80\omega-64\omega^2+16\omega^3\bigr),\\
+V&=\tfrac{56}{9}-\tfrac{33\omega^2}{2}+\tfrac{121\omega^3}{6}-\tfrac{299\omega^4}{24}+\tfrac{47\omega^5}{12}-\tfrac{31\omega^6}{72},
+\end{align*}
+and
+\[
+A^2t^4\Delta_{\rm I}=A\,Y_1(A,\Lambda),\qquad\Lambda=A\,L,
+\]
+\begin{align*}
+Y_1={}&\tfrac{17}{36}-\tfrac{5A}{6}-\tfrac{49A^2}{36}+\tfrac{53A^3}{9}-\tfrac{31A^4}{3}+\tfrac{56A^5}{9}\\
+&+\Lambda\Bigl(-\tfrac83+\tfrac{21A}{2}-\tfrac{179A^2}{6}+\tfrac{208A^3}{3}-74A^4+\tfrac{80A^5}{3}\Bigr)+\Lambda^2\bigl(16A-64A^2+80A^3-32A^4\bigr).
+\end{align*}
+(In this subsection $\Lambda$ denotes $AL$, not $\max\tr g$.) Part A of the script asserts: the closed forms imported from \texttt{exact\_J\_A.py} (the function that script asserts to equal the integral) equal $(r_k+A^2\hat\sigma_kL)/(A(2A-1)^2)$; the division defining $\hat\rho_k$ in \eqref{appK:33} by $t^2$ is exact; the divisions of $4(Aj_2)(Aj_0-cA)-(Aj_1)^2$ by $t$ are exact for $c=31/96$ and $c=31/(192A)$, with quotients $E_{\rm I}$, $E_{\rm II}$; the values at $(0,1/7)$; that $\mathcal W$ is a polynomial in $(\omega,L)$ with $\mathcal W=LU+\omega V$; and the identity for $Y_1$. The polynomials above are those printed by the script (\texttt{out\_cert\_kappa1.txt}).
+
+\emph{Step 3, sign conditions.} It is enough to show:
+\begin{enumerate}
+\item[(B1)] $E_{\rm I}(t,L_3(t))<0$ for $t\in[-(99/100)^2,0]$. Then $\Delta_{\rm I}=t\,E_{\rm I}/A^2>0$ for $199/20000\le A<1/2$.
+\item[(B3)] $Y_1(A,AL)>0$ for $0<A\le199/20000$. Then $\Delta_{\rm I}=Y_1/(A\,t^4)>0$ there.
+\item[(B2)] $E_{\rm II}(t,L_3(t))>0$ for $t\in[0,1]$. Then $\Delta_{\rm II}>0$ for $1/2<A\le1$.
+\item[(B2$'$)] $\mathcal W(1/A,L)>0$ for $1\le A\le65/2$.
+\item[(B4)] $U>0$ and $V>0$ for $A\ge65/2$. Then $\mathcal W=LU+\omega V>0$ because $L>0$ and $\omega>0$.
+\end{enumerate}
+
+\emph{Step 4, the certificate} (computer assisted, Part B of \texttt{cert\_kappa1.py}; all sign decisions use exact rational arithmetic with Python \texttt{Fraction}s, and floating point numbers occur only in the printed diagnostics).
+\begin{enumerate}[label=\arabic*.]
+\item Bounds for polynomials. On a box $[x_0,x_1]\times[y_0,y_1]$ with $x_0,y_0\ge0$, a monomial $c\,x^iy^j$ is at least $c\,x_0^iy_0^j$ if $c>0$ and at least $c\,x_1^iy_1^j$ if $c<0$; upper bounds are the reverse. Summing gives rational lower and upper bounds for the polynomial on the box. For $t<0$ the variable is $\tau=-t\ge0$.
+\item Enclosures. For rational $\mathsf h>0$, $\arctan\mathsf h$ is enclosed between two rationals by the alternating Taylor series (arguments at most $1/2$ in modulus) after the reductions $\arctan\mathsf h=\pi/4+\arctan((\mathsf h-1)/(\mathsf h+1))$ for $1/2<\mathsf h<2$ and $\arctan\mathsf h=\pi/2-\arctan(1/\mathsf h)$ for $\mathsf h\ge2$, with $\pi$ from Machin's formula $16\arctan(1/5)-4\arctan(1/239)$. For rational $x\ge1$, $\ln x=n\ln2+2\operatorname{artanh}((y-1)/(y+1))$ with $y=x/2^n\in[1,2)$ and $\ln 2=2\operatorname{artanh}(1/3)$, and $\operatorname{artanh}(u)$ for $0\le u\le1/3$ is enclosed by its partial sum and the geometric tail bound $u^{2n+1}/((2n+1)(1-u^2))$. Where the script rounds (the functions \texttt{rdown} and \texttt{rup}), it rounds outward to the grid $2^{-160}\Z$; some enclosures are exact rationals off that grid, such as the a priori bound $1/7$ below. This gives enclosures of $L(\mathsf h^2)=\arctan(\mathsf h)/\mathsf h$ and $L(-\mathsf g^2)=\ln((1+\mathsf g)/(1-\mathsf g))/(2\mathsf g)$ at rational $\mathsf h,\mathsf g$, and of $L_3=(1-t/3+t^2/5-L)/t^3$ at $t=\mathsf h^2$ and $t=-\mathsf g^2$ by \eqref{appK:32}, intersected with the a priori bounds $0<L_3\le1/7$ for $t\ge0$ and $L_3\ge1/7$ for $t\le0$. Since $L$ and $L_3$ are decreasing in $t$, the range of $L$ or $L_3$ over a cell is enclosed by the enclosures at its two endpoints. $L_3(0)=1/7$ is used exactly.
+\item Cells. The intervals are bisected until the bound has the required sign on every cell.
+\end{enumerate}
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{0.7cm}>{\raggedright\arraybackslash}p{1.7cm}@{}}
+\toprule
+piece & $A$ range & variables on a cell & certified & cells & smallest certified margin (printed, rounded)\\
+\midrule
+B3 & $(0,\,199/20000]$ & $A\in[0,199/20000]$, $\Lambda\in[0,\Lambda_0]$, $\Lambda_0\le0.026760$ (the script uses an exact rational upper enclosure) & $Y_1\ge0.3923$ & 1 & $0.392354$\\
+B1 & $[199/20000,\,1/2]$ & $\mathsf g\in[0,99/100]$, $\tau=\mathsf g^2$, $M=L_3(-\mathsf g^2)$ & $E_{\rm I}<0$ & 519 & $1.492\cdot10^{-5}$\\
+B2 & $[1/2,\,1]$ & $\mathsf h\in[0,1]$, $t=\mathsf h^2$, $M=L_3(\mathsf h^2)$ & $E_{\rm II}>0$ & 1 & $0.4807$\\
+B2$'$ & $[1,\,65/2]$ & $\mathsf h\in[1,8]$, $\omega=2/(1+\mathsf h^2)$, $L=L(\mathsf h^2)$ & $\mathcal W>0$ & 103 & $2.159\cdot10^{-2}$\\
+B4 & $[65/2,\,\infty)$ & $\omega\in[0,2/65]$, $L\in[0,L_1]$, $L_1=\arctan(8)/8\le0.180806$ (exact rational upper enclosure in the script) & $U\ge19.22$, $V\ge6.206$ & 1 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The cells number $1+519+1+103+1=625$: $623$ cells of the three bisections and the two boxes of B3 and B4. The last column gives the values printed by the script (\texttt{out\_cert\_kappa1.txt}), which rounds them to the nearest value with four significant digits (bisections) or six decimals (B3); they are diagnostics, not lower bounds, and the proof uses only the exact signs. The lower bounds in the column ``certified'' for B3 and B4 are the printed six decimal values truncated, and the bounds $\Lambda_0\le0.026760$ and $L_1\le0.180806$ are one unit in the last digit above the values $0.026759$ and $0.180805$ that the script prints rounded to nearest (the printed values themselves are not upper bounds). The cells decide signs only. The equality $\kappa(1/2)=31/48$ is not taken from them: it is the explicit arithmetic in Step 1, and at $t=0$ it also follows from the factor $t$ in Step 2. For B3 the bound on $\Lambda=AL$ for $A\le A_0=199/20000$, that is $\mathsf g=\sqrt{1-2A}\ge\mathsf g_0=99/100$, is proved by hand: with $x=1-\mathsf g\in(0,1/100]$, $A=x(1+\mathsf g)/2\le x$ and $L=\ln((1+\mathsf g)/(1-\mathsf g))/(2\mathsf g)\le\ln(2/x)/(2\mathsf g_0)$, so $\Lambda\le x\ln(2/x)/(2\mathsf g_0)\le(1/100)\ln(200)/(2\mathsf g_0)=:\Lambda_0$, because $x\ln(2/x)$ is increasing on $(0,2/e)$. The script uses a rational upper enclosure of $\ln200$. For B2$'$ and B4, $\omega=1/A$ and $L=L(2A-1)$ are both decreasing in $A$, and $A=(1+\mathsf h^2)/2$. The script prints ``ALL CERTIFIED'' (output in \texttt{out\_cert\_kappa1.txt}; the saved run took $0.8$ seconds).
+\end{proof}
+
+\emph{What \texttt{cert\_kappa1.py} certifies, in short.} Part A checks over $\mathbb Q$ that the closed forms of Lemma~\ref{appK:closed}, as asserted by \texttt{exact\_J\_A.py}, yield \eqref{appK:33} and the polynomials $E_{\rm I},E_{\rm II},\mathcal W,U,V,Y_1$ above; Part B proves, with rational interval bounds on the cells of the table, the five sign conditions (B1) to (B4). The analytic inputs used by hand are: $j_2>0$, the monotonicity and the bounds $0<L_3\le1/7$ ($t\ge0$), $L_3\ge1/7$ ($t\le0$), the error bounds of the alternating and geometric series, Machin's formula, and the bound on $\Lambda_0$.
+
+\emph{Checks, not part of the proof} (\texttt{cert\_kappa1\_validate.py}, numerical). The four polynomial forms were compared with $\Delta_{\rm I},\Delta_{\rm II}$ computed from the closed forms in $50$ digit arithmetic at $11$ values of $A$ between $0.004$ and $60$ (relative differences below $10^{-42}$); the enclosures contain the $50$ digit values at $12$ test points; two false statements are rejected by the same code; and on up to $300$ random cells in each of B1, B2, B2$'$, at three points per cell (the two endpoints and one interior point), the $50$ digit values of the cell variables lie in the box and the polynomial lies between the certified bounds, both to absolute tolerance $10^{-40}$. The closed form of Lemma~\ref{appK:closed} agrees with quadrature to $3\cdot10^{-10}$ at $A=0.1,0.3,0.45,0.8,2$ and $b=0,0.4,1$ (\texttt{check\_kappa1.py}).
+
+\begin{remark}[exact local behaviour]\label{appK:kink}
+From Step 2, $\Phi(A)-31/96=t\,E_{\rm I}/(4A^2j_2)$, and $\kappa(A)-31/48=t\,E_{\rm II}/(A\,j_2)$ for $A\ge1/2$. With $j_2(1/2)=32/15$ the one sided derivatives of $\kappa$ at $A=1/2$ are $\kappa'(1/2-0)=-97/840$ and $\kappa'(1/2+0)=247/210$. The minimum of $\kappa$ is a kink where the maximum of $p_A$ moves from the points $(\pi,0),(0,\pi)$ to the point $(\pi,\pi)$. It is not a stationary point, so no monotonicity or convexity statement is needed, and none is claimed. Also $\kappa(1)=4/3$ (there $\hat\sigma_k=0$: $j_0=5/12$, $j_1=-2/3$, $j_2=4/3$).
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:K}}\label{appK:sec:K}
+
+\begin{proposition}[Theorem~\ref{thm:K}, first statement]\label{appK:thmK}
+Let $h_j:\Tor\to\R^3\setminus\{0\}$ be real trigonometric polynomial maps of range one with $|\deg n_j|=1$ and $r_j\to0$. Then $\liminf T_j/r_j\ge31/48$.
+\end{proposition}
+\begin{proof}
+If the liminf is infinite there is nothing to prove. Otherwise take a subsequence with $T_j/r_j\to\mathcal L<\infty$ ($\mathcal L$ the liminf), normalise $\max|h_j|=1$ and fix the orientation by the reflection. Proposition~\ref{appK:R} and Section~\ref{appK:sec:normal} give, on a further subsequence, a limit pair $(\tilde q,p)$ with $\tilde q\in\mathcal Q$ and $\mathcal L\ge(\bar p/\pi)J(\tilde q,p)$. By Lemma~\ref{appK:cubic}, $p=p_A$ with $A\ge0$. If $A>0$, then $\mathcal L\ge\kappa(A)$ by \eqref{appK:34}, and $\kappa(A)\ge31/48$ by Proposition~\ref{appK:prop5}. If $A=0$, then $\mathcal L\ge1>31/48$ by Lemma~\ref{appK:A0}.
+\end{proof}
+
+\begin{corollary}[Theorem~\ref{thm:K}, the limit]\label{appK:K1}
+$\lim_{r\to0}T^*_1(r)/r=31/48$. This holds for $T^*_1(r_0)$ defined as the infimum of $T$ over range one models with $r_h=r_0$ (Section~\ref{sec:setting}), and also for the definition with the constraint $r_h\ge r_0$.
+\end{corollary}
+\begin{proof}
+Lower bound (as in Corollary U1 of \texttt{proof\_unconditional.md}, with its patch). Take $r_i\to0$ realising the liminf and near minimisers $h_i$ with $T(h_i)\le T^*_1(r_i)+r_i/i$. For the first definition $r(h_i)=r_i$ and Proposition~\ref{appK:thmK} applies. For the second, $r(h_i)\ge r_i$. If $r(h_i)\to0$ on a subsequence, Proposition~\ref{appK:thmK} gives $\liminf T(h_i)/r(h_i)\ge31/48$, and $T(h_i)/r_i\ge T(h_i)/r(h_i)$. If $r(h_i)\ge c>0$, then the maps normalised by $\max|h_i|=1$ lie in a compact set of nonvanishing range one maps with $|\deg n|=1$, on which $T$ is continuous and positive ($T=0$ would give a conformal map of degree $\pm1$ from the torus to the sphere), so $T(h_i)\ge c'>0$ and $T(h_i)/r_i\to\infty$. Upper bound: Theorem~\ref{thm:family}; its family takes every small value of $r_h$, so it bounds both definitions.
+\end{proof}
+
+\begin{corollary}[Theorem~\ref{thm:K}, equality case]\label{appK:K2}
+If $T_j/r_j\to31/48$ along a range one sequence with $|\deg n_j|=1$ and $r_j\to0$, then every limit pair obtained from a subsequence as in Proposition~\ref{appK:R} and Section~\ref{appK:sec:normal} is $p=p_{1/2}=3/2-(\cos k_x+\cos k_y)/2-(\cos k_x\cos k_y)/2$ and $\tilde q=q_{11/32}+c\,p_{1/2}$ for some $c\in\C$.
+\end{corollary}
+\begin{proof}
+The chain $\mathcal L\ge(\bar p/\pi)J(\tilde q,p_A)\ge\kappa(A)\ge31/48$ must consist of equalities, and $A=0$ is excluded by Lemma~\ref{appK:A0}. $\kappa(A)=31/48$ forces $A=1/2$ (Proposition~\ref{appK:prop5}). $J(\tilde q,p_{1/2})=J_{\min}$ means that $\tilde q$ is a minimiser. Let $q^*=q_{11/32}$. By Lemma~\ref{appK:sym} the minimum over $\mathcal Q$ is the minimum over the $q_b$, which is attained only at $b=-j_1/(2j_2)=11/32$ because $j_2>0$; so $q^*$ is a minimiser. For any $\tilde q\in\mathcal Q_{\rm fin}$, $J(\tilde q)=J(q^*)+\int|\dz((\tilde q-q^*)/p)|^2$ (the cross term vanishes because $q^*$ minimises $J$ on the affine space $\mathcal Q_{\rm fin}$), so $\tilde q$ is a minimiser if and only if $\dz((\tilde q-q^*)/p)=0$, that is $\tilde q-q^*=c\,p$ (Lemma~\ref{appK:B1}).
+\end{proof}
+
+In the gauge of Proposition~\ref{appK:R}, which is part of the normalisations, $c=0$. Indeed \ref{appK:R0} gives $\int fq=0$; translation and the normalisation $\tilde q=e^{-i\varphi}q/\ell$, $p=f/a$ preserve this, so $\int p\,\tilde q=0$. Also $\int p\,q_{11/32}=0$, because $p$ is even and $q_{11/32}$ is odd. Hence $c\int p^2=0$ and $c=0$. So in that gauge the limit pair is exactly $(q_{11/32},p_{1/2})$, the pair of Theorem~\ref{thm:family}, and its $C_4$ and parity symmetry is a conclusion here, not an assumption. In another frame converging to the same limit the transverse profile changes, to first order, by $c\,p_{1/2}$ (Remark~\ref{appK:remR}(1)), which is not odd for $c\ne0$; so without the gauge the optimal profile is unique modulo $c\,p_{1/2}$, and the symmetry refers to the representative with $c=0$.
+
+\emph{Dependencies, in summary.} Theorem~\ref{thm:K} rests on Lemma~\ref{appK:U2} (Proposition~\ref{appU:precise} and Corollary~\ref{appU:U2}, Appendix~\ref{app:U}) and Lemma~\ref{appK:A3}, stated here without proof; on Lemmas~\ref{appK:B1}, \ref{appK:LB}, \ref{appK:L2}, proved here; on the computer assisted closed form for $A>1/2$ and Proposition~\ref{appK:prop5}; and, for Corollary~\ref{appK:K1}, on Theorem~\ref{thm:family}. No floating point computation enters any proof.

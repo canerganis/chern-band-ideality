@@ -1,0 +1,552 @@
+% Proofs of Theorems thm:R, thm:S, thm:D and Proposition prop:logbound.
+% Body text only; to be \input inside the appendix app:nband of main.tex.
+
+\subsection{Sources, notation and cited facts}\label{appR:setup}
+
+\paragraph{Sources.} This part of the appendix proves Proposition~\ref{prop:logbound}, Theorem~\ref{thm:D}, Theorem~\ref{thm:R} and Theorem~\ref{thm:S}. The sources are \texttt{proof\_nband.md}, Sections~3 and~5 with the patches marked there, together with its Lemmas~3, L and P, which the proofs use; and \texttt{proof\_rigidity.md}, Sections~1 to~7, with the patches 1 to 10 of its review record (Section~8b) merged into the text. Corollaries~\ref{cor:R2}, \ref{cor:S1} and~\ref{cor:R3} are derived from the theorems above, after Lemma~\ref{lem:lambdapi}. The correspondence with the source numbering is:
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{8.4cm}}
+\toprule
+here & source\\
+\midrule
+Lemma~\ref{appR:F} & \texttt{proof\_nband.md} (F1) to (F6)\\
+Lemmas~\ref{appR:dimK}, \ref{appR:Tpos}, \ref{appR:gapK} & \texttt{proof\_nband.md} Lemma~4, the paragraph after it, Lemma~5\\
+Proposition~\ref{appR:A0}, Lemma~\ref{appR:lam0} & \texttt{proof\_nband.md} Theorem~A0, Lemma~6\\
+Lemmas~\ref{appR:L}, \ref{appR:P}, \ref{appR:derivs} & \texttt{proof\_nband.md} Lemmas~L, P, 3\\
+Lemma~\ref{appR:lambda} & \texttt{proof\_rigidity.md} Lemma~0 (the parts not in Lemma~\ref{lem:lambdapi})\\
+Lemmas~\ref{appR:flux}, \ref{appR:weak}, \ref{appR:circle}, \ref{appR:noloss} & \texttt{proof\_rigidity.md} Lemmas~1, 2, 3, 4\\
+Proposition~\ref{appR:bubble} & \texttt{proof\_rigidity.md} Proposition~5\\
+Lemmas~\ref{appR:deg0}, \ref{appR:count}, \ref{appR:stokes} & \texttt{proof\_rigidity.md} Lemmas~6, 7, 8 (Lemma~6 there is Lemma~5 of \texttt{proof\_unconditional.md})\\
+Proposition~\ref{appR:D1} & \texttt{proof\_nband.md} Proposition~D1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Other appendices refer to these results by their source numbers (``Proposition~5'', ``Lemma~3'', ``Lemma~1'' of the rigidity file).
+
+\paragraph{Conventions.} As in Section~\ref{sec:setting}. Inner products are conjugate linear in the first argument. On matrices $\|\cdot\|$ is the Hilbert Schmidt norm, except for $H$ and its derivatives, where it is the operator norm, and except in the proof of Lemma~\ref{appR:derivs} and in the proof of Theorem~\ref{thm:D}, where every matrix norm (of resolvents, of the matrices $A_j$, $B_{i,j}$, $R_j(\kappa)$ and of their blocks) is the operator norm; there the statement of Lemma~\ref{appR:derivs} is used in the Hilbert Schmidt norm, which bounds the operator norm. $[v]$ is the projector onto $\C v$. A map $P:\Tor\to\CP^{N-1}$ is a smooth field of rank one projectors; $\psi$ is a local unit vector spanning its range, $Q=1-P$, and
+\[
+\tr g=\tfrac12\bigl(\|\partial_xP\|^2+\|\partial_yP\|^2\bigr),\qquad e_z=|Q\dz\psi|^2=\|P\dzb P\|^2,\qquad e_{\bar z}=|Q\dzb\psi|^2,
+\]
+\[
+\tr g=2(e_z+e_{\bar z}),\qquad F=2(e_{\bar z}-e_z).
+\]
+All four densities are independent of the phase of $\psi$, and $|F|\le\tr g$. If $C=-1$, the reflection $k_y\mapsto-k_y$ (for a band: $H(k_x,k_y)\mapsto H(k_x,-k_y)$) changes none of $T$, $\lambda_\pi$, $\Lambda$, $\int F^2$, the range, the spectrum, $D$, $W$ and the position of the band, and reverses $F$. So we assume $C=+1$ throughout. Then
+\begin{equation}\label{appR:eq:orient}
+\int_{\Tor}F=2\pi,\qquad T=\frac{2}{\pi}\int_{\Tor}e_z\ge0,\qquad \int_{\Tor}\tr g=2\pi(1+T),\qquad \int_{\Tor}e_{\bar z}=\pi+\int_{\Tor}e_z .
+\end{equation}
+A map with $e_z\equiv0$ is called ideal. The forms $\tr g\,d^2k$, $e_z\,d^2k$ and $F\,d^2k$ are unchanged under $k=c+\lambda\kappa$ (conformal invariance). Maps on $\Tor$ are also regarded as $2\pi$ periodic maps on $\R^2$. $D_\rho(c)$ is the open disc of radius $\rho$ about $c$; for $\rho\le\pi$ it is embedded in $\Tor$. $E(P;A)=\int_A\tr g$ is the energy of a measurable set $A$, and $\Lambda^2=\max\tr g$.
+
+\paragraph{Renamed symbols.} The two source files use some letters for several objects, and some collide with the main text. Here: the thresholds on $|w|$ written $W,W_1,W_2,W_j$ in \texttt{proof\_rigidity.md} are $\omega,\omega_1,\omega_2,\omega_j$ (to avoid the spectral width $W$); the disc and circle $B_j$, $C_j$ of its Lemma~8 are $\mathcal B_j$, $\mathcal C_j$, and its regions $I$, $O$ are $\mathcal I$, $\mathcal O$; the vague limit measure written $\mu$ there is $\nu$, and the invariant probability measure on the Grassmannian, written $\mu$ in both files, is $\mu_G$; the coefficients $x,y,z$ of $e_\infty$ in Step~4 of Theorem~S are $x_a,x_b,x_c$; the energy threshold $\theta$ of its Lemma~4 is $\vartheta_0$, and its $\varepsilon$ of Theorem~S, Step~3, is $\epsilon$. In \texttt{proof\_nband.md}: the space $K$ of ideal sections is $\mathcal K$ and the projection $\Pi$ onto it is $\Pi_{\mathcal K}$; the eigenvalue $\mu$ of its Lemma~5 is $\nu_0$; the 1-form $\omega$ of (F6) is $\varpi$; the basis index $i$ is $l$. The letter $J$ below is an area density, unrelated to the integral $J(b)$ of Section~\ref{sec:twoband}.
+
+\paragraph{Coordinates on a projective line.} Let $\Pi$ be a two dimensional subspace of $\C^N$ with orthonormal basis $(u^1,u^2)$. The coordinate of a line $[\chi]\subset\Pi$ is $w=\langle u^1,\chi\rangle/\langle u^2,\chi\rangle\in\C\cup\{\infty\}$. For a smooth map $n$ from an open set of $\R^2$ to $P(\Pi)\cong\CP^1$ with coordinate $w$, defining $e_z(n)$, $e_{\bar z}(n)$, $F(n)$ by the formulas above with $\C^N$ replaced by $\Pi$,
+\begin{equation}\label{appR:eq:coord}
+e_z(n)=\frac{|\dz w|^2}{(1+|w|^2)^2},\qquad e_{\bar z}(n)=\frac{|\dzb w|^2}{(1+|w|^2)^2},\qquad J:=4\bigl(e_{\bar z}(n)-e_z(n)\bigr)=2F(n).
+\end{equation}
+Indeed, in the basis $(u^1,u^2)$ take $\chi=(w,1)/(1+|w|^2)^{1/2}$; the part of $\dz(w,1)=(\dz w,0)$ orthogonal to $(w,1)$ is $\dz w\,(1,-\bar w)/(1+|w|^2)$, of squared norm $|\dz w|^2/(1+|w|^2)$, and the same for $\dzb$. $J$ is the area density of $n$ for the round sphere of area $4\pi$, in the orientation in which a coordinate antiholomorphic in $z$ counts positively, and
+\begin{equation}\label{appR:eq:detDw}
+\det Dw=|\dz w|^2-|\dzb w|^2=-\tfrac14(1+|w|^2)^2J .
+\end{equation}
+A change of orthonormal basis acts on $w$ by a M\"obius map that preserves the three densities, and the same formulas hold for $v=1/w$. For a map $n:\Tor\to P(\Pi)$ with Chern number $1$ we write $T(n)=(2/\pi)\int_{\Tor}e_z(n)$, consistent with \eqref{appR:eq:orient}.
+
+\paragraph{Cited facts.} The following are used without proof.
+\begin{enumerate}[label=(C\arabic*)]
+\item\label{appR:cH} H\'elein's regularity theorem \cite{Helein1991,HeleinBook}. Let $\mathcal N\subset\R^K$ be a smooth compact submanifold without boundary, $U\subset\R^2$ open, $u\in H^1(U;\R^K)$ with $u(x)\in\mathcal N$ for almost every $x$, and $\int_U\langle\nabla u,\nabla\xi\rangle=0$ for every $\xi\in H^1_0(U;\R^K)\cap L^\infty$ with $\xi(x)\in T_{u(x)}\mathcal N$ almost everywhere (that is, $u$ is weakly harmonic). Then $u$ is smooth in $U$.
+\item\label{appR:cSU} Removable singularities, Sacks and Uhlenbeck \cite[Theorem~3.6]{SacksUhlenbeck}: a harmonic map of finite energy from a punctured disc into a compact Riemannian manifold extends to a smooth harmonic map on the disc. It is used for maps that are holomorphic in the variable $\bar\kappa$ into $\CP^{N-1}$; these are harmonic because the target is K\"ahler, their energy equals their area, and the extension is again holomorphic (it is $C^1$, and the Cauchy Riemann equation holds off the puncture). The citation ends here. The rest of this item consists of two standard facts on rational curves, which are not taken from \cite{SacksUhlenbeck}. A holomorphic map of the Riemann sphere to $\CP^{N-1}$ is given by polynomials in $\bar\kappa$ without common zero: in homogeneous coordinates, the ratios to a coordinate that does not vanish identically are meromorphic on the sphere, hence rational; clear denominators and cancel common factors. If $p=(p_1,\dots,p_N)$ are such polynomials, of maximal degree $m$, the map has area $\int_{\R^2}F=2\pi m$: for the frame $\psi=p/|p|$, a direct computation from Lemma~\ref{appR:flux}(b) gives $F=\frac12\Delta\log|p|^2$ (for the line $[1:\bar\kappa]$ this is $F=2(1+|\kappa|^2)^{-2}$), and Stokes on the disc $D_\rho$, with $\partial_\rho\log|p|^2=2m/\rho+O(\rho^{-2})$ on $|\kappa|=\rho$, gives $\int_{D_\rho}F\to2\pi m$.
+\item\label{appR:cSpec} Spectral theorem for a second order elliptic formally self adjoint operator on sections of a Hermitian line bundle over a compact surface: discrete spectrum, smooth eigensections, complete orthonormal system (for example Lawson and Michelsohn, \emph{Spin Geometry}, Chapter~III, Section~5).
+\item\label{appR:cSob} Sobolev inequality with linear growth of the constant: there is an absolute $S$ with $\|h\|_q^2\le S\,q\,\|\nabla h\|_2^2$ for every $q\in[2,\infty)$ and every $h\in H^1(\Tor)$ with $\int h=0$. (It follows from $h=\nabla G*\nabla h$, $G$ the Green function of the torus, $|\nabla G(x)|\le c/|x|$ near $0$, and Young's inequality with $1/s=1/2+1/q$, where $\|\nabla G\|_s\le c'(2-s)^{-1/s}\le c''q^{1/2}$.) Also Poincar\'e's inequality on $\Tor$: $\|h\|_2^2\le\|\nabla h\|_2^2$ if $\int h=0$; and H\"older's inequality.
+\item\label{appR:cKato} Analytic perturbation theory: a simple eigenvalue of a real analytic Hermitian matrix family, and its eigenprojector, are real analytic (Kato, \emph{Perturbation Theory for Linear Operators}, Chapter~II, or the implicit function theorem). Weyl's inequality and the min max principle for eigenvalues of Hermitian matrices.
+\item\label{appR:cCauchy} Solvability of $\dzb u=A$ on a disc for smooth $A$ (Cauchy transform); the residue theorem; the identity theorem for holomorphic functions; a bounded holomorphic function on $\Tor$ is constant.
+\item\label{appR:cWind} The winding number around $0$ of a smooth complex function on a small circle around a nondegenerate zero is the sign of its Jacobian determinant there. Smooth dependence of solutions of linear ordinary differential equations on parameters.
+\item\label{appR:cDeg} Sard's theorem; the area formula $\int_A\det Df\,d^2k=\int\sum_{k\in A\cap f^{-1}(y)}\operatorname{sign}\det Df(k)\,dy$ and its unsigned form, for smooth maps between surfaces; Stokes' theorem; the image of a smooth map from a manifold of lower dimension has measure zero. Degree: for a smooth map $n:\Tor\to P(\Pi)$ with $\int J=4\pi$, the preimages of a regular value, counted with the sign of $J$, add up to $+1$.
+\item\label{appR:cFA} Rellich's theorem (bounded sequences in $H^1$ of a disc have subsequences converging weakly in $H^1$, strongly in $L^2$ and almost everywhere); weak lower semicontinuity of $u\mapsto\int\varphi|\nabla u|^2$ for continuous $\varphi\ge0$; Arzel\`a Ascoli; Fatou's lemma; dominated convergence; Vitali's convergence theorem (on a finite measure space, a sequence converging almost everywhere and bounded in $L^p$ for some $p>1$ converges in $L^1$); vague compactness of locally bounded sequences of Radon measures, with $\nu(O)\le\liminf\nu_j(O)$ for open $O$, $\nu(K)\ge\limsup\nu_j(K)$ for compact $K$, and $\nu_j(O)\to\nu(O)$ for relatively compact open $O$ with $\nu(\partial O)=0$.
+\end{enumerate}
+
+\subsection{Proof of Proposition~\ref{prop:logbound}}\label{appR:secA}
+
+This subsection uses nothing about $H$ until the last paragraph, and does not use H\'elein's theorem. $P:\Tor\to\CP^{N-1}$ is any smooth map with $C=1$, $N\ge2$.
+
+A \emph{section} is a smooth map $\sigma:\Tor\to\C^N$ with $P\sigma=\sigma$. Sections form a module over the smooth functions; $\langle\sigma,\tau\rangle=\int_{\Tor}\sigma^\dagger\tau\,d^2k$ and $\|\sigma\|^2=\langle\sigma,\sigma\rangle$. Covariant derivatives: $\nabla_a\sigma=P\partial_a\sigma$ for $a\in\{x,y\}$, $\nabla_z=(\nabla_x-i\nabla_y)/2$, $\nabla_{\bar z}=(\nabla_x+i\nabla_y)/2$, and $\|\nabla\sigma\|^2=\|\nabla_x\sigma\|^2+\|\nabla_y\sigma\|^2$. In a local unit frame, $\sigma=\eta\psi$ and $\nabla_a\sigma=(\partial_a\eta+\langle\psi,\partial_a\psi\rangle\eta)\psi$.
+
+\begin{lemma}[identities for sections; source (F1) to (F6)]\label{appR:F}
+Let $\sigma_l=Pe_l$, $l=1,\dots,N$, with $(e_l)$ the standard basis.
+\begin{enumerate}[label=(F\arabic*)]
+\item $\sum_l|\sigma_l|^2=1$, $\nabla_{\bar z}\sigma_l=P(\dzb P)e_l$, $\sum_l|\nabla_{\bar z}\sigma_l|^2=e_z$, hence $\sum_l\|\nabla_{\bar z}\sigma_l\|^2=\int e_z=\pi T/2$; $\sum_l|\nabla_z\sigma_l|^2=e_{\bar z}$; and for every unit vector $e_0$, $\sum_a|\nabla_a(Pe_0)|^2\le\tr g$.
+\item For sections $\sigma,\tau$: $\langle\sigma,\nabla_a\tau\rangle=-\langle\nabla_a\sigma,\tau\rangle$, and the adjoint of $\nabla_{\bar z}$ is $-\nabla_z$.
+\item $[\nabla_z,\nabla_{\bar z}]=F/2$.
+\item $\|\nabla_z\sigma\|^2=\tfrac14\|\nabla\sigma\|^2+\tfrac14\int F|\sigma|^2$ and $\|\nabla_{\bar z}\sigma\|^2=\tfrac14\|\nabla\sigma\|^2-\tfrac14\int F|\sigma|^2$.
+\item $|\partial_a|\sigma||\le|\nabla_a\sigma|$ wherever $\sigma\ne0$. So $|\sigma|$ is Lipschitz and $|\nabla|\sigma||^2\le\sum_a|\nabla_a\sigma|^2$ almost everywhere.
+\item If the zeros of $\sigma$ are isolated (there may be none), the winding numbers of the local coefficient $\eta$ around them add up to $C=1$. In particular every section has a zero.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(F1) $\sum_l|Pe_l|^2=\tr P=1$. $\nabla_{\bar z}\sigma_l=P\dzb(Pe_l)=P(\dzb P)e_l$. From $P^2=P$, $P(\dzb P)P=0$, and $\dzb P=(\dzb\psi)\psi^\dagger+\psi(\dz\psi)^\dagger$ gives $P(\dzb P)Q=\psi(Q\dz\psi)^\dagger$. So $\sum_l|P(\dzb P)e_l|^2=\|P\dzb P\|^2=|Q\dz\psi|^2=e_z$, and \eqref{appR:eq:orient} gives the integral. In the same way $P(\dz P)Q=\psi(Q\dzb\psi)^\dagger$ gives $e_{\bar z}$, and $P(\partial_aP)Q=\psi(Q\partial_a\psi)^\dagger$ gives $|\nabla_a(Pe_0)|=|\langle Q\partial_a\psi,e_0\rangle|\le|Q\partial_a\psi|$; sum the squares over $a$.
+
+(F2) $\partial_a(\sigma^\dagger\tau)=(\nabla_a\sigma)^\dagger\tau+\sigma^\dagger\nabla_a\tau$, because $\sigma^\dagger\partial_a\tau=\sigma^\dagger P\partial_a\tau$ and $(\partial_a\sigma)^\dagger\tau=(P\partial_a\sigma)^\dagger\tau$. Integrate over $\Tor$. The second statement follows by linearity.
+
+(F3) Using $\partial_y\sigma=(\partial_yP)\sigma+P\partial_y\sigma$ and $P(\partial_xP)P=0$, $[\nabla_x,\nabla_y]\sigma=P[\partial_xP,\partial_yP]\sigma$. Since $(\partial_yP)\psi=Q\partial_y\psi$ and $\psi^\dagger(\partial_xP)=(Q\partial_x\psi)^\dagger$, $\langle\psi|\partial_xP\,\partial_yP|\psi\rangle=\langle\partial_x\psi|Q|\partial_y\psi\rangle$. So $[\nabla_x,\nabla_y]=2i\operatorname{Im}\langle\partial_x\psi|Q|\partial_y\psi\rangle=-iF$ and $[\nabla_z,\nabla_{\bar z}]=(i/2)[\nabla_x,\nabla_y]=F/2$.
+
+(F4) By (F2), $\|\nabla_z\sigma\|^2=-\langle\sigma,\nabla_{\bar z}\nabla_z\sigma\rangle$ and $\|\nabla_{\bar z}\sigma\|^2=-\langle\sigma,\nabla_z\nabla_{\bar z}\sigma\rangle$, so by (F3) their difference is $\frac12\int F|\sigma|^2$. Their sum is $\frac12\|\nabla\sigma\|^2$. (Summing over $\sigma_l$ reproduces $\int e_{\bar z}=\int(\tr g+F)/4$ and $\int e_z=\int(\tr g-F)/4$.)
+
+(F5) $\partial_a|\sigma|^2=2\operatorname{Re}(\sigma^\dagger\nabla_a\sigma)$.
+
+(F6) Away from the zeros the 1-form $\varpi=(d\eta+\langle\psi,d\psi\rangle\eta)/\eta$ does not depend on the frame (under $\psi\mapsto e^{i\phi}\psi$, $\eta\mapsto e^{-i\phi}\eta$, the two terms change by $-i\,d\phi$ and $+i\,d\phi$), and $d\varpi=d\langle\psi,d\psi\rangle=-iF\,dx\wedge dy$. Stokes on the complement of small discs around the zeros, and the limit of vanishing radii, give $-2\pi iC=-2\pi i\sum_j\operatorname{ind}_j$, with $\operatorname{ind}_j$ the winding number of $\eta$ around the $j$-th zero. So $\sum_j\operatorname{ind}_j=C=1$. A section without zeros would give $0=1$.
+\end{proof}
+
+Let $\mathcal K=\{\sigma:\nabla_{\bar z}\sigma=0\}$.
+
+\begin{lemma}[source Lemma~4]\label{appR:dimK}
+$\dim\mathcal K\le1$.
+\end{lemma}
+\begin{proof}
+Let $\sigma\in\mathcal K$, $\sigma\not\equiv0$. On a small disc write $\sigma=\eta\psi$ and solve $\dzb u=\langle\psi,\dzb\psi\rangle$ \ref{appR:cCauchy}. Then $\dzb(e^u\eta)=e^u(\dzb\eta+\langle\psi,\dzb\psi\rangle\eta)=0$, so $e^u\eta$ is holomorphic in $z$. The set of points near which $\sigma$ vanishes identically is open by definition and closed by the identity theorem applied to $e^u\eta$ on discs, so it is empty, because $\Tor$ is connected and $\sigma\not\equiv0$. Hence the zeros of $\sigma$ are isolated, and each has winding number equal to its order as a zero of $e^u\eta$, at least $1$. By (F6), $\sigma$ has exactly one zero $z_0$, and it is simple. For $\tau\in\mathcal K$ the quotient $f=\tau/\sigma$ of the coefficients (frame independent) satisfies $\dzb f=0$ away from $z_0$ and has at most a simple pole there. Integrate $f\,dz$ over the boundary of a fundamental square, translated so that $z_0$ is not on its boundary: the integral is $0$ by periodicity and $2\pi i\operatorname{Res}_{z_0}f$ by the residue theorem. So $f$ has no pole, is holomorphic and bounded on $\Tor$, hence constant.
+\end{proof}
+
+\begin{lemma}[$T>0$; source, paragraph after Lemma~4]\label{appR:Tpos}
+Every smooth $P:\Tor\to\CP^{N-1}$ with $C=1$ has $T>0$.
+\end{lemma}
+\begin{proof}
+If $T=0$, then $e_z\equiv0$, and by (F1) $\nabla_{\bar z}\sigma_l=0$ for all $l$. Not all $\sigma_l$ vanish, since $\sum_l|\sigma_l|^2=1$; by Lemma~\ref{appR:dimK}, $\mathcal K=\C\theta$ and $\sigma_l=c_l\theta$ with constants $c_l$. Then $P(k)=\sum_lP(k)e_le_l^\dagger=\theta(k)v^\dagger$ with the fixed vector $v=\sum_l\bar c_le_l\ne0$. Since $P(k)$ is Hermitian, $P(k)=v\,\theta(k)^\dagger$, so the range of $P(k)$ is $\C v$ for every $k$. Then $P$ is constant and $C=0$, a contradiction.
+\end{proof}
+
+Define
+\begin{equation}\label{appR:eq:lam0}
+\lambda_0=\inf\bigl\{\|\nabla_z\sigma\|^2/\|\sigma\|^2:\ \sigma\text{ a section},\ \sigma\not\equiv0\bigr\},
+\end{equation}
+the bottom of the spectrum of $\frac14(-\Delta_A+F)$, where $-\Delta_A=\nabla_x^*\nabla_x+\nabla_y^*\nabla_y$ (the equality is (F4)). This definition, Proposition~\ref{appR:A0} and Lemma~\ref{appR:lam0} are for $C=+1$; for $C=-1$ without the reflection the operator is $\frac14(-\Delta_A-F)$. $T$ and $\Lambda$ do not change under the reflection, so Proposition~\ref{prop:logbound} holds for $|C|=1$.
+
+\begin{lemma}[source Lemma~5]\label{appR:gapK}
+For every section $\sigma$ orthogonal to $\mathcal K$, $\|\nabla_{\bar z}\sigma\|^2\ge\lambda_0\|\sigma\|^2$.
+\end{lemma}
+\begin{proof}
+The operator $\square=-\nabla_z\nabla_{\bar z}$ is elliptic, formally self adjoint and nonnegative, with $\langle\sigma,\square\sigma\rangle=\|\nabla_{\bar z}\sigma\|^2$ by (F2), and kernel $\mathcal K$. By \ref{appR:cSpec} it suffices to show that every nonzero eigenvalue $\nu_0$ of $\square$ is at least $\lambda_0$. Let $\square\sigma=\nu_0\sigma$, $\nu_0>0$, and $\tau=\nabla_{\bar z}\sigma$. Then $\|\tau\|^2=\nu_0\|\sigma\|^2\ne0$ and $-\nabla_{\bar z}\nabla_z\tau=\nabla_{\bar z}(\square\sigma)=\nu_0\tau$, so $\|\nabla_z\tau\|^2=\langle\tau,-\nabla_{\bar z}\nabla_z\tau\rangle=\nu_0\|\tau\|^2$. By the definition of $\lambda_0$, $\nu_0\ge\lambda_0$.
+\end{proof}
+
+\begin{proposition}[exact inequality; source Theorem~A0]\label{appR:A0}
+Every smooth $P:\Tor\to\CP^{N-1}$ with $C=1$ satisfies $T\ge\lambda_0/\Lambda^2$. (For $C=-1$ apply it after the reflection; equivalently, take for $\lambda_0$ the bottom of the spectrum of $\frac14(-\Delta_A-F)$.)
+\end{proposition}
+\begin{proof}
+Let $\Pi_{\mathcal K}$ be the orthogonal projection of the space of sections onto $\mathcal K$. Since $\nabla_{\bar z}\Pi_{\mathcal K}\sigma_l=0$, (F1) and Lemma~\ref{appR:gapK} give
+\[
+\frac{\pi T}{2}=\sum_l\|\nabla_{\bar z}(\sigma_l-\Pi_{\mathcal K}\sigma_l)\|^2\ge\lambda_0\sum_l\|\sigma_l-\Pi_{\mathcal K}\sigma_l\|^2=\lambda_0\Bigl(4\pi^2-\sum_l\|\Pi_{\mathcal K}\sigma_l\|^2\Bigr),
+\]
+using $\sum_l\|\sigma_l\|^2=\int\tr P=4\pi^2$. If $\mathcal K=0$ the last sum is $0$. Otherwise $\mathcal K=\C\theta$ with $\|\theta\|=1$, and $\langle\theta,\sigma_l\rangle=\int\theta^\dagger Pe_l=(\int\theta)^\dagger e_l$, so $\sum_l\|\Pi_{\mathcal K}\sigma_l\|^2=|v|^2$ with $v=\int\theta\,d^2k\in\C^N$. If $v\ne0$ put $e_0=v/|v|$ and $t(k)=\langle e_0|P(k)|e_0\rangle=|Pe_0|^2$. Then
+\[
+|v|=\int e_0^\dagger\theta=\int(Pe_0)^\dagger\theta\le\Bigl(\int t\Bigr)^{1/2}\|\theta\|,\qquad\text{so}\qquad\sum_l\|\Pi_{\mathcal K}\sigma_l\|^2\le\int t=4\pi^2-\int(1-t).
+\]
+In all cases (if $\mathcal K=0$ or $v=0$, take any unit vector $e_0$) $4\pi^2-\sum_l\|\Pi_{\mathcal K}\sigma_l\|^2\ge\int(1-t)$ for some unit vector $e_0$. Now $Pe_0$ is a section, so by (F6) it vanishes at some $k_0$. By (F1) and (F5), $\sqrt t=|Pe_0|$ is Lipschitz with constant $\Lambda$ (the functions $(t+\delta^2)^{1/2}$ are smooth with gradient at most $\Lambda$; let $\delta\to0$), so $t(k)\le\Lambda^2|k-k_0|^2$. The disc of radius $1/\Lambda$ about $k_0$ is embedded in $\Tor$, because $\Lambda^2\ge$ the mean of $\tr g$, which is $(1+T)/2\pi$, gives $1/\Lambda\le(2\pi)^{1/2}<\pi$. Therefore
+\[
+\int(1-t)\ge\int_0^{1/\Lambda}(1-\Lambda^2\varrho^2)\,2\pi\varrho\,d\varrho=\frac{\pi}{2\Lambda^2},
+\]
+and $\pi T/2\ge\lambda_0\pi/(2\Lambda^2)$.
+\end{proof}
+
+Let $\mathcal L=\log(2\pi e\Lambda^2)$. Since $\Lambda^2\ge1/2\pi$, $\mathcal L\ge1$.
+
+\begin{lemma}[source Lemma~6]\label{appR:lam0}
+There are absolute constants $c_1,c_2>0$ such that $T\mathcal L^2\le c_1$ implies $\lambda_0\ge c_2/\mathcal L$.
+\end{lemma}
+\begin{proof}
+Let $\sigma$ be a section with $\|\sigma\|^2=4\pi^2$ (every nonzero section can be scaled to this), $g=|\sigma|$, $m$ the mean of $g$, $h=g-m$ and $\varepsilon=\|\nabla g\|_2^2$. By (F4) and (F5), $4\|\nabla_z\sigma\|^2\ge\varepsilon+\int F_+g^2-\int F_-g^2$ with $F=F_+-F_-$. Facts: $F_+\le\Lambda^2$, $F_-\le\Lambda^2$, $F_-\le2e_z$ (because $F=2(e_{\bar z}-e_z)$), $\int F_-\le\pi T$, $\int F_+=2\pi+\int F_-$. Poincar\'e's inequality gives $\|h\|_2^2\le\varepsilon$, so $1-\varepsilon/4\pi^2\le m^2\le1$ (from $4\pi^2=\|g\|_2^2=4\pi^2m^2+\|h\|_2^2$). Assume $T\le1/\pi$.
+
+Take $p'=2\mathcal L\ge2$ and $1/p=1-1/p'$. For $G=F_+$ or $F_-$, $\|G\|_p\le\|G\|_\infty^{1/p'}\|G\|_1^{1/p}$ and $\|G\|_\infty^{1/p'}\le\max(1,\Lambda^2)^{1/(2\mathcal L)}\le e^{1/2}$. By H\"older and \ref{appR:cSob} with $q=2p'$:
+\[
+\int F_+h^2\le\|F_+\|_p\|h\|_q^2\le e^{1/2}\cdot3\pi\cdot S\cdot4\mathcal L\,\varepsilon=:S_1\mathcal L\varepsilon,\qquad
+\int F_-h^2\le e^{1/2}(\pi T)^{1/2}\,S\cdot4\mathcal L\,\varepsilon,
+\]
+where $\|F_+\|_1\le2\pi+\pi T\le3\pi$, and $\|F_-\|_1^{1/p}\le(\pi T)^{1/2}$ because $\pi T\le1$ and $1/p\ge1/2$. From $g^2\ge m^2/2-h^2$ and $g^2\le2m^2+2h^2$:
+\[
+\int F_+g^2\ge\pi m^2-S_1\mathcal L\varepsilon,\qquad\int F_-g^2\le2\pi T+8e^{1/2}S(\pi T)^{1/2}\mathcal L\varepsilon .
+\]
+Choose $c_1$ so small that $8e^{1/2}S(\pi c_1)^{1/2}\le1/4$ and $c_1\le1/\pi$. If $T\mathcal L^2\le c_1$, then $T\le1/\pi$ and the last term is at most $\varepsilon/4$. Then two lower bounds hold for $X=4\|\nabla_z\sigma\|^2$:
+\[
+X\ge\tfrac34\varepsilon-2\pi T\quad(\text{drop }F_+\ge0),\qquad X\ge\pi m^2-S_1\mathcal L\varepsilon-2\pi T .
+\]
+Let $\varepsilon_1=\min(\pi/(4S_1\mathcal L),2\pi^2)$. If $\varepsilon\ge\varepsilon_1$ the first bound gives $X\ge\frac34\varepsilon_1-2\pi T$. If $\varepsilon<\varepsilon_1$ then $m^2\ge1/2$ and the second gives $X\ge\pi/4-2\pi T$. Since $\mathcal L\ge1$, in both cases $X\ge c_3/\mathcal L-2\pi T$ with $c_3=\min(3\pi/(16S_1),\pi/4)$. Shrinking $c_1$ further so that $2\pi c_1\le c_3/2$ gives $2\pi T\le c_3/(2\mathcal L)$ and $X\ge c_3/(2\mathcal L)$. Hence $\lambda_0\ge c_3/(32\pi^2\mathcal L)$, and $c_2=c_3/(32\pi^2)$.
+\end{proof}
+
+\emph{Proof of Proposition~\ref{prop:logbound}} (source Theorem~A and Corollary~A1). If $T\mathcal L^2\le c_1$, Proposition~\ref{appR:A0} and Lemma~\ref{appR:lam0} give $T\ge c_2/(\Lambda^2\mathcal L)$. Otherwise $T>c_1/\mathcal L^2$. The function $x\mapsto x/\log(2\pi ex)$ is increasing for $x\ge1/2\pi$, with value $1/2\pi$ at the left end, so $\Lambda^2/\mathcal L\ge1/2\pi$ and $c_1/\mathcal L^2\ge(c_1/2\pi)/(\Lambda^2\mathcal L)$. Take $c_0=\min(c_2,c_1/2\pi)$. This is the first statement. For a band, $\Lambda^2\le d^2/(2r^2)$ by Lemma~\ref{lem:gradient}, and $x\mapsto x\log(2\pi ex)$ is increasing for $x\ge1/2\pi$; so $\Lambda^2\mathcal L\le(d^2/2r^2)\log(\pi ed^2/r^2)$, which is the second statement. The constant does not depend on $N$ or $d$. $\square$
+
+\subsection{Three inherited lemmas}\label{appR:secInh}
+
+The first two lemmas are used in the proofs of Theorems~\ref{thm:R} and~\ref{thm:S}, the third in the proof of Theorem~\ref{thm:D}.
+
+\begin{lemma}[ideal maps of the plane; source Lemma~L]\label{appR:L}
+Let $\Phi:\R^2\to\CP^{N-1}$ be smooth with $e_z\equiv0$ and $\int_{\R^2}\tr g\le2\pi$. Then $\Phi$ is constant, or $\Phi(\kappa)=[a+\bar\kappa b]$ with $a,b\in\C^N$ linearly independent ($\bar\kappa=\kappa_x-i\kappa_y$). In the second case $\int_{\R^2}\tr g=2\pi$.
+\end{lemma}
+\begin{proof}
+$\Phi$ is holomorphic in $\bar\kappa$ (in an affine chart $Y=\psi/\langle e,\psi\rangle$, $|\partial_\kappa Y|^2\le e_z/t^2=0$ by Lemma~\ref{lem:Q0}(1)) and has finite area $\int F=\int\tr g$, since $F=\tr g$ where $e_z=0$. In the coordinate $\varsigma=1/\bar\kappa$, $\Phi$ is a map from the punctured disc $\{0<|\varsigma|<1\}$ into the compact K\"ahler manifold $\CP^{N-1}$, holomorphic in $\varsigma$ and hence harmonic, with energy equal to its area, which is at most $\int_{\R^2}\tr g\le2\pi$ by conformal invariance. So \ref{appR:cSU} applies: $\Phi$ extends smoothly, and holomorphically, over $\varsigma=0$, so it is a holomorphic map of the Riemann sphere, given by $N$ polynomials in $\bar\kappa$ without common zero, of maximal degree $m$. Its area is $2\pi m$ \ref{appR:cSU}. So $m\le1$. If $m=0$, $\Phi$ is constant. If $m=1$, $\Phi=[a+\bar\kappa b]$, and $a,b$ are independent, because otherwise the $N$ polynomials would have a common factor.
+\end{proof}
+
+\begin{lemma}[projection to $\CP^1$; source Lemma~P]\label{appR:P}
+Let $N\ge3$ and $P:\Tor\to\CP^{N-1}$ smooth with $C=1$. For a two dimensional subspace $\Pi\subset\C^N$ with orthogonal projection $p_\Pi$ let $Z_\Pi=\{k:p_\Pi\psi(k)=0\}$. If $Z_\Pi=\emptyset$, then $n_\Pi(k)=[p_\Pi\psi(k)]\in P(\Pi)\cong\CP^1$ is a smooth map with Chern number $1$ and
+\begin{equation}\label{appR:eq:proj}
+e_z(n_\Pi)\le e_z(P)/|p_\Pi\psi|^2\qquad\text{pointwise.}
+\end{equation}
+For $\mu_G$ almost every $\Pi$, where $\mu_G$ is the invariant probability measure on the Grassmannian $\mathrm{Gr}(2,N)$, $Z_\Pi=\emptyset$, and
+\begin{equation}\label{appR:eq:projmean}
+\int_{\mathrm{Gr}(2,N)}T(n_\Pi)\,d\mu_G(\Pi)\le(N-1)\,T(P).
+\end{equation}
+For a fixed unit vector $\psi$, $x=|p_\Pi\psi|^2$ has the Beta$(2,N-2)$ law under $\mu_G$, with density proportional to $x(1-x)^{N-3}$.
+\end{lemma}
+\begin{proof}
+Let $\chi=p_\Pi\psi/|p_\Pi\psi|$. Then $\dz(p_\Pi\psi)=p_\Pi(Q\dz\psi)+(p_\Pi\psi)\langle\psi,\dz\psi\rangle$, and the second term is parallel to $\chi$, so $(1-\chi\chi^\dagger)\dz\chi=(1-\chi\chi^\dagger)p_\Pi(Q\dz\psi)/|p_\Pi\psi|$. This is \eqref{appR:eq:proj}. The map $v\mapsto p_\Pi v$ is a nowhere vanishing linear map from the line $\C\psi(k)$ to the line $\C\chi(k)$, so the two line bundles are isomorphic and have the same Chern number. The set of pairs $(k,\Pi)$ with $\Pi\perp\psi(k)$ is a manifold of dimension $2+\dim\mathrm{Gr}(2,N-1)=4N-10$, and $\dim\mathrm{Gr}(2,N)=4N-8$ (real dimensions), so its image in $\mathrm{Gr}(2,N)$ has measure zero \ref{appR:cDeg}. For a fixed unit vector $\psi$ and $\Pi$ distributed by $\mu_G$, $x=|p_\Pi\psi|^2$ has the law of $|p_{\Pi'}u|^2$ for a fixed plane $\Pi'$ and a uniform unit vector $u$; the squared moduli of the coordinates of $u$ are Dirichlet$(1,\dots,1)$, and $x$ is the sum of two of them, so $x$ is Beta$(2,N-2)$. Hence the mean of $1/x$ is $B(1,N-2)/B(2,N-2)=N-1$. Integrate \eqref{appR:eq:proj} over $k$ and $\Pi$ and use Fubini and \eqref{appR:eq:orient}.
+\end{proof}
+
+\begin{lemma}[all derivatives at the gap scale; source Lemma~3]\label{appR:derivs}
+For an isolated band of an $N$ band model of range $d$ and every multi-index $\alpha$ there is $C_\alpha$, depending only on $|\alpha|$, with $\|\partial^\alpha P(k)\|\le C_\alpha(dW/D)^{|\alpha|}$ for all $k$.
+\end{lemma}
+\begin{proof}
+Fix $k_0$ and let $\Gamma$ be the circle $|\zeta-E_n(k_0)|=D/2$. For $|k_x-k_{0x}|+|k_y-k_{0y}|\le D/(2dW)$, Lemma~\ref{lem:bernsteinmatrix} gives $\|H(k)-H(k_0)\|\le D/4$, so by Weyl's inequality every eigenvalue moves by at most $D/4$: $E_n(k)$ is inside $\Gamma$, all other eigenvalues are outside, and all are at distance at least $D/4$ from $\Gamma$. So $P(k)=(2\pi i)^{-1}\oint_\Gamma(\zeta-H(k))^{-1}d\zeta$ with $\|(\zeta-H(k))^{-1}\|\le4/D$ on $\Gamma$ (operator norm: the distance from $\zeta$ to the spectrum is at least $D/4$). Differentiating under the integral, $\partial^\alpha(\zeta-H)^{-1}$ is a sum, with coefficients depending only on $\alpha$, of products $R\,\partial^{\beta_1}H\,R\cdots\partial^{\beta_m}H\,R$, $R=(\zeta-H)^{-1}$, $\beta_1+\dots+\beta_m=\alpha$, $\beta_i\ne0$, $1\le m\le|\alpha|$. Each product has operator norm at most $(4/D)^{m+1}d^{|\alpha|}(W/2)^m\le(4/D)(2dW/D)^{|\alpha|}$, because $W/D\ge1$ and $d\ge1$. The contour has length $\pi D$. This bounds the operator norm of $\partial^\alpha P(k_0)$ by $C'_\alpha(dW/D)^{|\alpha|}$, with $C'_\alpha$ depending only on $\alpha$. For the Hilbert Schmidt norm: if $\alpha=0$, $\|P\|=1$. If $\alpha\ne0$, take a smooth unit vector field $\psi$ near $k_0$ with $P\psi=\psi$ (for example $Pe/|Pe|$ for a fixed $e$ with $P(k_0)e\ne0$). By Leibniz's rule $\partial^\alpha P=\sum_{\beta\le\alpha}\binom{\alpha}{\beta}(\partial^\beta\psi)(\partial^{\alpha-\beta}\psi)^\dagger$ is a sum of $(\alpha_x+1)(\alpha_y+1)\le(|\alpha|+1)^2$ matrices of rank at most one, so its rank is at most $(|\alpha|+1)^2$ and its Hilbert Schmidt norm is at most $|\alpha|+1$ times its operator norm. Take $C_\alpha=(|\alpha|+1)\max_{|\alpha'|=|\alpha|}C'_{\alpha'}$.
+\end{proof}
+
+\subsection{Proof of Theorems~\ref{thm:R} and~\ref{thm:S}}\label{appR:secR}
+
+Throughout, $C=1$. Let $E^*(\rho)=\max_cE(P;D_\rho(c))$ for $0<\rho\le\pi$.
+
+\begin{lemma}[complement to Lemma~\ref{lem:lambdapi}; source Lemma~0]\label{appR:lambda}
+$\lambda_\pi(P)=\min\{\rho\in(0,\pi]:E^*(\rho)\ge\pi\}$, $E^*(\lambda_\pi)=\pi$, every disc of radius at most $\lambda_\pi$ has energy at most $\pi$, and some disc of radius $\lambda_\pi$ has energy exactly $\pi$.
+\end{lemma}
+\begin{proof}
+In the proof of Lemma~\ref{lem:lambdapi}, $E^*$ is continuous and nondecreasing with $E^*(\rho)\to0$ as $\rho\to0$ and $E^*(\pi)>\pi$, the minimum exists, and $E^*(\lambda_\pi)=\pi$. Since $E^*$ is a maximum over centres and is nondecreasing, every disc of radius $\rho\le\lambda_\pi$ has energy at most $E^*(\lambda_\pi)=\pi$, and the maximum defining $E^*(\lambda_\pi)$ is attained.
+\end{proof}
+
+\subsubsection*{The flux through a disc is fixed modulo $2\pi$ by the boundary values}
+
+\begin{lemma}[source Lemma~1]\label{appR:flux}
+Let $D$ be an open disc and $P,\Phi$ smooth fields of rank one projectors on a neighbourhood of $\bar D$.
+\begin{enumerate}[label=(\alph*)]
+\item There is a smooth unit vector field $\psi$ on $\bar D$ with $P\psi=\psi$.
+\item For such $\psi$ the real 1-form $a(\psi)=i\langle\psi,d\psi\rangle$ satisfies $d\,a(\psi)=F\,dx\wedge dy$. Hence $\int_DF(P)=\oint_{\partial D}a(\psi)$.
+\item Let $\delta=\max_{\partial D}\|P-\Phi\|<1$ and $L=\oint_{\partial D}(\|\partial_\tau P\|+\|\partial_\tau\Phi\|)\,ds$, $\partial_\tau$ the unit tangential derivative. Then
+\[
+\operatorname{dist}\Bigl(\int_DF(P)-\int_DF(\Phi),\ 2\pi\Z\Bigr)\le\delta L .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $x_0$ be the centre. For $x\in\bar D$ and $s\in[0,1]$ put $P_s=P(x_0+s(x-x_0))$ and let $U(s)$ solve $U'=[P_s',P_s]U$, $U(0)=1$. The generator is anti Hermitian, so $U$ is unitary. With $P'=P'P+PP'$ and $PP'P=0$ one finds $(U^\dagger P_sU)'=U^\dagger(P'-[P',P]P+P[P',P])U=U^\dagger(P'-P'P-PP'+2PP'P)U=0$, so $P_sU(s)=U(s)P_0$. Put $\psi(x)=U(1)\psi_0$ with a unit vector $\psi_0$ in the range of $P(x_0)$. Then $P(x)\psi(x)=\psi(x)$, $|\psi|=1$, and $\psi$ is smooth in $x$ by \ref{appR:cWind}.
+
+(b) $\langle\psi,d\psi\rangle$ is purely imaginary. $d\,a=i(\langle\partial_x\psi,\partial_y\psi\rangle-\langle\partial_y\psi,\partial_x\psi\rangle)\,dx\wedge dy=-2\operatorname{Im}\langle\partial_x\psi,\partial_y\psi\rangle\,dx\wedge dy$. Split with $1=P+Q$: $\langle\partial_x\psi|P|\partial_y\psi\rangle=\langle\partial_x\psi,\psi\rangle\langle\psi,\partial_y\psi\rangle$ is a product of two imaginary numbers, hence real. So $d\,a=-2\operatorname{Im}\langle\partial_x\psi|Q|\partial_y\psi\rangle\,dx\wedge dy=F\,dx\wedge dy$. Stokes gives the second statement.
+
+(c) Let $\psi_P,\psi_\Phi$ be frames of $P$ and $\Phi$ on $\bar D$ as in (a). On $\partial D$ put $t=\langle\psi_\Phi,P\psi_\Phi\rangle=\tr(P\Phi)=1-\|P-\Phi\|^2/2\ge1-\delta^2/2>1/2$, $u=P\psi_\Phi$ and $\chi=u/|u|$, a smooth unit vector field on $\partial D$ in the range of $P$, $|u|^2=t$. Then $\psi_P=e^{i\varphi}\chi$ on $\partial D$ with a smooth $\varphi:\partial D\to\R/2\pi\Z$, and $a(\psi_P)=-d\varphi+a(\chi)$, so by (b)
+\[
+\int_DF(P)\in\oint_{\partial D}a(\chi)+2\pi\Z .
+\]
+Now $a(\chi)=-\operatorname{Im}\langle u,du\rangle/|u|^2$ (the term from $d|u|$ is real times $i$ and drops out). $du=(dP)\psi_\Phi+P\,d\psi_\Phi$, so $\langle u,du\rangle=\langle\psi_\Phi,P(dP)\psi_\Phi\rangle+\langle P\psi_\Phi,d\psi_\Phi\rangle$. Since $P(dP)P=0$, the first term is $e_1=\langle\psi_\Phi,P(dP)Q\psi_\Phi\rangle$. With $d\psi_\Phi=\psi_\Phi\langle\psi_\Phi,d\psi_\Phi\rangle+Q_\Phi d\psi_\Phi$, $Q_\Phi=1-\Phi$, the second term is $t\langle\psi_\Phi,d\psi_\Phi\rangle+e_2$, $e_2=\langle Q_\Phi P\psi_\Phi,Q_\Phi d\psi_\Phi\rangle$. Therefore
+\[
+a(\chi)=a(\psi_\Phi)-\operatorname{Im}(e_1+e_2)/t .
+\]
+Bounds along $\partial D$: $|Q\psi_\Phi|^2=1-t\le\delta^2/2$; the operator norm of $P(\partial_\tau P)Q=\psi_P(Q\partial_\tau\psi_P)^\dagger$ is $|Q\partial_\tau\psi_P|=\|\partial_\tau P\|/2^{1/2}$; so $|e_1|\le\delta\|\partial_\tau P\|/2$. $|Q_\Phi P\psi_\Phi|^2=t-t^2\le1-t\le\delta^2/2$ and $|Q_\Phi\partial_\tau\psi_\Phi|=\|\partial_\tau\Phi\|/2^{1/2}$; so $|e_2|\le\delta\|\partial_\tau\Phi\|/2$. With $1/t<2$, $|\oint a(\chi)-\oint a(\psi_\Phi)|\le\delta L$, and $\oint a(\psi_\Phi)=\int_DF(\Phi)$ by (b).
+\end{proof}
+
+\subsubsection*{Weak limits of nearly ideal maps}
+
+For a field $\Phi$ of rank one projectors of class $H^1$ on an open set, $\tr g(\Phi)=\frac12(\|\partial_x\Phi\|^2+\|\partial_y\Phi\|^2)$ and $E(\Phi;O)=\int_O\tr g(\Phi)$.
+
+\begin{lemma}[weak limit; source Lemma~2]\label{appR:weak}
+Let $U\subset\R^2$ be open and $P_j$ smooth fields of rank one projectors on $U$ with $\sup_jE(P_j;U)<\infty$. Then a subsequence converges weakly in $H^1$ on every disc $D$ with $\bar D\subset U$, strongly in $L^2$ there, and almost everywhere on $U$, to a field $\Phi$ of rank one projectors with $\Phi\in H^1(D)$ for every such disc, and $E(\Phi;O)\le\liminf_jE(P_j;O)$ for every open $O\subset U$, the lower limit taken along this subsequence. If in addition $\int_Ue_z(P_j)\to0$, then $\Phi$ is smooth (after a change on a null set) and ideal: $e_z(\Phi)\equiv0$.
+\end{lemma}
+\begin{proof}
+The entries of $P_j$ are bounded by $1$ and $\int_U\|\nabla P_j\|^2=2E(P_j;U)$. Cover $U$ by countably many open discs $D_m$ with $\bar D_m\subset U$ (rational centres and radii). Rellich's theorem on each $D_m$ and a diagonal sequence give weak $H^1$, strong $L^2$ and almost everywhere convergence on every $D_m$, hence almost everywhere on $U$. A disc $D$ with $\bar D\subset U$ is covered by finitely many $D_m$, and a finite partition of unity gives weak $H^1(D)$ and strong $L^2(D)$ convergence. This gives the subsequence and $\Phi$. The almost everywhere limit of rank one projectors is a rank one projector. Lower semicontinuity is \ref{appR:cFA}.
+
+Now let $\int_Ue_z(P_j)\to0$. For a smooth compactly supported matrix valued test function $\varphi$ on $U$,
+\[
+\int\tr(\varphi P_j\dzb P_j)-\int\tr(\varphi\Phi\dzb\Phi)=\int\tr\bigl(\varphi(P_j-\Phi)\dzb P_j\bigr)+\int\tr\bigl(\varphi\Phi(\dzb P_j-\dzb\Phi)\bigr)\to0,
+\]
+the first term by Cauchy Schwarz and strong $L^2$ convergence on finitely many discs covering the support of $\varphi$, the second by weak convergence. Since $\|P_j\dzb P_j\|_{L^2(U)}^2=\int_Ue_z(P_j)\to0$, the left side tends to $-\int\tr(\varphi\Phi\dzb\Phi)$, so $\Phi\dzb\Phi=0$ almost everywhere. Taking adjoints ($\Phi$ is Hermitian), $(\dz\Phi)\Phi=0$. The product rule holds in $H^1\cap L^\infty$, so $\partial\Phi=(\partial\Phi)\Phi+\Phi(\partial\Phi)$ for $\partial=\dz,\dzb$, which gives
+\[
+\dzb\Phi=(\dzb\Phi)\Phi,\qquad\dz\Phi=\Phi(\dz\Phi),\qquad[\Phi,\dzb\Phi]=-\dzb\Phi,\qquad[\Phi,\dz\Phi]=\dz\Phi .
+\]
+With $\partial_x=\dz+\dzb$ and $\partial_y=i(\dz-\dzb)$, in the sense of distributions,
+\begin{equation}\label{appR:eq:harm}
+\partial_x[\Phi,\partial_x\Phi]+\partial_y[\Phi,\partial_y\Phi]=2\dz[\Phi,\dzb\Phi]+2\dzb[\Phi,\dz\Phi]=-2\dz\dzb\Phi+2\dzb\dz\Phi=0 .
+\end{equation}
+This is the weak harmonic map equation. We verify the hypotheses of \ref{appR:cH} on each open disc $D$ with $\bar D\subset U$, where $\Phi\in H^1(D)\cap L^\infty(D)$ (not on $U$, which may have infinite measure). The target $\mathcal N=\{P\text{ Hermitian},\ P^2=P,\ \tr P=1\}$ is a smooth compact submanifold without boundary of the real vector space of Hermitian $N\times N$ matrices with the Hilbert Schmidt inner product, and $\Phi(x)\in\mathcal N$ almost everywhere. $T_P\mathcal N=\{X\text{ Hermitian}:X=PXQ+QXP\}$, and for such $X$, $[[X,P],P]=X$. Let $\xi\in H^1_0(D)\cap L^\infty(D)$ with $\xi\in T_\Phi\mathcal N$ almost everywhere. Take $\xi_k\in C^\infty_c(D)$, uniformly bounded, with $\xi_k\to\xi$ in $H^1(D)$ (truncation and mollification), and pass to a subsequence with $\xi_k\to\xi$ almost everywhere. Then $[\xi_k,\Phi]\in H^1_0(D)$, the Leibniz rule $\nabla[\xi_k,\Phi]=[\nabla\xi_k,\Phi]+[\xi_k,\nabla\Phi]$ holds for each $k$, and $[\xi_k,\Phi]\to[\xi,\Phi]$ in $H^1(D)$: the term $[\nabla\xi_k,\Phi]$ converges because $\Phi$ is bounded, and $(\xi_k-\xi)\nabla\Phi\to0$ in $L^2$ by dominated convergence (it tends to $0$ almost everywhere and is bounded by a constant times $|\nabla\Phi|$). So $\eta=[\xi,\Phi]\in H^1_0(D)\cap L^\infty(D)$, and $\xi=[\eta,\Phi]$. Then
+\[
+\int_D\tr(\nabla\Phi\cdot\nabla\xi)=\int_D\tr(\nabla\Phi\cdot[\nabla\eta,\Phi])+\int_D\tr(\nabla\Phi\cdot[\eta,\nabla\Phi])=\int_D\tr(\nabla\eta\cdot[\Phi,\nabla\Phi])+0=0,
+\]
+the middle step by cyclicity of the trace, and the last by \eqref{appR:eq:harm} and density of $C^\infty_c(D)$ in $H^1_0(D)$ ($[\Phi,\nabla\Phi]\in L^2(D)$). So $\Phi$ is weakly harmonic on $D$ in the sense of \ref{appR:cH}, and smooth on $D$ after a change on a null set. The smooth representatives on overlapping discs agree almost everywhere, hence everywhere, so $\Phi$ is smooth on $U$. Then $\Phi\dzb\Phi$ is continuous and vanishes almost everywhere, hence everywhere, and $e_z(\Phi)=\|\Phi\dzb\Phi\|^2\equiv0$.
+\end{proof}
+
+\begin{lemma}[one good circle; source Lemma~3]\label{appR:circle}
+In the setting of Lemma~\ref{appR:weak} with $\Phi$ smooth, let $\bar D_{r_2}(x)\subset U$, $0<r_1<r_2$, and $Z\subset(r_1,r_2)$ a null set. Then there are $r\in(r_1,r_2)\setminus Z$ and a further subsequence along which
+\[
+P_j\to\Phi\ \text{uniformly on }\partial D_r(x),\qquad\sup_j\oint_{\partial D_r(x)}\|\partial_\tau P_j\|^2ds<\infty .
+\]
+\end{lemma}
+\begin{proof}
+Let $g_j(r)=\oint_{\partial D_r(x)}\|P_j-\Phi\|^2ds$ and $f_j(r)=\oint_{\partial D_r(x)}\|\partial_\tau P_j\|^2ds$. Then $\int_{r_1}^{r_2}g_j\,dr\le\|P_j-\Phi\|^2_{L^2(D_{r_2}(x))}\to0$, so along a subsequence $g_j(r)\to0$ for almost every $r$. Along it, $\int_{r_1}^{r_2}f_j\,dr\le\int_{D_{r_2}(x)}\|\nabla P_j\|^2\le2\sup_jE(P_j;U)$, so by Fatou $\liminf_jf_j(r)<\infty$ for almost every $r$. Choose $r\notin Z$ with both properties and a further subsequence with $f_j(r)\le M$. On the circle, $\|P_j(y)-P_j(y')\|\le(M\ell)^{1/2}$, $\ell$ the arc length between $y$ and $y'$. By Arzel\`a Ascoli every subsequence has a uniformly convergent subsequence, and its limit is $\Phi$ because $g_j(r)\to0$ and $\Phi$ is continuous. So $P_j\to\Phi$ uniformly on the circle.
+\end{proof}
+
+\begin{lemma}[no loss of energy below $2\pi$; source Lemma~4]\label{appR:noloss}
+Let $U\subset\R^2$ be open, $P_j$ smooth fields of rank one projectors on $U$ with $\sup_jE(P_j;U)<\infty$ and $\int_Ue_z(P_j)\to0$, converging to the smooth ideal $\Phi$ as in Lemma~\ref{appR:weak}, and such that the measures $\tr g(P_j)\,d^2\kappa$ converge vaguely on $U$ to a Radon measure $\nu$. Suppose there are $r_0>0$ and $\vartheta_0<2\pi$ with
+\[
+E(P_j;D_{r_0}(x))\le\vartheta_0\quad\text{for all large }j\text{ and all }x\text{ with }D_{r_0}(x)\subset U .
+\]
+Then $\nu=\tr g(\Phi)\,d^2\kappa$ on $U_{r_0}=\{x\in U:\operatorname{dist}(x,\partial U)>r_0\}$.
+\end{lemma}
+\begin{proof}
+$\nu'=\nu-\tr g(\Phi)\,d^2\kappa$ is a nonnegative measure: for continuous $\varphi\ge0$ with compact support, $\int\varphi\tr g(\Phi)\le\liminf\int\varphi\tr g(P_j)=\int\varphi\,d\nu$ \ref{appR:cFA}. Fix $x\in U_{r_0}$. The set $Z$ of radii $r$ with $\nu(\partial D_r(x))>0$ is countable. By Lemma~\ref{appR:circle} there are $r\in(r_0/2,r_0)\setminus Z$ and a subsequence with $P_j\to\Phi$ uniformly on $\partial D_r(x)$ and $\oint\|\partial_\tau P_j\|^2ds\le M$. In Lemma~\ref{appR:flux}(c), $\delta_j\to0$ and $L_j\le(2\pi rM)^{1/2}+\oint\|\partial_\tau\Phi\|ds$ stays bounded, so
+\[
+\Delta_j:=\int_{D_r(x)}F(P_j)-\int_{D_r(x)}F(\Phi)\quad\text{has}\quad\operatorname{dist}(\Delta_j,2\pi\Z)\to0 .
+\]
+Now $\int_{D_r(x)}F(P_j)=E(P_j;D_r(x))-4\int_{D_r(x)}e_z(P_j)$ lies in $[-o(1),\vartheta_0]$, and $\int_{D_r(x)}F(\Phi)=E(\Phi;D_r(x))$ lies in $[0,\vartheta_0]$ by lower semicontinuity. So $\Delta_j\in[-\vartheta_0-o(1),\vartheta_0]$ with $\vartheta_0<2\pi$, and therefore $\Delta_j\to0$. Hence $E(P_j;D_r(x))\to E(\Phi;D_r(x))$ along the subsequence. Since $\nu(\partial D_r(x))=0$, also $E(P_j;D_r(x))\to\nu(D_r(x))$. So $\nu'(D_r(x))=0$. Every point of $U_{r_0}$ has a neighbourhood of $\nu'$ measure zero, so $\nu'=0$ on $U_{r_0}$.
+\end{proof}
+The order of choices matters: the vague limit $\nu$ is fixed first, then the radius $r$ (which depends on the subsequence), then a further subsequence. The conclusion is about $\nu$ and does not depend on the further subsequence.
+
+\subsubsection*{The bubble at the scale $\lambda_\pi$}
+
+\begin{proposition}[source Proposition~5]\label{appR:bubble}
+Let $P_j:\Tor\to\CP^{N-1}$ be smooth with $C=1$ and $T_j\to0$. Let $\lambda_j=\lambda_\pi(P_j)$ and let $c_j$ be a point with $E(P_j;D_{\lambda_j}(c_j))=\pi$ (Lemma~\ref{appR:lambda}). Then $\lambda_j\to0$, and every subsequence has a further subsequence along which:
+\begin{enumerate}[label=(\roman*)]
+\item $\tilde P_j(\kappa):=P_j(c_j+\lambda_j\kappa)$ converges weakly in $H^1$ on every disc and almost everywhere on $\R^2$ to $\Phi(\kappa)=[\hat a+\bar\kappa\hat b]$, with orthonormal $\hat a,\hat b\in\C^N$;
+\item $\tr g(\tilde P_j)\,d^2\kappa\to\tr g(\Phi)\,d^2\kappa=2(1+|\kappa|^2)^{-2}d^2\kappa$ vaguely on $\R^2$;
+\item $c_j\to k_0$, $E(P_j;\Tor\setminus D_\delta(k_0))\to0$ for every $\delta>0$, and $P_j\to P_\infty$ almost everywhere on $\Tor$, with a constant rank one projector $P_\infty=[e_\infty]$;
+\item $\liminf_j\lambda_j^2\Lambda_j^2\ge2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Facts used throughout: for $R\lambda_j<\pi$ the disc $D_{R\lambda_j}(c_j)$ is embedded and, by conformal invariance, \eqref{appR:eq:orient} and Lemma~\ref{appR:lambda},
+\begin{equation}\label{appR:eq:facts}
+\begin{gathered}
+E(\tilde P_j;D_R)\le2\pi(1+T_j),\qquad\int_{D_R}e_z(\tilde P_j)\le\frac{\pi T_j}{2},\\
+E(\tilde P_j;D_1(x))=E(P_j;D_{\lambda_j}(c_j+\lambda_jx))\le\pi\ \text{ for all }x,\qquad E(\tilde P_j;\bar D_1)=\pi .
+\end{gathered}
+\end{equation}
+
+\emph{Step 1, $\lambda_j\to0$.} Suppose $\lambda_j\ge\lambda^*>0$ along a subsequence. Work with the periodic maps on $U=(-3\pi,3\pi)^2$: $E(P_j;U)=18\pi(1+T_j)$ and $\int_Ue_z(P_j)=9\pi T_j/2\to0$. By Lemma~\ref{appR:weak} a subsequence converges to a smooth ideal $\Phi$, which is $2\pi$ periodic, and along a further subsequence the energy measures converge vaguely on $U$ to some $\nu$. Discs of radius $r_0=\lambda^*/2<\lambda_j$ have energy at most $\pi$ (Lemma~\ref{appR:lambda}). By Lemma~\ref{appR:noloss} with $\vartheta_0=\pi$, $\nu=\tr g(\Phi)\,d^2k$ on $U_{r_0}$, which contains the closed square $[-\pi,\pi]^2$. The boundary of the square has $\nu$ measure zero, so $2\pi(1+T_j)=E(P_j;[-\pi,\pi)^2)\to E(\Phi;\Tor)$. Thus $\Phi$ is a smooth map $\Tor\to\CP^{N-1}$ with $e_z\equiv0$ and $\int F(\Phi)=\int\tr g(\Phi)=2\pi$, that is with Chern number $1$ and $T(\Phi)=0$. This contradicts Lemma~\ref{appR:Tpos}.
+
+\emph{Step 2, the limit.} Take any subsequence. By \eqref{appR:eq:facts}, Lemma~\ref{appR:weak} on the discs $D_R$, $R=1,2,\dots$, and a diagonal sequence, a further subsequence has $\tilde P_j\to\Phi$ weakly in $H^1$ on every disc and almost everywhere, $\Phi$ smooth and ideal on $\R^2$, $E(\Phi;\R^2)\le2\pi$, and the measures $\tr g(\tilde P_j)\,d^2\kappa$ converge vaguely on $\R^2$ to some $\nu$. By \eqref{appR:eq:facts}, Lemma~\ref{appR:noloss} applies on every $U=D_R$ with $r_0=1$ and $\vartheta_0=\pi$. So $\nu=\tr g(\Phi)\,d^2\kappa$ on $\R^2$. Since $\bar D_1$ is compact, $E(\Phi;\bar D_1)=\nu(\bar D_1)\ge\limsup E(\tilde P_j;\bar D_1)=\pi$. So $\Phi$ is not constant, and by Lemma~\ref{appR:L}, $\Phi=[a+\bar\kappa b]$ with $a,b$ independent.
+
+\emph{Step 3, normal form.} Let $\bar\kappa_c=-\langle b,a\rangle/|b|^2$, $a_\perp=a+\bar\kappa_cb\perp b$, $s=|a_\perp|/|b|>0$, $\zeta=\kappa-\kappa_c$. Then $a+\bar\kappa b$ is proportional to $v=s\hat a+\bar\zeta\hat b$ with orthonormal $\hat a=a_\perp/|a_\perp|$, $\hat b=b/|b|$, and $|v|^2=s^2+|\zeta|^2$. The part of $\partial_{\bar\zeta}v=\hat b$ orthogonal to $v$ has squared norm $s^2/|v|^2$, so $e_{\bar z}(\Phi)=s^2/(s^2+|\zeta|^2)^2$, $\tr g(\Phi)=2e_{\bar z}(\Phi)=2s^2/(s^2+|\kappa-\kappa_c|^2)^2$, and $E(\Phi;D_\rho(\kappa_c))=2\pi\rho^2/(s^2+\rho^2)$.
+
+By \eqref{appR:eq:facts} and \ref{appR:cFA}, $E(\Phi;D_1(x))=\nu(D_1(x))\le\pi$ for every $x$, and $E(\Phi;D_1(0))=E(\Phi;\bar D_1(0))\ge\pi$. The density is strictly decreasing in $|\kappa-\kappa_c|$, so $E(\Phi;D_1(x))<E(\Phi;D_1(\kappa_c))$ for $x\ne\kappa_c$ (the sets $D_1(x)\setminus D_1(\kappa_c)$ and $D_1(\kappa_c)\setminus D_1(x)$ have equal area, and the density is smaller on the first than on the second). Hence $\pi\le E(\Phi;D_1(0))\le E(\Phi;D_1(\kappa_c))=2\pi/(s^2+1)\le\pi$. So $s=1$ and $\kappa_c=0$. This is (i) and (ii).
+
+\emph{Step 4, (iv).} $\tr g(\tilde P_j)(\kappa)=\lambda_j^2\tr g(P_j)(c_j+\lambda_j\kappa)\le\lambda_j^2\Lambda_j^2$. For continuous $\varphi\ge0$ with compact support and $\int\varphi=1$, $\lambda_j^2\Lambda_j^2\ge\int\varphi\tr g(\tilde P_j)\to\int\varphi\cdot2(1+|\kappa|^2)^{-2}$. The supremum over $\varphi$ of the right side is $2$.
+
+\emph{Step 5, (iii).} Pass to a subsequence with $c_j\to k_0$. For every $R$, $\nu(\partial D_R)=0$, so $E(P_j;D_{R\lambda_j}(c_j))=E(\tilde P_j;D_R)\to2\pi R^2/(1+R^2)$, and $E(P_j;\Tor\setminus D_{R\lambda_j}(c_j))\to2\pi/(1+R^2)$ by \eqref{appR:eq:orient}. Given $\delta>0$, $D_{R\lambda_j}(c_j)\subset D_\delta(k_0)$ for large $j$, so $\limsup E(P_j;\Tor\setminus D_\delta(k_0))\le2\pi/(1+R^2)$ for every $R$. Apply the first part of Lemma~\ref{appR:weak} on the connected open set $\Tor\setminus\{k_0\}$, in charts: a subsequence converges almost everywhere to a projector field $\Phi'\in H^1_{\rm loc}$ with $E(\Phi';\Tor\setminus\bar D_\delta(k_0))=0$ for every $\delta$. So $\nabla\Phi'=0$ and $\Phi'$ is a constant $P_\infty$.
+\end{proof}
+
+Remarks. (1) Step~1 says that a sequence with $T_j\to0$ must concentrate. (2) By Step~3 the scale $\lambda_\pi$ is exactly the size of the limiting bubble. (3) Nothing is claimed about how $\tilde P_j$ converges inside discs beyond weak $H^1$ convergence and convergence of the energy measures; features much smaller than $\lambda_j$ with small energy are allowed. (4) In Step~1, that the boundary of the fundamental square has $\nu$ measure zero holds because $\nu$ is absolutely continuous near it, by Lemma~\ref{appR:noloss}.
+
+\subsubsection*{The Stokes step from one circle}
+
+\begin{lemma}[degree zero pieces; source Lemma~6, which is Lemma~5 of \texttt{proof\_unconditional.md}]\label{appR:deg0}
+Let $n:\Tor\to P(\Pi)$ be smooth with coordinate $w$, $\omega>0$, and $X\subset\Tor$ a compact surface with smooth boundary such that $|w|\ge\omega$ on $X$, $|w|=\omega$ on $\partial X$, and for almost every $y$ with $|y|>\omega$ the preimages of $y$ in $X$, counted with the sign of $J$, add up to $0$. Then
+\[
+\Bigl|\oint_{\partial X}w\,d\bar z\Bigr|\le2(1+\omega^2)\,|X|^{1/2}\Bigl(\int_Xe_z(n)\,d^2k\Bigr)^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+$v=1/w$ is smooth on $X$ with $|v|\le1/\omega$, and $w=\omega^2\bar v$ on $\partial X$. So $\oint_{\partial X}w\,d\bar z=\omega^2\,\overline{\oint_{\partial X}v\,dz}$, and $\oint_{\partial X}v\,dz=2i\int_X\dzb v\,d^2k$ (Stokes, $d(v\,dz)=2i\,\dzb v\,dx\wedge dy$). By Cauchy Schwarz $|\int_X\dzb v|\le|X|^{1/2}(\int_X|\dzb v|^2)^{1/2}$. Now $\det Dv=|\dz v|^2-|\dzb v|^2=-(1+|v|^2)^2J/4$ by \eqref{appR:eq:detDw} for $v$, and by the area formula \ref{appR:cDeg} $\int_X\det Dv\,d^2k=\int_{|y|<1/\omega}\deg(v,X,y)\,dy$, where $\deg(v,X,y)$ is minus the count signed by $J$ of the preimages of $1/y$ under $w$, which is $0$ almost everywhere. So $\int_X|\dzb v|^2=\int_X|\dz v|^2=\int_X(1+|v|^2)^2e_z(n)\le(1+\omega^{-2})^2\int_Xe_z(n)$. Multiply: $2\omega^2(1+\omega^{-2})=2(1+\omega^2)$.
+\end{proof}
+
+\begin{lemma}[counting inside a disc from the boundary curve; source Lemma~7]\label{appR:count}
+Let $w:\bar D_R\to\C\cup\{\infty\}$ be a smooth map to the Riemann sphere, finite on $\partial D_R$, $\gamma=w|_{\partial D_R}$ run counterclockwise, and $J$ as in \eqref{appR:eq:coord}. For $y\in\C\setminus\gamma$ a regular value let $a(y)$ be the number of points $\kappa\in D_R$ with $w(\kappa)=y$, counted with the sign of $J(\kappa)$. Then for two such values $y,y'$,
+\[
+a(y)-a(y')=\operatorname{ind}(\gamma,y')-\operatorname{ind}(\gamma,y),
+\]
+$\operatorname{ind}$ the winding number of the plane curve $\gamma$.
+\end{lemma}
+\begin{proof}
+For $y=y'$ both sides are $0$; let $y\ne y'$. $h=(w-y)/(w-y')$ is a smooth map $\bar D_R\to\C\cup\{\infty\}$ ($w$ followed by a M\"obius map; $h=1$ where $w=\infty$). Its zeros are the finitely many preimages of $y$, its poles those of $y'$, all in the open disc. $(2\pi i)^{-1}dh/h$ is a closed smooth 1-form away from them. By Stokes, $(2\pi i)^{-1}\oint_{\partial D_R}dh/h$ is the sum of the winding numbers of $h$ on small circles around the zeros and poles. At a zero $\kappa$, $Dh(\kappa)$ is $Dw(\kappa)$ followed by multiplication by $1/(y-y')$, so by \ref{appR:cWind} the winding number is $\operatorname{sign}\det Dw(\kappa)=-\operatorname{sign}J(\kappa)$, by \eqref{appR:eq:detDw}. At a pole $\kappa$, $1/h=(w-y')/(w-y)$ has a nondegenerate zero with winding number $\operatorname{sign}\det Dw(\kappa)$, and the winding number of $h$ is minus that, $+\operatorname{sign}J(\kappa)$. So $(2\pi i)^{-1}\oint_{\partial D_R}dh/h=-a(y)+a(y')$. On $\partial D_R$, $w$ is finite and $(2\pi i)^{-1}\oint dh/h=\operatorname{ind}(\gamma,y)-\operatorname{ind}(\gamma,y')$.
+\end{proof}
+
+Check on the model $w=A+B/(\bar\kappa-\bar\kappa_0)$, $|\kappa_0|<R$: it maps $D_R$ antiholomorphically ($J>0$) and bijectively onto the complement of a closed round disc $S$ containing $A$, and $\gamma$ runs once counterclockwise around $S$ ($\bar\kappa-\bar\kappa_0$ winds $-1$ around $0$, its inverse $+1$). So $a=1$, $\operatorname{ind}=0$ outside $S$, and $a=0$, $\operatorname{ind}=1$ inside. The formula reads $1-0=1-0$.
+
+\begin{lemma}[Stokes step; source Lemma~8]\label{appR:stokes}
+Let $n_j:\Tor\to P(\Pi_j)$ be smooth maps to projective lines with Chern number $1$, $w_j$ their coordinates in orthonormal bases of $\Pi_j$, and $\tau_j=T(n_j)=(2/\pi)\int e_z(n_j)\to0$. Let $c_j\in\Tor$, $0<\lambda_j\to0$, $A\in\C$, $B\in\C\setminus\{0\}$, $\kappa_0\in\C$, $R\ge|\kappa_0|+2|B|$, and suppose
+\begin{equation}\label{appR:eq:51}
+w_j(c_j+\lambda_j\kappa)\to w_\infty(\kappa):=A+\frac{B}{\bar\kappa-\bar\kappa_0}\quad\text{uniformly on the circle }|\kappa|=R .
+\end{equation}
+Let $\omega_1\ge|A|+1$ and $\omega_2=\omega_1+1$. Then for all large $j$ there are a number $\omega_j\in[\omega_1,\omega_2]$, a compact surface $X_j\subset\{|w_j|\ge\omega_j\}$ with smooth boundary, and an open set $\Omega_j\subset\{|w_j|<\omega_j\}$ disjoint from $X_j$, such that
+\begin{equation}\label{appR:eq:52}
+2\pi|B|\lambda_j(1-o(1))\le2\int_{\Omega_j}|\dz w_j|\,d^2k+2(1+\omega_2^2)\,|X_j|^{1/2}\,(\pi\tau_j/2)^{1/2}.
+\end{equation}
+Moreover $\Tor\setminus(\Omega_j\cup X_j)$ is the closed disc $\bar D_{R\lambda_j}(c_j)$. In particular
+\begin{equation}\label{appR:eq:53}
+\liminf_j\frac{\tau_j}{\lambda_j^2}\ge\frac{|B|^2}{8\pi(1+\omega_2^2)^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $j$ be so large that $R\lambda_j<\pi$, and write $\mathcal B_j=D_{R\lambda_j}(c_j)$, $\mathcal C_j=\partial\mathcal B_j$, $\hat w_j(\kappa)=w_j(c_j+\lambda_j\kappa)$, $\gamma_j=\hat w_j|_{\partial D_R}$, $\gamma_\infty=w_\infty|_{\partial D_R}$.
+
+\emph{Step a, the limit curve.} $w_\infty$ maps $\{|\kappa|>R\}\cup\{\infty\}$ onto an open round disc $S\ni A$ and $D_R$ onto the complement of $\bar S$. $S$ contains $\{|y-A|<|B|/(R+|\kappa_0|)\}$ and is contained in $\{|y-A|<|B|/(R-|\kappa_0|)\}\subset\{|y-A|<1/2\}$. Fix $\delta\in(0,1/4)$ smaller than $|B|/(2(R+|\kappa_0|))$ and put
+\[
+\mathcal I=\{y:|y-A|<|B|/(R+|\kappa_0|)-\delta\},\qquad\mathcal O=\{y:|y-A|>1/2+\delta\}.
+\]
+Both have distance at least $\delta$ from $\gamma_\infty$, and $\operatorname{ind}(\gamma_\infty,\cdot)=1$ on $\mathcal I$ and $0$ on $\mathcal O$ (the check after Lemma~\ref{appR:count}). By \eqref{appR:eq:51}, $\sup|\gamma_j-\gamma_\infty|<\delta$ for large $j$, and then $\gamma_j$ is homotopic to $\gamma_\infty$ in the complement of any point of $\mathcal I\cup\mathcal O$. So
+\begin{equation}\label{appR:eq:54}
+\operatorname{ind}(\gamma_j,y')=1\ (y'\in\mathcal I),\qquad\operatorname{ind}(\gamma_j,y)=0\ (y\in\mathcal O),\qquad|\hat w_j|<|A|+3/4<\omega_1\ \text{on }\partial D_R .
+\end{equation}
+
+\emph{Step b, the count inside the disc.} For regular values let $a_j(y)$ be the count of Lemma~\ref{appR:count} for $\hat w_j$ on $D_R$, and $b_j(y)$ the count, signed by $J$, of the preimages of $y$ under $w_j$ in $\Tor\setminus\bar{\mathcal B}_j$. By \ref{appR:cDeg} ($n_j$ has Chern number $1$, so $\int J=2\int F(n_j)=4\pi$), $a_j(y)+b_j(y)=1$ for almost every $y\in\mathcal I\cup\mathcal O$ (no preimage lies on $\mathcal C_j$). By Lemma~\ref{appR:count} and \eqref{appR:eq:54}, $a_j(y)-a_j(y')=1$ for regular $y\in\mathcal O$, $y'\in\mathcal I$.
+
+The number of preimages with $J<0$ is small on average: $J\ge-4e_z(n_j)$, so by the area formula with the spherical measure $d\sigma=4\,d^2y/(1+|y|^2)^2$,
+\[
+\int\#\{k\in\Tor:w_j(k)=y,\ J(k)<0\}\,d\sigma(y)=\int_{\Tor}J^-\,d^2k\le4\int e_z(n_j)=2\pi\tau_j\to0 .
+\]
+$\sigma(\mathcal I)>0$ and $\sigma(\mathcal O\cap\{|y|>\omega_2\})>0$ do not depend on $j$. So for large $j$ there are a regular value $y'\in\mathcal I$ and a regular value $y^*\in\mathcal O$ without any preimage with $J<0$. Then $a_j(y')\ge0$, hence $a_j(y)=a_j(y')+1\ge1$ for every regular $y\in\mathcal O$; and $b_j(y^*)\ge0$, hence $a_j(y^*)\le1$, so $a_j(y')=0$. Conclusion:
+\begin{equation}\label{appR:eq:55}
+a_j(y)=1\quad\text{and}\quad b_j(y)=0\qquad\text{for almost every }y\in\mathcal O .
+\end{equation}
+
+\emph{Step c, the domains.} The function $s_j=1/(1+|w_j|^2)$ is smooth on $\Tor$. By Sard choose $\omega_j\in[\omega_1,\omega_2]$ with $1/(1+\omega_j^2)$ a regular value of $s_j$. $Y_j=\{|w_j|\ge\omega_j\}$ is a compact surface with smooth boundary $\{|w_j|=\omega_j\}$. By \eqref{appR:eq:54} it does not meet $\mathcal C_j$. Put $X_j=Y_j\setminus\bar{\mathcal B}_j$, a union of connected components of $Y_j$, and $\Omega_j=\Tor\setminus(\bar{\mathcal B}_j\cup X_j)$. On $\Omega_j$, $|w_j|<\omega_j$, because every point with $|w_j|\ge\omega_j$ lies in $Y_j\subset\mathcal B_j\cup X_j$. The boundary of $\Omega_j$ is $\mathcal C_j$ together with $\partial X_j$, and $w_j$ is smooth and bounded on the closure of $\Omega_j$.
+
+\emph{Step d, $X_j$ is a degree zero piece.} $\{|y|>\omega_j\}\subset\mathcal O$, since $\omega_j\ge|A|+1$. For almost every such $y$ the preimages outside $\bar{\mathcal B}_j$ lie in $X_j$, and their signed count is $b_j(y)=0$ by \eqref{appR:eq:55}. Lemma~\ref{appR:deg0} with $\omega=\omega_j$ gives
+\[
+\Bigl|\oint_{\partial X_j}w_j\,d\bar z\Bigr|\le2(1+\omega_2^2)\,|X_j|^{1/2}(\pi\tau_j/2)^{1/2}.
+\]
+
+\emph{Step e, Stokes on $\Omega_j$.} $d(w\,d\bar z)=-2i\,\dz w\,dx\wedge dy$. With $\mathcal C_j$ counterclockwise and $\partial X_j$ oriented as the boundary of $X_j$,
+\[
+-2i\int_{\Omega_j}\dz w_j\,d^2k=-\oint_{\mathcal C_j}w_j\,d\bar z-\oint_{\partial X_j}w_j\,d\bar z .
+\]
+The circle term: $\oint_{\mathcal C_j}w_j\,d\bar z=\lambda_j\oint_{\partial D_R}\hat w_j\,d\bar\kappa=\lambda_j(\oint_{\partial D_R}w_\infty\,d\bar\kappa+o(1))$ by \eqref{appR:eq:51}, and $\oint_{\partial D_R}(A+B/(\bar\kappa-\bar\kappa_0))\,d\bar\kappa=B\,\overline{\oint d\kappa/(\kappa-\kappa_0)}=-2\pi iB$. So $|\oint_{\mathcal C_j}w_j\,d\bar z|=2\pi|B|\lambda_j(1+o(1))$, and with Step~d this is \eqref{appR:eq:52}.
+
+\emph{Step f, \eqref{appR:eq:53}.} On $\Omega_j$, $|\dz w_j|=(1+|w_j|^2)e_z(n_j)^{1/2}\le(1+\omega_2^2)e_z(n_j)^{1/2}$ by \eqref{appR:eq:coord}, so $\int_{\Omega_j}|\dz w_j|\le(1+\omega_2^2)\cdot2\pi\cdot(\pi\tau_j/2)^{1/2}$. Also $|X_j|^{1/2}\le2\pi$. Then \eqref{appR:eq:52} gives $|B|\lambda_j(1-o(1))\le4(1+\omega_2^2)(\pi\tau_j/2)^{1/2}$.
+\end{proof}
+
+Compared with Step~2 of Theorem~\ref{thm:U}: $C^1$ convergence on a disc is replaced by uniform convergence on its boundary circle, and the statement that every value in the cap has exactly one preimage in the disc, with positive sign, is replaced by \eqref{appR:eq:55}, which allows any number of preimages as long as the signed count is $1$. Nothing is assumed about the map inside the disc. The orientation convention is that of \eqref{appR:eq:orient}: an antiholomorphic coordinate has $J>0$, and $\operatorname{sign}\det Dw=-\operatorname{sign}J$.
+
+\subsubsection*{Proof of Theorem~\ref{thm:R}}
+
+Assume $C=1$ (the reflection changes neither $T$ nor $\lambda_\pi$). Suppose the statement fails for some $N$: there are $P_j$ with $T_j/\lambda_j^2\to0$, $\lambda_j=\lambda_\pi(P_j)\le\pi$. Then $T_j\to0$.
+
+\emph{Step 1.} By Proposition~\ref{appR:bubble}, $\lambda_j\to0$ and along a subsequence $\tilde P_j\to\Phi=[\hat a+\bar\kappa\hat b]$ weakly in $H^1$ on discs and almost everywhere. Let $\Pi_0=\operatorname{span}(\hat a,\hat b)$.
+
+\emph{Step 2, projection to a line.} If $N=2$ put $\Pi_j=\C^2$, $n_j=P_j$, $u^1=\hat a$, $u^2=\hat b$ for all $j$; then $w_\infty$ below is $1/\bar\kappa$. If $N\ge3$, let $G=\{\Pi\in\mathrm{Gr}(2,N):|p_\Pi v|^2\ge|v|^2/2\text{ for all }v\in\Pi_0\}$, a closed set containing a neighbourhood of $\Pi_0$, of measure $m_N=\mu_G(G)>0$ depending only on $N$ (by unitary invariance of $\mu_G$). By Lemma~\ref{appR:P}, $\int_GT(n_{\Pi,j})\,d\mu_G\le(N-1)T_j$, where $n_{\Pi,j}$ is the projection of $P_j$; so there is $\Pi_j\in G$ with $Z_{\Pi_j}=\emptyset$ for $P_j$ and
+\begin{equation}\label{appR:eq:61}
+T(n_j)\le(N-1)T_j/m_N,\qquad n_j:=n_{\Pi_j,j},\ \text{a smooth map with Chern number }1 .
+\end{equation}
+Pass to a subsequence with $\Pi_j\to\Pi_\infty\in G$. Then $p_{\Pi_\infty}$ is injective on $\Pi_0$. Let $u^1=p_{\Pi_\infty}\hat a/|p_{\Pi_\infty}\hat a|$ and $u^2$ the unit vector of $\Pi_\infty$ orthogonal to it (any phase). Then $\langle u^2,\hat a\rangle=\langle u^2,p_{\Pi_\infty}\hat a\rangle=0$ and $\langle u^2,\hat b\rangle\ne0$ (otherwise $p_{\Pi_\infty}\hat b$ would be parallel to $p_{\Pi_\infty}\hat a$). Choose orthonormal bases $(u^1_j,u^2_j)$ of $\Pi_j$ converging to $(u^1,u^2)$ and let $w_j=\langle u^1_j,\psi_j\rangle/\langle u^2_j,\psi_j\rangle$ be the coordinate of $n_j$. Put
+\[
+w_\infty(\kappa)=\frac{\langle u^1,\hat a+\bar\kappa\hat b\rangle}{\langle u^2,\hat a+\bar\kappa\hat b\rangle}=A+\frac{B}{\bar\kappa},\qquad A=\frac{\langle u^1,\hat b\rangle}{\langle u^2,\hat b\rangle},\qquad B=\frac{|p_{\Pi_\infty}\hat a|}{\langle u^2,\hat b\rangle}\ne0 .
+\]
+
+\emph{Step 3, one good circle.} Let $R_0=2|B|$. By Lemma~\ref{appR:circle} on $U=D_{3R_0}$ with $x=0$ there are $R\in(R_0,2R_0)$ and a subsequence with $\tilde P_j\to\Phi$ uniformly on $\partial D_R$. For $|\kappa|=R$ let $\psi_\Phi=(\hat a+\bar\kappa\hat b)/(1+R^2)^{1/2}$. Then $\tilde P_j(\kappa)\psi_\Phi(\kappa)\to\psi_\Phi(\kappa)$ uniformly, so for large $j$ $\tilde P_j\psi_\Phi\ne0$ spans the range of $\tilde P_j$, and
+\[
+w_j(c_j+\lambda_j\kappa)=\frac{\langle u^1_j,\tilde P_j\psi_\Phi\rangle}{\langle u^2_j,\tilde P_j\psi_\Phi\rangle}\to\frac{\langle u^1,\psi_\Phi\rangle}{\langle u^2,\psi_\Phi\rangle}=w_\infty(\kappa)\quad\text{uniformly on }|\kappa|=R,
+\]
+because $|\langle u^2,\psi_\Phi\rangle|=R|\langle u^2,\hat b\rangle|/(1+R^2)^{1/2}>0$. This is \eqref{appR:eq:51} with $\kappa_0=0$.
+
+\emph{Step 4.} Lemma~\ref{appR:stokes} with $\omega_1=|A|+1$ gives $\liminf T(n_j)/\lambda_j^2\ge|B|^2/(8\pi(1+(|A|+2)^2)^2)>0$. With \eqref{appR:eq:61} (read with the factor $1$ for $N=2$), $\liminf T_j/\lambda_j^2>0$. Contradiction. $\square$
+
+The constant $c_N$ is not computed. The dependence on $N$ enters only through \eqref{appR:eq:61} and through the fact that the compactness argument is run at fixed $N$.
+
+\subsubsection*{Proof of Theorem~\ref{thm:S}}
+
+Assume $C=1$. Let $\ell=\liminf_jT_j/\lambda_j^2$. If $\ell=\infty$, then also $T_j\Lambda_j^2\ge T_j/\lambda_j^2\to\infty$ by Lemma~\ref{lem:lambdapi}, and there is nothing to prove. Otherwise pass to a subsequence with $T_j/\lambda_j^2\to\ell$; all further subsequences keep this limit. Take a further subsequence as in Proposition~\ref{appR:bubble}: $\Phi=[\hat a+\bar\kappa\hat b]$, $P_j\to P_\infty=[e_\infty]$ almost everywhere on $\Tor$, $e_\infty$ a unit vector. $\Pi_0=\operatorname{span}(\hat a,\hat b)$.
+
+\emph{Step 1, data.} A \emph{projection datum} is a two dimensional subspace $\Pi^*$ ($\Pi^*=\C^2$ if $N=2$) with an orthonormal basis $(u^1,u^2)$ such that
+\[
+\text{(g1) }\langle u^2,\hat b\rangle\ne0,\qquad\text{(g2) }\langle u^2,e_\infty\rangle\ne0,\qquad\text{(g3) }p_{\Pi^*}\text{ is injective on }\Pi_0 .
+\]
+For a datum put $\bar\kappa_0=-\langle u^2,\hat a\rangle/\langle u^2,\hat b\rangle$, $A=\langle u^1,\hat b\rangle/\langle u^2,\hat b\rangle$, $B=\langle u^1,\hat a+\bar\kappa_0\hat b\rangle/\langle u^2,\hat b\rangle$, $w_{\rm bg}=\langle u^1,e_\infty\rangle/\langle u^2,e_\infty\rangle$, and
+\[
+\Theta=|B|^2\,|\langle u^2,e_\infty\rangle|^4/|p_{\Pi^*}e_\infty|^2 .
+\]
+Then $\langle u^2,\hat a+\bar\kappa\hat b\rangle=(\bar\kappa-\bar\kappa_0)\langle u^2,\hat b\rangle$; $B\ne0$ by (g3) ($p_{\Pi^*}(\hat a+\bar\kappa_0\hat b)$ is not zero and is orthogonal to $u^2$, hence a nonzero multiple of $u^1$); $\langle u^1,\hat a+\bar\kappa\hat b\rangle/\langle u^2,\hat a+\bar\kappa\hat b\rangle=A+B/(\bar\kappa-\bar\kappa_0)$; and $1+|w_{\rm bg}|^2=|p_{\Pi^*}e_\infty|^2/|\langle u^2,e_\infty\rangle|^2$.
+
+\emph{Claim:} $\ell\ge\Theta/(2\pi)$ for every projection datum.
+
+\emph{Step 2, proof of the claim for $N=2$.} $n_j=P_j$, $w_j=\langle u^1,\psi_j\rangle/\langle u^2,\psi_j\rangle$. Let $R_0=|\kappa_0|+2|B|$. By Lemma~\ref{appR:circle} on $U=D_{3R_0}$ with $x=0$ there are $R\in(R_0,2R_0)$ and a subsequence with $\tilde P_j\to\Phi$ uniformly on $\partial D_R$. As in Step~3 of the proof of Theorem~\ref{thm:R}, with $\psi_\Phi=(\hat a+\bar\kappa\hat b)/(1+R^2)^{1/2}$ on $|\kappa|=R$, $w_j(c_j+\lambda_j\kappa)=\langle u^1,\tilde P_j\psi_\Phi\rangle/\langle u^2,\tilde P_j\psi_\Phi\rangle\to\langle u^1,\psi_\Phi\rangle/\langle u^2,\psi_\Phi\rangle=A+B/(\bar\kappa-\bar\kappa_0)$ uniformly on $|\kappa|=R$, because $|\langle u^2,\psi_\Phi\rangle|=|\bar\kappa-\bar\kappa_0|\,|\langle u^2,\hat b\rangle|/(1+R^2)^{1/2}\ge(R-|\kappa_0|)|\langle u^2,\hat b\rangle|/(1+R^2)^{1/2}>0$ there. This is \eqref{appR:eq:51}, and $R\ge|\kappa_0|+2|B|$. Take $\omega_1=\max(|A|,|w_{\rm bg}|)+1$ in Lemma~\ref{appR:stokes}. Almost everywhere on $\Tor$, $w_j\to w_{\rm bg}$ (the coordinate is continuous at $P_\infty$ by (g2)), and $|w_{\rm bg}|<\omega_1\le\omega_j$. So the indicator of $X_j$ tends to $0$ almost everywhere, $|X_j|\to0$, the indicator of $\Omega_j$ tends to $1$ almost everywhere, and by dominated convergence (bound $(1+\omega_2^2)^2$)
+\[
+\int_{\Omega_j}(1+|w_j|^2)^2\,d^2k\to4\pi^2(1+|w_{\rm bg}|^2)^2 .
+\]
+In \eqref{appR:eq:52}, $\int_{\Omega_j}|\dz w_j|\le(\int e_z(P_j))^{1/2}(\int_{\Omega_j}(1+|w_j|^2)^2)^{1/2}=(\pi T_j/2)^{1/2}\cdot2\pi(1+|w_{\rm bg}|^2)(1+o(1))$, and the last term is $o(T_j^{1/2})$. So $|B|\lambda_j(1-o(1))\le(2\pi T_j)^{1/2}(1+|w_{\rm bg}|^2)$, that is
+\[
+T_j\ge\frac{\lambda_j^2}{2\pi}\,\frac{|B|^2}{(1+|w_{\rm bg}|^2)^2}\,(1-o(1))=\frac{\lambda_j^2}{2\pi}\,\Theta\,(1-o(1)),
+\]
+since $|p_{\Pi^*}e_\infty|=1$ for $N=2$.
+
+\emph{Step 3, proof of the claim for $N\ge3$.} Fix a datum and $\eta\in(0,1)$. For $\epsilon>0$ let $G_\epsilon=\{\Pi\in\mathrm{Gr}(2,N):\|p_\Pi-p_{\Pi^*}\|\le\epsilon\}$, a closed set with $\mu_G(G_\epsilon)>0$. For $\Pi\in G_\epsilon$ and small $\epsilon$ let $(u^1(\Pi),u^2(\Pi))$ be the Gram Schmidt basis of $\Pi$ made from $p_\Pi u^1,p_\Pi u^2$ in this order; it depends continuously on $\Pi$ and equals $(u^1,u^2)$ at $\Pi^*$. All quantities of Step~1 formed with $(\Pi,u^1(\Pi),u^2(\Pi))$ are continuous in $\Pi\in G_\epsilon$, and (g1) to (g3) hold on $G_\epsilon$ for small $\epsilon$; in particular $p_\Pi e_\infty\ne0$ on $G_\epsilon$, by (g2). Let $\omega_1=\max(|A|,|w_{\rm bg}|)+2$, $\omega_2=\omega_1+1$ and $R_0=|\kappa_0|+2|B|+1$, formed with the datum $\Pi^*$; for small $\epsilon$, $\omega_1\ge\max(|A(\Pi)|,|w_{\rm bg}(\Pi)|)+1$ and $R_0\ge|\kappa_0(\Pi)|+2|B(\Pi)|$ for every $\Pi\in G_\epsilon$. For a line $[\psi]$ with $p_\Pi\psi\ne0$ let $w_\Pi(\psi)=\langle u^1(\Pi),\psi\rangle/\langle u^2(\Pi),\psi\rangle$ and
+\[
+\Psi(\Pi,\psi)=\frac{\min\{(1+|w_\Pi(\psi)|^2)^2,(1+\omega_2^2)^2\}}{|p_\Pi\psi|^2}=\min\Bigl\{\frac{|p_\Pi\psi|^2}{|\langle u^2(\Pi),\psi\rangle|^4},\ \frac{(1+\omega_2^2)^2}{|p_\Pi\psi|^2}\Bigr\}
+\]
+(for unit $\psi$), continuous on $\{(\Pi,[\psi]):p_\Pi\psi\ne0\}$; on the set of $(k,\Pi)$ with $p_\Pi\psi_j(k)=0$, which has measure zero in $\Tor\times\mathrm{Gr}(2,N)$ by Lemma~\ref{appR:P} and Fubini, put $\Psi=0$. Let $I_j(\Pi)=\int_{\Tor}\Psi(\Pi,\psi_j(k))\,d^2k$ and $\bar I_j$ the mean of $I_j$ over $G_\epsilon$ with respect to $\mu_G$.
+
+\emph{Selection.} By \eqref{appR:eq:projmean} and Markov's inequality the set of $\Pi$ with $T(n_{\Pi,j})>K\,T_j$ has $\mu_G$ measure at most $(N-1)/K$, and the set of $\Pi\in G_\epsilon$ with $I_j(\Pi)\le(1+\eta)\bar I_j$ has measure at least $\eta\mu_G(G_\epsilon)/(1+\eta)$. With $K=2(N-1)(1+\eta)/(\eta\mu_G(G_\epsilon))$ there is $\Pi_j\in G_\epsilon$ with
+\begin{equation}\label{appR:eq:71}
+Z_{\Pi_j}=\emptyset\text{ for }P_j,\qquad T(n_j)\le K\,T_j,\qquad I_j(\Pi_j)\le(1+\eta)\,\bar I_j,\qquad n_j:=n_{\Pi_j,j}.
+\end{equation}
+
+\emph{Convergence of the means.} On $\Tor\times G_\epsilon$, $\Psi(\Pi,\psi_j(k))\to\Psi(\Pi,e_\infty)$ almost everywhere (for almost every $k$, $P_j(k)\to P_\infty$, and $p_\Pi e_\infty\ne0$ on $G_\epsilon$). The family is uniformly integrable: $\Psi\le(1+\omega_2^2)^2/|p_\Pi\psi|^2$, and for every unit $\psi$, $\int|p_\Pi\psi|^{-3}d\mu_G(\Pi)$ is the mean of $x^{-3/2}$ under Beta$(2,N-2)$ (Lemma~\ref{appR:P}), a finite number $b_N$, because the density is proportional to $x(1-x)^{N-3}$. So the integrals of $\Psi^{3/2}$ over $\Tor\times G_\epsilon$ are bounded by $4\pi^2(1+\omega_2^2)^3b_N$. By Vitali \ref{appR:cFA},
+\begin{equation}\label{appR:eq:72}
+\bar I_j\to\bar I_\epsilon:=4\pi^2\cdot\bigl(\text{mean over }G_\epsilon\text{ of }\Psi(\Pi,e_\infty)\bigr),\qquad\bar I_\epsilon\to4\pi^2\,\frac{|p_{\Pi^*}e_\infty|^2}{|\langle u^2,e_\infty\rangle|^4}\quad\text{as }\epsilon\to0,
+\end{equation}
+the second by continuity (at $\Pi^*$ the minimum is its first entry, $(1+|w_{\rm bg}|^2)^2/|p_{\Pi^*}e_\infty|^2$, because $|w_{\rm bg}|<\omega_2$).
+
+\emph{The Stokes step.} Pass to a subsequence with $\Pi_j\to\Pi_\epsilon\in G_\epsilon$ and let $A_\epsilon,B_\epsilon,\kappa_\epsilon,w_\epsilon$ be the quantities $A,B,\kappa_0,w_{\rm bg}$ of $\Pi_\epsilon$. The bases $(u^1(\Pi_j),u^2(\Pi_j))$ converge to that of $\Pi_\epsilon$. As in Step~3 of the proof of Theorem~\ref{thm:R}: by Lemma~\ref{appR:circle} on $D_{3R_0}$ there are $R\in(R_0,2R_0)$ and a subsequence with $\tilde P_j\to\Phi$ uniformly on $\partial D_R$; with $\psi_\Phi=(\hat a+\bar\kappa\hat b)/(1+R^2)^{1/2}$, the coordinate $w_j=w_{\Pi_j}(\psi_j)$ of $n_j$ satisfies
+\[
+w_j(c_j+\lambda_j\kappa)=\frac{\langle u^1(\Pi_j),\tilde P_j\psi_\Phi\rangle}{\langle u^2(\Pi_j),\tilde P_j\psi_\Phi\rangle}\to\frac{\langle u^1(\Pi_\epsilon),\psi_\Phi\rangle}{\langle u^2(\Pi_\epsilon),\psi_\Phi\rangle}=A_\epsilon+\frac{B_\epsilon}{\bar\kappa-\bar\kappa_\epsilon}
+\]
+uniformly on $|\kappa|=R$, because $|\langle u^2(\Pi_\epsilon),\psi_\Phi\rangle|=|\bar\kappa-\bar\kappa_\epsilon|\,|\langle u^2(\Pi_\epsilon),\hat b\rangle|/(1+R^2)^{1/2}>0$ for $R>R_0>|\kappa_\epsilon|$. So \eqref{appR:eq:51} holds with $(A_\epsilon,B_\epsilon,\kappa_\epsilon)$, and $R\ge|\kappa_\epsilon|+2|B_\epsilon|$, $\omega_1\ge\max(|A_\epsilon|,|w_\epsilon|)+1$. Lemma~\ref{appR:stokes} applies to $n_j$, which has Chern number $1$ by Lemma~\ref{appR:P}, with $\tau_j=T(n_j)\le KT_j\to0$. Almost everywhere on $\Tor$, $w_j(k)\to w_\epsilon$ (joint continuity of $w_\Pi(\psi)$ at $(\Pi_\epsilon,e_\infty)$, by (g2)), and $|w_\epsilon|<\omega_1$, so $|X_j|\to0$ as in Step~2. By \eqref{appR:eq:proj}, on $\Omega_j$,
+\[
+|\dz w_j|=(1+|w_j|^2)\,e_z(n_j)^{1/2}\le(1+|w_j|^2)\,|p_{\Pi_j}\psi_j|^{-1}e_z(P_j)^{1/2}=\Psi(\Pi_j,\psi_j)^{1/2}e_z(P_j)^{1/2},
+\]
+because $|w_j|<\omega_j\le\omega_2$ there. So $\int_{\Omega_j}|\dz w_j|\le(\pi T_j/2)^{1/2}I_j(\Pi_j)^{1/2}\le(\pi T_j/2)^{1/2}((1+\eta)\bar I_j)^{1/2}$. With $\tau_j\le KT_j$ and $|X_j|\to0$, \eqref{appR:eq:52} gives
+\[
+2\pi|B_\epsilon|\lambda_j(1-o(1))\le2(\pi T_j/2)^{1/2}((1+\eta)\bar I_j)^{1/2}+o(T_j^{1/2}),\qquad\text{hence}\qquad\ell\ge\frac{2\pi|B_\epsilon|^2}{(1+\eta)\bar I_\epsilon}.
+\]
+$\Pi_\epsilon$ depends on the subsequence but lies in $G_\epsilon$, so $|B_\epsilon|\to|B|$ as $\epsilon\to0$. Let $\epsilon\to0$ and then $\eta\to0$, and use \eqref{appR:eq:72}: $\ell\ge2\pi|B|^2|\langle u^2,e_\infty\rangle|^4/(4\pi^2|p_{\Pi^*}e_\infty|^2)=\Theta/(2\pi)$.
+
+\emph{Step 4, choice of the datum.} Write $e_\infty=x_a\hat a+x_b\hat b+v_\perp$ with $v_\perp\perp\Pi_0$, and put $x_c=|v_\perp|$, so $|x_a|^2+|x_b|^2+|x_c|^2=1$. If $v_\perp\ne0$ (possible only for $N\ge3$) put $\hat c=v_\perp/x_c$, a unit vector orthogonal to $\Pi_0$, so $e_\infty=x_a\hat a+x_b\hat b+x_c\hat c$; $\hat c$ is used only in Case~3. The three cases below cover all possibilities: if $x_a=0$ and $x_c=0$, then $|x_b|=1$.
+
+\emph{Case 1, $P_\infty=[\hat b]$} ($x_a=x_c=0$, $|x_b|=1$): the background is the value of the bubble at infinity. Take $\Pi^*=\Pi_0$, $u^1=\hat a$, $u^2=\hat b$. (g1) to (g3) hold, $\kappa_0=0$, $A=0$, $B=1$, $\Theta=1$. So $\ell\ge1/(2\pi)$.
+
+\emph{Case 2, $x_a\ne0$.} For $t\in\C$ take $\Pi^*=\Pi_0$, $u^2=(\hat b-t\hat a)/(1+|t|^2)^{1/2}$, $u^1=(\hat a+\bar t\hat b)/(1+|t|^2)^{1/2}$, with $t$ restricted to $x_b-\bar tx_a\ne0$, for example $|t|>|x_b/x_a|$. Then $\langle u^2,\hat a+\bar t\hat b\rangle=0$, so $\kappa_0=t$; $\langle u^2,\hat b\rangle=(1+|t|^2)^{-1/2}$, $B=1+|t|^2$, $\langle u^2,e_\infty\rangle=(x_b-\bar tx_a)(1+|t|^2)^{-1/2}$, $|p_{\Pi_0}e_\infty|^2=|x_a|^2+|x_b|^2$, and (g1) to (g3) hold. So $\Theta=|x_b-\bar tx_a|^4/(|x_a|^2+|x_b|^2)\to\infty$ as $|t|\to\infty$. So $\ell=\infty$, which was excluded. This case does not occur.
+
+\emph{Case 3, $x_a=0$, $x_c\ne0$} (only for $N\ge3$). Let $\hat f=(\hat a+\hat c)/2^{1/2}$ and $\Pi^*=\operatorname{span}(\hat f,\hat b)$. Then $p_{\Pi^*}\hat a=\hat f/2^{1/2}$ and $p_{\Pi^*}\hat b=\hat b$, so (g3) holds, and $p_{\Pi^*}e_\infty=x_b\hat b+(x_c/2^{1/2})\hat f$. For $t\in\C$ with $x_b-\bar tx_c\ne0$ (for example $|t|>|x_b/x_c|$) take $u^2=(\hat b-2^{1/2}t\hat f)/(1+2|t|^2)^{1/2}$, $u^1=(\hat f+2^{1/2}\bar t\hat b)/(1+2|t|^2)^{1/2}$. Then $\langle u^2,\hat a+\bar t\hat b\rangle=0$, $\kappa_0=t$, $\langle u^2,\hat b\rangle=(1+2|t|^2)^{-1/2}$, $B=(1+2|t|^2)/2^{1/2}$, $\langle u^2,e_\infty\rangle=(x_b-\bar tx_c)(1+2|t|^2)^{-1/2}$, and $\Theta=|x_b-\bar tx_c|^4/(2|x_b|^2+|x_c|^2)\to\infty$ as $|t|\to\infty$. This case does not occur either.
+
+So $\ell\ge1/(2\pi)$ in all cases. Finally $T_j\Lambda_j^2=(T_j/\lambda_j^2)(\lambda_j^2\Lambda_j^2)$, and $\liminf\lambda_j^2\Lambda_j^2\ge2$ by Proposition~\ref{appR:bubble}(iv), along every subsequence. So $\liminf T_j\Lambda_j^2\ge(1/2\pi)\cdot2=1/\pi$. $\square$
+
+The same argument shows (source Corollary~S2): if $T_j\to0$ and $T_j/\lambda_\pi(P_j)^2$ stays bounded, then on a subsequence the background $P_\infty$ of Proposition~\ref{appR:bubble}(iii) is $[\hat b]$, the value at infinity of the bubble $[\hat a+\bar\kappa\hat b]$ (Cases~2 and~3). Theorem~\ref{thm:S} is an asymptotic lower bound; that $1/(2\pi)$ or $1/\pi$ is attained in the limit is not proved. For $N=2$ the proof uses only Steps~1, 2 and~4 (Case~3 does not arise); Step~3 is needed only for $N\ge3$. Theorem~\ref{thm:R} does not use this proof.
+
+\subsection{Proof of Theorem~\ref{thm:D}}\label{appR:secD}
+
+This subsection does not use H\'elein's theorem.
+
+\begin{proposition}[extremal eigenlines of affine pencils; source Proposition~D1]\label{appR:D1}
+Let $V$ be a finite dimensional Hilbert space, $A,B_1,B_2$ Hermitian on $V$, and $L(\kappa)=A+xB_1+yB_2$ for $\kappa=(x,y)\in\R^2$. Suppose the lowest eigenvalue $E(\kappa)$ of $L(\kappa)$ is simple for every $\kappa\in\R^2$, and its eigenline $\Phi(\kappa)$ has $e_z\equiv0$ (or $e_{\bar z}\equiv0$) on a nonempty open set $U$. Then $\Phi$ is constant on $\R^2$. The same holds for the highest eigenvalue.
+\end{proposition}
+\begin{proof}
+Take $e_z\equiv0$; the other case is the same with $z$ and $\bar z$ exchanged, and the highest eigenvalue is the lowest of $-L$. Let $B=(B_1+iB_2)/2$, so that $\dz L=B^\dagger$, $\dzb L=B$, $L(\kappa)=A+zB^\dagger+\bar zB$.
+
+\emph{Step 1.} By \ref{appR:cKato}, $E$ and the eigenprojector are real analytic on $\R^2$. Let $\psi$ be a local unit eigenvector on a disc $U'\subset U$. Apply $\dz$ to $(L-E)\psi=0$:
+\[
+(B^\dagger-\dz E)\psi+(L-E)\dz\psi=0 .
+\]
+Since $(L-E)\psi=0$, $(L-E)\dz\psi=(L-E)Q\dz\psi$, and $Q\dz\psi=0$ on $U'$ because $e_z=0$. So $B^\dagger\psi(\kappa)=(\dz E(\kappa))\psi(\kappa)$ on $U'$: $\psi(\kappa)$ is an eigenvector of the constant matrix $B^\dagger$.
+
+\emph{Step 2.} $\kappa\mapsto\dz E(\kappa)$ is continuous on the connected set $U'$ and takes values in the finite spectrum of $B^\dagger$. So it is a constant, call it $\bar\beta$. $E$ is real, so $\dzb E=\beta$ and $E(\kappa)=E_0+\bar\beta z+\beta\bar z=E_0+b_1x+b_2y$ on $U'$, with $b_1=2\operatorname{Re}\beta$, $b_2=2\operatorname{Im}\beta$.
+
+\emph{Step 3.} $E$ is real analytic on the connected set $\R^2$ and equals an affine function on $U'$, hence everywhere.
+
+\emph{Step 4.} $E(\kappa)$ is the lowest eigenvalue, so $M(\kappa)=L(\kappa)-E(\kappa)=(A-E_0)+x(B_1-b_1)+y(B_2-b_2)$ is positive semidefinite for every $\kappa\in\R^2$. Fix $(x,y)$ and replace it by $(tx,ty)$: dividing by $|t|$ and letting $t\to+\infty$ and $t\to-\infty$ gives $x(B_1-b_1)+y(B_2-b_2)\ge0$ and $\le0$. So $B_1=b_1\cdot1$ and $B_2=b_2\cdot1$, $L(\kappa)=A+(b_1x+b_2y)\cdot1$, and the eigenvectors of $L(\kappa)$ are those of $A$ for every $\kappa$.
+\end{proof}
+
+Holomorphy enters only through Steps~1 and~2: it makes the eigenvalue affine. Extremality enters only in Step~4: an affine pencil that is semidefinite on the whole plane is constant. For a middle eigenvalue Step~4 fails and the statement is false: $L=[[0,0,-\bar q],[0,0,\rho],[-q,\rho,0]]$ with $q=x+iy$ has the eigenvalue $0$, between $\pm(\rho^2+|q|^2)^{1/2}$, with eigenvector $(\rho,q,0)$, a bubble of size $\rho$ with gap $\rho$; this eigenline is holomorphic in $z$ ($e_{\bar z}\equiv0$), $B=\dzb L$ has the single nonzero entry $B_{13}=-1$, and $B(\rho,q,0)^{\rm T}=0$, so Steps~1 to~3 hold with $\beta=0$ and $E\equiv0$. For $N=3$, Proposition~\ref{appR:D1} gives: if an eigenvalue of an affine Hermitian pencil is simple at every $\kappa\in\R^2$ and its eigenline has $e_z\equiv0$ or $e_{\bar z}\equiv0$ on a nonempty open set without being constant, it is the middle eigenvalue (being simple on the connected plane, it is the $n$th eigenvalue for one fixed $n$, and Proposition~\ref{appR:D1} excludes $n=1$ and $n=3$). Simplicity is needed: for $L\equiv0$ every line, for example $[(1,z,0)]$, is an eigenline. (The source states this for $N=3$ with a normal form of $L-E$ that it summarises but does not write out; it is not used.)
+
+\emph{Proof of Theorem~\ref{thm:D}.} For the highest band replace $H$ by $-H$. Suppose the statement fails for some $\varepsilon>0$: there are lowest bands with $T_j\to0$ and $r_j\Lambda_j\ge\varepsilon$. By Proposition~\ref{prop:logbound}, $r_j\to0$ (otherwise $T_j$ would be bounded below by a positive constant along a subsequence). Scale $H_j$ so that $W_j=1$. Then $\Lambda_j\ge\varepsilon/r_j\to\infty$. Put $\lambda_j=1/\Lambda_j\to0$, so that $D_j=r_j\ge\varepsilon\lambda_j$, and let $k_j$ be a maximum point of $\tr g_j$.
+
+\emph{Step 1, rescaling.} Let $\tilde H_j(\kappa)=(H_j(k_j+\lambda_j\kappa)-E_{1,j}(k_j))/\lambda_j$. Its lowest eigenprojector at $\kappa$ is $\tilde P_j(\kappa)=P_j(k_j+\lambda_j\kappa)$, and its gap above the lowest eigenvalue is at least $D_j/\lambda_j\ge\varepsilon$ for every $\kappa$. By Lemma~\ref{lem:bernsteinmatrix}, $\partial_\kappa^\alpha\tilde H_j=\lambda_j^{|\alpha|-1}(\partial^\alpha H_j)(k_j+\lambda_j\kappa)$ has norm at most $d/2$ for $|\alpha|=1$ and at most $\lambda_j^{|\alpha|-1}d^{|\alpha|}/2\to0$ for $|\alpha|\ge2$. So
+\[
+\tilde H_j(\kappa)=A_j+xB_{1,j}+yB_{2,j}+R_j(\kappa),\qquad A_j=\tilde H_j(0)\ge0,
+\]
+with $\|B_{i,j}\|\le d/2$ and $\|R_j(\kappa)\|\le\lambda_jd^2|\kappa|^2\to0$ on compact sets. $A_j$ has the simple eigenvalue $0$ and all other eigenvalues at least $\varepsilon$.
+
+\emph{Step 2, convergence of the band.} By Lemma~\ref{appR:derivs}, $\|\partial_\kappa^\alpha\tilde P_j\|\le C_\alpha(d\lambda_j/D_j)^{|\alpha|}\le C_\alpha(d/\varepsilon)^{|\alpha|}$. By Arzel\`a Ascoli and a diagonal sequence, a subsequence converges in $C^\infty$ on compact sets to a field $\Phi$ of rank one projectors. $\tr g(\Phi)(0)=\lim\lambda_j^2\tr g_j(k_j)=1$, so $\Phi$ is not constant. For every $R$, $\int_{|\kappa|<R}e_z(\Phi)=\lim\int_{|\kappa|<R}e_z(\tilde P_j)\le\lim\pi T_j/2=0$, so $e_z(\Phi)\equiv0$ on $\R^2$.
+
+\emph{Step 3, $\Phi$ is the lowest eigenline of an affine pencil.} Conjugating $\tilde H_j$ by a unitary $U_j$ changes $\tilde P_j$ to $U_j^\dagger\tilde P_jU_j$; choosing $U_j$ to diagonalise $A_j$ and passing to a subsequence with $U_j\to U$ (which replaces $\Phi$ by $U^\dagger\Phi U$, still ideal and not constant), assume $A_j=\operatorname{diag}(0,a_{2,j},\dots,a_{N,j})$ with $\varepsilon\le a_{2,j}\le\dots\le a_{N,j}$. Pass to a subsequence with $a_{i,j}\to a_i\in[\varepsilon,\infty]$ and $B_{i,j}\to B_i$. Let $m$ be the number of indices with $a_i<\infty$ (the index $1$ counts), $V=\operatorname{span}(e_1,\dots,e_m)$, $V'$ its complement, and
+\[
+L(\kappa)=\operatorname{diag}(0,a_2,\dots,a_m)+xB_1^{VV}+yB_2^{VV}\quad\text{on }V .
+\]
+\emph{Claim:} for every $\kappa$, the lowest eigenvalue of $L(\kappa)$ is simple, the next one is at least $\varepsilon$ above it, and $\Phi(\kappa)$ is the projector onto its eigenvector (extended by $0$ on $V'$).
+
+Fix $\kappa$. Let $\phi_j$ be a unit lowest eigenvector of $\tilde H_j(\kappa)$ with eigenvalue $\tilde\varepsilon_j$; $|\tilde\varepsilon_j|\le d|\kappa|$, because eigenvalues are Lipschitz with the constant of Lemma~\ref{lem:bernsteinmatrix}. In the block form with respect to $V\oplus V'$ the off diagonal blocks of $\tilde H_j(\kappa)$ come only from $B_{i,j}$ and $R_j$ and are bounded by $C(1+|\kappa|^2)$, while the $V'V'$ block is at least $a_{m+1,j}-C(1+|\kappa|^2)\to\infty$. The $V'$ row of the eigenvalue equation gives $|\phi_j^{V'}|\le\|(\tilde H_j^{V'V'}-\tilde\varepsilon_j)^{-1}\|\,C(1+|\kappa|^2)\to0$. The $V$ row gives $(\tilde H_j^{VV}-\tilde\varepsilon_j)\phi_j^V\to0$, and $\tilde H_j^{VV}(\kappa)\to L(\kappa)$. Along a subsequence $\phi_j^V\to\phi$, a unit vector of $V$, $\tilde\varepsilon_j\to\varepsilon^*$, and $L(\kappa)\phi=\varepsilon^*\phi$. By the min max principle the lowest eigenvalue of $\tilde H_j(\kappa)$ is at most the lowest eigenvalue of its compression $\tilde H_j^{VV}(\kappa)$, which tends to that of $L(\kappa)$; so $\varepsilon^*$ is the lowest eigenvalue of $L(\kappa)$. If $m\ge2$, the second eigenvalue of $\tilde H_j(\kappa)$ is at most the second eigenvalue of the compression, and at least $\tilde\varepsilon_j+\varepsilon$; in the limit the second eigenvalue of $L(\kappa)$ is at least $\varepsilon^*+\varepsilon$. If $m=N$ then $V'=\{0\}$, $\tilde H_j(\kappa)\to L(\kappa)$ directly and the $V'$ step is empty. The case $m=1$ is excluded at the end of this step, using only $|\phi_j^{V'}|\to0$; the statement about the second eigenvalue is for $m\ge2$. So the lowest eigenvalue is simple, $\phi$ is unique up to phase, and the whole sequence of projectors converges to $|\phi\rangle\langle\phi|$, which is therefore $\Phi(\kappa)$. If $m=1$, $\Phi(\kappa)=|e_1\rangle\langle e_1|$ for all $\kappa$, which contradicts Step~2; so $m\ge2$.
+
+\emph{Step 4.} Proposition~\ref{appR:D1} applies to $L$ on $V$ with $U=\R^2$: $\Phi$ is constant. This contradicts Step~2. $\square$
+
+\emph{Omitted from the sources.} Theorem~C and Corollary~D2 of \texttt{proof\_nband.md} are superseded by Theorem~\ref{thm:R} and Corollary~\ref{cor:R3} (as \texttt{proof\_rigidity.md} states); Lemma~B and Corollary~D3 there are not used here; the numerical sections of both files are not part of any proof. Remarks of the sources that no proof here uses are also left out, among them the bounds $|B|^2\ge1/2$, $|A|^2\le2$ after Corollary~R3 of \texttt{proof\_rigidity.md} and the reading $T\ge2\lambda_0r^2/d^2$ of Theorem~A0 for bands in \texttt{proof\_nband.md}.

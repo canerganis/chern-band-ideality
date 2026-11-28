@@ -1,0 +1,322 @@
+Source: \texttt{proof\_unconditional.md}, Sections 1 to 5 and 5b, with the corrections of its review record (two readings) written into the argument; Lemma~A and Lemma~C2 of \texttt{proof\_general.md}, on which it depends, are included with proof (Lemmas~\ref{appU:limit} and~\ref{appU:C2}). To avoid clashes with the notation of the main text, the following symbols differ from the source: the area density is $\mathcal J$ (source $J$); the cap parameters are $\omega_-,\omega_+,\omega_j$ (source $W,\bar W,W_j$); the point of the sphere used in Step~2 is $\mathbf p$ and regular values are $\mathbf q$ (source $p$, $q$); fixed unit vectors in the descent are $u,u^i,u'$ (source $e_1,e^i,e'$); the finite exceptional set is $Z_g$ (source $F$); the total degree of the third component of the blow-up limit in Step~3 is $D_G$ (source $D$); the disc around the bubble is $O$ (source $D'$); in the sign lemma the disc is $B$ (source $W$); in the structure lemma the holomorphic map is $\phi$ (source $\varphi$); irreducible factors are written $\varpi$. In this appendix $\mu\in\C\setminus\{0\}$ and $\kappa\in\R^2\cong\C$ denote the bubble parameter and the blow-up variable, not the parameters of Section~\ref{sec:three}. Throughout, $\hat z=(0,0,1)$.
+
+\subsection{Conventions and cited facts}
+
+\paragraph{(S1) Sequence.} $h_j:\Tor\to\R^3\setminus\{0\}$ are real trigonometric polynomials of range $d$ (harmonics $|R_x|,|R_y|\le d$), $n_j=h_j/|h_j|$, $|\deg n_j|=1$, $T_j=(1/8\pi)\int_{\Tor}|\nabla n_j|^2-1$, $E_j=\frac12\int_{\Tor}|\nabla n_j|^2=4\pi(1+T_j)$, $r_j=\min|h_j|/\max|h_j|$. Since $T_j$ and $r_j$ do not change under $h_j\mapsto ch_j$, $c>0$, we scale so that $\max|h_j|=1$; then $r_j=\min|h_j|$. The coefficients of $h_j$ are then bounded, so every subsequence has a further subsequence converging in every $C^k$ norm. All statements below are along subsequences, and only finitely many further subsequences are taken in each argument. Sections~\ref{appU:sec:lemmas} and~\ref{appU:sec:bubble} and Steps~1 to~3 of the proof of Proposition~\ref{appU:precise} use only $T_j\to0$ and $r_j\to0$.
+
+\paragraph{(S2) Densities.} For a smooth map $n$ to $S^2$ with stereographic coordinate $w=(n_1+in_2)/(1+n_3)$ and $z=k_x+ik_y$,
+\[
+\tfrac12|\nabla n|^2=\mathcal J+4\pi e,\qquad \mathcal J=\frac{4(|\dzb w|^2-|\dz w|^2)}{(1+|w|^2)^2},\qquad e=\frac2\pi\,\frac{|\dz w|^2}{(1+|w|^2)^2}.
+\]
+$\mathcal J$ is the pulled back area density, with the orientation in which antiholomorphic $w$ counts positively, and $\int_{\Tor}\mathcal J=\pm4\pi\deg n$. Replace $h_j(k_x,k_y)$ by $h_j(k_x,-k_y)$ for those $j$ where the sign is negative; this changes neither $T_j$, $r_j$ nor the range. Then for all $j$
+\[
+\int_{\Tor}\mathcal J_j=4\pi,\qquad T_j=\int_{\Tor}e_j\,d^2k,\qquad e_j\ge0,
+\]
+which is \eqref{eq:O1}. Both $\mathcal J$ and $e$ are unchanged when $n$ is replaced by $Rn$ for a rotation $R$: rotations act on $w$ by the M\"obius maps $(\alpha w+\beta)/(-\bar\beta w+\bar\alpha)$, $|\alpha|^2+|\beta|^2=1$, which are holomorphic isometries of the metric $4|dw|^2/(1+|w|^2)^2$. The inversion $v=1/w$ is the coordinate of a rotated frame, so the same formulas hold with $v$ in place of $w$, and they define $\mathcal J$ and $e$ smoothly where $n=-\hat z$. Consequences used below:
+\begin{enumerate}[label=\arabic*.]
+\item For a regular value $\mathbf q$ of $n_j$, the number of preimages counted with the sign of $\mathcal J_j$ is $+1$.
+\item A map with $e=0$ has $\mathcal J=\frac12|\nabla n|^2\ge0$, and its coordinate is antiholomorphic in $z$.
+\item $\mathcal J\,d^2k$ and $e\,d^2k$ are invariant under $k\mapsto c+\lambda k$, $\lambda>0$.
+\end{enumerate}
+If the reflection was applied, the bubble profile found below is, in the original coordinates, the conjugate one; $T$, $r$, $d$ and the property $\Hess f(k_0)=a\,I$ of the limit profile are unchanged by it.
+
+\paragraph{(S3) Limit.} By Lemma~\ref{appU:limit} below, if $T_j\to0$ and $r_j\to0$, a subsequence of $h_j$ converges in every $C^k$ norm to $h_\infty=f\,e_\infty$ with a unit vector $e_\infty$ and a real trigonometric polynomial $f$ of range at most $d$, $f\ge0$, $\max f=1$, $\min f=0$. In particular $n_j\to e_\infty$ at every point with $f>0$, hence almost everywhere.
+
+\paragraph{(S4) Blow-up.} For points $c_j\in\R^2$ and scales $\lambda_j\in(0,1]$ put
+\[
+M_j=\sup_{|\kappa|\le1}|h_j(c_j+\lambda_j\kappa)|,\qquad g_j(\kappa)=\frac{h_j(c_j+\lambda_j\kappa)}{M_j},\qquad \hat n_j(\kappa)=n_j(c_j+\lambda_j\kappa)=\frac{g_j(\kappa)}{|g_j(\kappa)|}.
+\]
+If $g_j\to G$ in $C^\infty$ on compact sets, $G$ is called the blow-up limit at $(c_j,\lambda_j)$. A blow-up of a blow-up is a blow-up: $g_j(\kappa_j+\tau_j\xi)/\sup_{|\xi|\le1}|g_j(\kappa_j+\tau_j\cdot)|$ is the function $g_j$ of the pair $(c_j+\lambda_j\kappa_j,\lambda_j\tau_j)$.
+
+\paragraph{(S5) Belavin Polyakov map.} For $\mu\in\C\setminus\{0\}$, $B_\mu(\kappa)=(2\mu\kappa,|\mu\kappa|^2-1)$, $N_\mu=B_\mu/|B_\mu|$, $|B_\mu|=1+|\mu\kappa|^2$. Its coordinate is $w=1/(\bar\mu\bar\kappa)$, $N_\mu(0)=-\hat z$, $N_\mu(\infty)=\hat z$, and $N_\mu$ is a diffeomorphism of $\R^2$ onto $S^2\setminus\{\hat z\}$.
+
+\paragraph{Cited facts.}
+\begin{enumerate}[label=(C\arabic*)]
+\item Two polynomials in $\R[x,y]$ without common factor have finitely many common zeros in $\R^2$ (for example Fulton, \emph{Algebraic Curves}, Section~1.6).
+\item A holomorphic map from a punctured disc to the Riemann sphere with finite spherical area (counted with multiplicity) extends holomorphically over the puncture. (Otherwise the puncture is an essential singularity, and by the great Picard theorem all values with at most two exceptions are taken infinitely often, so the area is infinite.)
+\item Bernstein: a real trigonometric polynomial $g$ of degree at most $d$ in one variable satisfies $\max|g'|\le d\max|g|$.
+\item Sard's theorem; the area formula $\int_X\det Dv\,d^2k=\int\deg(v,X,y)\,dy$ for a smooth map $v$ of a compact surface $X$ with boundary into $\R^2$; Stokes' theorem.
+\item The ring of convergent real power series in two variables is a unique factorisation domain, and two such germs without common factor have, near the base point, no common zero other than possibly the base point itself.
+\end{enumerate}
+We use $d(g\,d\bar z)=\dz g\,dz\wedge d\bar z=-2i\,\dz g\,dx\wedge dy$ and $d(g\,dz)=\dzb g\,d\bar z\wedge dz=2i\,\dzb g\,dx\wedge dy$.
+
+\subsection{The limit, the sign lemma and the form of blow-up limits}\label{appU:sec:lemmas}
+
+\begin{lemma}[sign]\label{appU:sign}
+Let $B\subset\R^2$ be an open disc, $s:\bar B\to\R$ and $g:\bar B\to\R^3$ continuous, $g\ne0$ on $\bar B$, the angle between $g/|g|$ and a fixed unit vector $N_0$ less than $0.1$ on $\bar B$, and $\{s=0\}$ of measure zero. Let $\hat n_j:B\to S^2$ be smooth with $\sup_j\int_B|\nabla\hat n_j|^2<\infty$ and $\hat n_j\to\operatorname{sign}(s)\,g/|g|$ uniformly on $\{|s|\ge\eta\}$ for every $\eta>0$. Then $s$ does not take both signs in $B$.
+\end{lemma}
+
+\begin{proof}
+Suppose $s>0$ on a closed disc $\bar B(a,\varrho)\subset B$ and $s<0$ on a closed disc $\bar B(b,\varrho)\subset B$ (if $s$ takes both signs, such discs exist by continuity). Let $v=b-a$, $\Sigma$ the diameter of $B(a,\varrho)$ perpendicular to $v$, and $\gamma_x(t)=x+tv$, $t\in[0,1]$, for $x\in\Sigma$; these segments lie in $B$ and end in $B(b,\varrho)$. For $\eta$ below the minimum of $|s|$ on the two closed discs, which is positive, let $Z_\eta=\{k\in B:|s(k)|<\eta\}$. For $j\ge j(\eta)$ the angle between $\hat n_j$ and $\operatorname{sign}(s)N_0$ is below $0.2$ on $B\setminus Z_\eta$. Fix $x\in\Sigma$, let $t_2=\inf\{t:s(\gamma_x(t))\le-\eta\}$ and $t_1=\sup\{t<t_2:s(\gamma_x(t))\ge\eta\}$. On $(t_1,t_2)$, $|s|<\eta$, and $\hat n_j$ turns by at least $\pi-0.4$ between $\gamma_x(t_1)$ and $\gamma_x(t_2)$. Let $\ell_x$ be the length of this piece of the segment. Cauchy Schwarz in the arclength parameter $\sigma$ gives $\int|\partial_\sigma\hat n_j|^2\,d\sigma\ge(\pi-0.4)^2/\ell_x$ along the piece. The pieces for different $x$ are disjoint and lie in $Z_\eta$. Integrating over $x\in\Sigma$ (Fubini in the orthonormal coordinates $(x,\sigma)$), with $\int_\Sigma dx/\ell_x\ge(2\varrho)^2/\int_\Sigma\ell_x\,dx$ and $\int_\Sigma\ell_x\,dx\le|Z_\eta|$,
+\[
+\int_B|\nabla\hat n_j|^2\,d^2k\ \ge\ \frac{4\varrho^2(\pi-0.4)^2}{|Z_\eta|}\qquad(j\ge j(\eta)).
+\]
+As $\eta\to0$, $|Z_\eta|\to|\{s=0\}|=0$. This contradicts the energy bound.
+\end{proof}
+
+\begin{lemma}[the limit]\label{appU:limit}
+Let $h_j$ be as in (S1) with $T_j\to0$, $r_j\to0$ and $h_j\to h_\infty$ in every $C^k$ norm. Then there are a unit vector $e_\infty$ and a real trigonometric polynomial $f$ of range at most $d$ with $f\ge0$, $\max f=1$, $\min f=0$, such that $h_\infty=f\,e_\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $Z=\{h_\infty=0\}$. $h_\infty$ is real analytic and not identically zero ($\max|h_\infty|=1$), so $Z$ is closed and has measure zero. Let $U=\Tor\setminus Z$ and $n_\infty=h_\infty/|h_\infty|$ on $U$.
+
+\emph{A1.} On compact subsets of $U$, $h_j\to h_\infty$ in $C^1$ and $|h_\infty|$ is bounded below, so $n_j\to n_\infty$ in $C^1$ and $e(n_j)\to e(n_\infty)$ uniformly, where $e(n_\infty)$ is the excess density of $n_\infty$. By Fatou, $\int_Ue(n_\infty)\le\liminf T_j=0$ and $\frac12\int_U|\nabla n_\infty|^2\le\liminf E_j=4\pi$. So in any stereographic chart the coordinate of $n_\infty$ is antiholomorphic in $z$.
+
+\emph{A2, local factorisation.} By (C5), near every point $k_1$ of $\Tor$ one can write $h_\infty=s\,g$ with $s$ a real analytic scalar (the greatest common divisor of the three component germs) and $g=(g_1,g_2,g_3)$ a real analytic vector whose components have no common factor. The only possible zero of $g$ near $k_1$ is $k_1$ itself. Indeed, pick a component $g_a\not\equiv0$. For each irreducible factor $\varpi$ of $g_a$ the set of $t\in\R^3$ with $\varpi\mid\sum_it_ig_i$ is a linear subspace, and it is proper, since otherwise $\varpi$ divides all three components. For $t$ outside these finitely many subspaces, $g_a$ and $\sum_it_ig_i$ have no common factor, so by (C5) their common zeros near $k_1$ are isolated, and the zeros of $g$ are among them. Let $Z_g$ be the set of points $k_1$ for which $g(k_1)=0$ in such a factorisation. Every $k_1$ has a neighbourhood containing no other point of $Z_g$, so $Z_g$ is finite. Note $Z_g\subset Z$.
+
+\emph{A3.} $s$ does not change sign near a point of $Z\setminus Z_g$. Let $k_1\in Z\setminus Z_g$ and let $B$ be a disc around $k_1$ on which $h_\infty=s\,g$, $g\ne0$ on $\bar B$, and the angle between $g/|g|$ and $N_0=g(k_1)/|g(k_1)|$ is less than $0.1$. $\{s=0\}\subset Z$ has measure zero. On $\{|s|\ge\eta\}\cap\bar B$, $|h_\infty|\ge\eta\min_{\bar B}|g|>0$, so $n_j\to n_\infty=\operatorname{sign}(s)\,g/|g|$ uniformly there. $\int|\nabla n_j|^2=2E_j$ is bounded. By Lemma~\ref{appU:sign}, $s$ does not take both signs in $B$.
+
+\emph{A4.} By A3 we may take $s\ge0$ on each such $B$ (replace $(s,g)$ by $(-s,-g)$). Then $n_\infty=g/|g|$ on $B\setminus Z$, and $g/|g|$ is real analytic on $B$. So $n_\infty$ extends to a real analytic map $\tilde n:\Tor\setminus Z_g\to S^2$. Its excess density vanishes on the dense set $U$, hence everywhere, and its energy is at most $4\pi$ because $Z$ has measure zero.
+
+\emph{A5, removable singularities.} By (C2), applied to the conjugate of a stereographic coordinate of $\tilde n$ near each point of $Z_g$, $\tilde n$ extends to an antiholomorphic map $\Tor\to S^2$.
+
+\emph{A6.} Such a map has $E=4\pi|\deg|\le4\pi$. Degree $\pm1$ would give a biholomorphism between a torus and a sphere, which does not exist. So the degree is $0$, $E=0$ and $\tilde n$ is a constant $e_\infty$. Then $h_\infty=|h_\infty|\,e_\infty$ on $U$, hence on $\Tor$, and $f=h_\infty\cdot e_\infty=|h_\infty|\ge0$ is a trigonometric polynomial of range at most $d$ with $\max f=1$ and $\min f=\lim r_j=0$.
+\end{proof}
+
+\begin{lemma}\label{appU:C2}
+Let $G:\R^2\to\R^3$ be a real polynomial map, $G\not\equiv0$, and $\mu\ne0$, such that $G/|G|=N_\mu$ on the dense open set $\{G\ne0\}$. Then $G=S\,B_\mu$ with a real polynomial $S\ge0$, $S\not\equiv0$.
+\end{lemma}
+
+\begin{proof}
+$G=\tilde S\,B_\mu$ with $\tilde S=|G|/(1+|\mu\kappa|^2)\ge0$ continuous. Use real coordinates $x+iy=\mu\kappa$, a linear change of variables. Then $2\tilde Sx=G_1$, $2\tilde Sy=G_2$, $\tilde S(x^2+y^2-1)=G_3$, where $G_1+iG_2$ is the transverse part of $G$. So $2x\,G_3=(x^2+y^2-1)\,G_1$ as polynomials. $x$ is prime in $\R[x,y]$ and does not divide $x^2+y^2-1$, so $x$ divides $G_1$. Hence $\tilde S=G_1/(2x)$ is a polynomial $S$ (on $\{x\ne0\}$, and by continuity everywhere). $S\not\equiv0$ because $G\not\equiv0$.
+\end{proof}
+
+For a real analytic $G\not\equiv0$ and a point $\kappa_0$ let $\operatorname{ord}_{\kappa_0}G$ be the smallest $m$ such that some derivative $\partial^\alpha G(\kappa_0)$ with $|\alpha|=m$ is nonzero, and $G_{(m)}(\xi)=\sum_{|\alpha|=m}\partial^\alpha G(\kappa_0)\,\xi^\alpha/\alpha!$ the Taylor form of that order.
+
+\begin{lemma}[blow-up limits are polynomials]\label{appU:taylor}
+Let $g_j:\R^2\to\R^3$ be smooth, $g_j\to G$ in $C^\infty$ on compact sets, $\kappa_j\to\kappa_0$, $\tau_j\to0$, $\tau_j>0$, and $m=\operatorname{ord}_{\kappa_0}G<\infty$. Put $P_j(\xi)=g_j(\kappa_j+\tau_j\xi)$ and $M'_j=\sup_{|\xi|\le1}|P_j(\xi)|$. Then:
+\begin{enumerate}[label=\arabic*.]
+\item $M'_j\ge c\,\tau_j^m$ for large $j$, with $c>0$.
+\item A subsequence of $P_j/M'_j$ converges in $C^\infty$ on compact sets to a polynomial map $G':\R^2\to\R^3$ of total degree at most $m$ with $\sup_{|\xi|\le1}|G'|=1$.
+\item Along that subsequence $c'=\lim\tau_j^m/M'_j$ exists in $[0,\infty)$, and the homogeneous part of $G'$ of degree $m$ equals $c'\,G_{(m)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Taylor's formula at $\kappa_j$: $P_j=\Pi_j+R_j$ with $\Pi_j(\xi)=\sum_{|\alpha|\le m}a_{j,\alpha}\tau_j^{|\alpha|}\xi^\alpha$, $a_{j,\alpha}=\partial^\alpha g_j(\kappa_j)/\alpha!$. The derivatives of $g_j$ up to any fixed order are bounded on a fixed neighbourhood of $\kappa_0$ uniformly in $j$, so for every $\varrho$ and $k$ the $C^k$ norm of $R_j$ on $|\xi|\le\varrho$ is at most $C_{k,\varrho}\tau_j^{m+1}$. On the finite dimensional space of $\R^3$ valued polynomials of degree at most $m$ the sup norm on the unit disc and the largest coefficient norm are equivalent. Choose $\alpha^*$ with $|\alpha^*|=m$ and $\partial^{\alpha^*}G(\kappa_0)\ne0$. Then $a_{j,\alpha^*}\to\partial^{\alpha^*}G(\kappa_0)/\alpha^*!\ne0$, so $\sup_{|\xi|\le1}|\Pi_j|\ge c_1\tau_j^m$ and $M'_j\ge c_1\tau_j^m-C\tau_j^{m+1}$. This is item 1. Now $P_j/M'_j=\Pi_j/M'_j+O(\tau_j)$ in every $C^k$ on compact sets, and $\Pi_j/M'_j$ is bounded in the finite dimensional space (its sup on the unit disc is at most $1+O(\tau_j)$). A subsequence converges; the limit is a polynomial of degree at most $m$ with sup norm $1$ on the unit disc. Along this subsequence $\Pi_j/M'_j\to G'$, so every coefficient $a_{j,\alpha}\tau_j^m/M'_j$, $|\alpha|=m$, converges. For $\alpha=\alpha^*$ the vector $a_{j,\alpha^*}$ has a nonzero limit, so the scalar $\tau_j^m/M'_j$ converges to some $c'$, which lies in $[0,2/c_1]$ because $\tau_j^m/M'_j\le2/c_1$ for large $j$. Hence the coefficients of degree $m$ of $G'$ are $c'\,\partial^\alpha G(\kappa_0)/\alpha!$.
+\end{proof}
+
+Given a blow-up limit at $(c_j,\lambda_j)$ with $\lambda_j\to0$, pass to a subsequence along which $h_j\to h_\infty$ in every $C^k$ norm (S1) and, after replacing each $c_j$ by its representative in $[-\pi,\pi]^2$ (which changes neither $g_j$ nor its limit), $c_j\to k_0$. Then $\operatorname{ord}_{k_0}h_\infty<\infty$ because $\max|h_\infty|=1$, and Lemma~\ref{appU:taylor} with $g_j=h_j$, $G=h_\infty$, $\kappa_j=c_j$ and $\tau_j=\lambda_j$ shows that the blow-up limit is a polynomial map of degree at most $\operatorname{ord}_{k_0}h_\infty$, which is $\operatorname{ord}_{k_0}f$ under (S3).
+
+\begin{lemma}[structure]\label{appU:structure}
+Let $h_j$ be as in (S1) with $T_j\to0$, let $c_j\in\R^2$, $\lambda_j\to0$, and let $G$ be a blow-up limit at $(c_j,\lambda_j)$ (a polynomial map by Lemma~\ref{appU:taylor}, $G\not\equiv0$). Then exactly one of the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item $G=S\,u$ with a unit vector $u$ and a real polynomial $S\ge0$.
+\item There are a rotation $R$, a point $\kappa_1\in\R^2$, $\mu\ne0$ and a real polynomial $S\ge0$, $S\not\equiv0$, with $R\,G(\kappa_1+\kappa)=S(\kappa)\,B_\mu(\kappa)$ for all $\kappa$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step a, factorisation.} $\R[x,y]$ is a unique factorisation domain. Let $S_0$ be the greatest common divisor of the three components of $G$ and $G=S_0\,g$. The components of $g$ have no common factor. The set $Z_g=\{g=0\}$ is finite: if it were infinite, take a component $g_a\not\equiv0$; infinitely many points of $Z_g$ lie on the zero set of one irreducible factor $\varpi$ of $g_a$; by (C1) $\varpi$ divides every component of $g$, a contradiction.
+
+\emph{Step b, energy and excess.} Let $U=\{G\ne0\}$, open and of full measure. On a compact $K\subset U$, $g_j\to G$ in $C^1$ and $|G|$ is bounded below, so $\hat n_j\to G/|G|$ in $C^1(K)$. Since $\lambda_j\to0$, the map $\kappa\mapsto c_j+\lambda_j\kappa$ is injective modulo $2\pi$ on $K$ for large $j$, so by (S2) item 3 the energy of $\hat n_j$ on $K$ is at most $E_j$ and its excess $\int_K\hat e_j$ is at most $T_j$. Hence $G/|G|$ has excess density zero on $U$ and energy at most $4\pi$ on $U$. The same bound shows $\sup_j\int_K|\nabla\hat n_j|^2<\infty$ for every compact $K\subset\R^2$.
+
+\emph{Step c, sign of $S_0$.} Let $x\in\R^2\setminus Z_g$. If $S_0(x)\ne0$, $S_0$ has one sign near $x$. If $S_0(x)=0$, Lemma~\ref{appU:sign} applies on a small disc $B$ around $x$ (with $s=S_0$, $g=g$, $\hat n_j$ as above: on $\{|S_0|\ge\eta\}\cap\bar B$ we have $|G|\ge\eta\min|g|>0$, so the directions converge uniformly to $\operatorname{sign}(S_0)\,g/|g|$). So every point of $\R^2\setminus Z_g$ has a neighbourhood on which $S_0\ge0$ or $S_0\le0$. The two sets of such points are open, cover $\R^2\setminus Z_g$, and are disjoint because $S_0$ vanishes on no open set. $\R^2\setminus Z_g$ is connected. So $S_0$ has one sign; replacing $(S_0,g)$ by $(-S_0,-g)$ if necessary, $S_0\ge0$.
+
+\emph{Step d, the direction is antiholomorphic.} $N=g/|g|$ is real analytic on $\R^2\setminus Z_g$ and equals $G/|G|$ on $U$. By Step b and continuity it has excess density zero on $\R^2\setminus Z_g$ and energy at most $4\pi$. By (S2) item 2 the conjugate $\phi$ of its stereographic coordinate is a holomorphic map $\R^2\setminus Z_g\to\hat\C$ (use the coordinate $v$ where $N=-\hat z$), with spherical area $\int\mathcal J=\int\frac12|\nabla N|^2\le4\pi$.
+
+\emph{Step e, removable singularities.} By (C2), $\phi$ extends holomorphically over each point of $Z_g$ and over $\infty$. So $\phi$ is a rational function, and its area is $4\pi\deg\phi\le4\pi$. Hence $\deg\phi$ is $0$ or $1$.
+
+\emph{Step f.} If $\deg\phi=0$, $N$ is a constant $u$, $g=(g\cdot u)\,u$ with $g\cdot u=|g|>0$ off $Z_g$, and $G=S\,u$ with $S=S_0\,(g\cdot u)\ge0$. This is (i). If $\deg\phi=1$, $N$ extends to a diffeomorphism of $\R^2\cup\{\infty\}$ onto $S^2$. Let $u'=N(\infty)$ and $R$ a rotation with $Ru'=\hat z$. The coordinate of $RN$ is an antiholomorphic M\"obius function of $\kappa$ that vanishes at $\infty$, so it equals $a/(\bar\kappa-\bar\kappa_1)$ with $a\ne0$. With $\mu=1/\bar a$, $RN(\kappa_1+\kappa)=N_\mu(\kappa)$. Put $\tilde G(\kappa)=R\,G(\kappa_1+\kappa)$. On its nonzero set $\{\tilde G\ne0\}=\{\kappa:G(\kappa_1+\kappa)\ne0\}$ the direction of $\tilde G$ is $RN(\kappa_1+\kappa)=N_\mu(\kappa)$, so Lemma~\ref{appU:C2}, applied to $\tilde G$, gives $R\,G(\kappa_1+\kappa)=S\,B_\mu$ with a polynomial $S\ge0$. This is (ii). The two cases exclude each other.
+\end{proof}
+
+In case (i), $\hat n_j\to u$ locally uniformly on $\{S>0\}$, hence almost everywhere. In case (ii), $\hat n_j\to N=R^{-1}N_\mu(\cdot-\kappa_1)$ in $C^1$ on compact subsets of $\{S(\cdot-\kappa_1)>0\}$.
+
+\subsection{A bubble exists}\label{appU:sec:bubble}
+
+\begin{proposition}[descent]\label{appU:bubble}
+Let $h_j$ be as in (S1) with $T_j\to0$, $r_j\to0$ and $h_j\to f\,e_\infty$ as in (S3), and let $k^*_j\in[-\pi,\pi]^2$ be any points with $n_j(k^*_j)=u$ for a fixed unit vector $u\ne e_\infty$ (they exist because $n_j$ is onto; for example $u=-e_\infty$). Then there are a subsequence and scales $\lambda_j\to0$ such that the blow-up limit at $(k^*_j,\lambda_j)$ exists and is of type (ii) in Lemma~\ref{appU:structure}.
+\end{proposition}
+
+\begin{proof}
+A finite descent. Pass to a subsequence with $k^*_j\to k_0$.
+
+Stage $i\ge0$ consists of: a subsequence; scales $\lambda^i_j\in(0,1]$; the functions $g^i_j(\kappa)=h_j(k^*_j+\lambda^i_j\kappa)/M^i_j$ with $g^i_j\to G^i$ in $C^\infty$ on compact sets; and $G^i=S^i\,u^i$ with $S^i\ge0$ real analytic, $S^i\not\equiv0$, $u^i$ a unit vector, $u^i\ne u$. Write $\hat n^i_j=g^i_j/|g^i_j|$, so $\hat n^i_j(0)=u$ for all $j$ and $\hat n^i_j\to u^i$ almost everywhere.
+
+Stage $0$ is $\lambda^0_j=1$, $G^0(\kappa)=f(k_0+\kappa)\,e_\infty/M^0$ with $M^0=\sup_{|\kappa|\le1}f(k_0+\kappa)>0$, $u^0=e_\infty$. It has the required form by (S3).
+
+\emph{Property of every stage: $S^i(0)=0$.} Indeed $g^i_j(0)=(|h_j(k^*_j)|/M^i_j)\,u$ converges to $S^i(0)\,u^i$. If $S^i(0)>0$ this forces $u^i=u$. So $d_i=\operatorname{ord}_0G^i\ge1$, and $d_i$ is finite because $S^i\not\equiv0$.
+
+\emph{Step from stage $i$.} Let $a_i=|u-u^i|^2/4\in(0,1]$ and, for $\tau\in(0,1]$,
+\[
+\psi_j(\tau)=\frac{1}{\pi\tau^2}\int_{|\kappa|<\tau}|\hat n^i_j(\kappa)-u^i|^2\,d^2\kappa .
+\]
+$\psi_j$ is continuous on $(0,1]$ and $\psi_j(\tau)\to|u-u^i|^2=4a_i$ as $\tau\to0$. For every $\delta>0$, $\sup_{\delta\le\tau\le1}\psi_j(\tau)\le(1/(\pi\delta^2))\int_{|\kappa|<1}|\hat n^i_j-u^i|^2\to0$ by dominated convergence. So for large $j$ the number $\tau_j=\max\{\tau\in(0,1]:\psi_j(\tau)\ge a_i\}$ exists, $\psi_j(\tau_j)=a_i$, and $\tau_j\to0$.
+
+Apply Lemma~\ref{appU:taylor} with $g_j=g^i_j$, $G=G^i$, $\kappa_j=\kappa_0=0$, $m=d_i$. On a subsequence $g^i_j(\tau_j\xi)/M'_j\to G'$, a polynomial map of degree at most $d_i$ whose part of degree $d_i$ is $c'\,S^i_{(d_i)}(\xi)\,u^i$, where $S^i_{(d_i)}\not\equiv0$ is the Taylor form of $S^i$ at $0$. By (S4), $G'$ is the blow-up limit at $(k^*_j,\lambda^i_j\tau_j)$, and $\lambda^i_j\tau_j\to0$. By Lemma~\ref{appU:structure}, $G'$ is of type (i) or (ii).
+
+If $G'$ is of type (ii), stop: the proposition holds with $\lambda_j=\lambda^i_j\tau_j$.
+
+If $G'$ is of type (i), $G'=S'\,u'$ with $S'\ge0$, and $\hat n^i_j(\tau_j\xi)\to u'$ for almost every $\xi$. Then
+\[
+a_i=\psi_j(\tau_j)=\frac1\pi\int_{|\xi|<1}|\hat n^i_j(\tau_j\xi)-u^i|^2\,d^2\xi\ \to\ |u'-u^i|^2 .
+\]
+So $|u'-u^i|^2=a_i$. Since $0<a_i\le1<4$, $u'\ne\pm u^i$. Since $|u-u^i|^2=4a_i\ne a_i$, $u'\ne u$. Every homogeneous part of $G'=S'u'$ is a scalar polynomial times $u'$. The part of degree $d_i$ is $c'\,S^i_{(d_i)}\,u^i$. As $u'\ne\pm u^i$ and $S^i_{(d_i)}\not\equiv0$, this forces $c'=0$. So $\deg G'\le d_i-1$. Now $(\lambda^i_j\tau_j,G',S',u')$ is stage $i+1$, and by the property above $1\le d_{i+1}=\operatorname{ord}_0G'\le\deg G'\le d_i-1$.
+
+\emph{Termination.} The integers $d_0>d_1>\dots$ are all at least $1$ and $d_0=\operatorname{ord}_{k_0}f<\infty$. So the descent cannot continue for more than $d_0$ steps. A step can end only in a new stage or in type (ii). Hence type (ii) occurs after at most $d_0$ steps.
+\end{proof}
+
+The only place where $T_j\to0$ enters the descent is Lemma~\ref{appU:structure}. The rest is a statement about directions of polynomial maps: if the direction at the centre differs from the direction of the limit, then at the critical scale either a bubble appears or the next constant direction limit has strictly lower degree, and a polynomial of bounded degree cannot lose degree through infinitely many scales.
+
+\subsection{Degree zero pieces and the precise form of Theorem~\ref{thm:U}}
+
+\begin{lemma}[degree zero pieces]\label{appU:degzero}
+Let $n:\Tor\to S^2$ be smooth with the orientation of (S2), $\mathbf p\in S^2$, $\omega>0$, $R_1$ a rotation with $R_1\mathbf p=-\hat z$, $w'$ the stereographic coordinate of $R_1n$ and $v=1/w'$. Let $X\subset\Tor$ be a compact surface with smooth boundary such that $|w'|\ge\omega$ on $X$, $|w'|=\omega$ on $\partial X$, and such that for almost every $\mathbf q$ in the cap $\{|w'|>\omega\}$ the preimages of $\mathbf q$ in $X$, counted with the sign of $\mathcal J$, add up to $0$. Then
+\[
+\Bigl|\oint_{\partial X}w'\,d\bar z\Bigr|\ \le\ 2\omega^2\,|X|^{1/2}\,(\pi/2)^{1/2}\,(1+\omega^{-2})\,\Bigl(\int_Xe\,d^2k\Bigr)^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+$v$ is smooth on $X$, $|v|\le1/\omega$, and on $\partial X$, $w'=1/v=\omega^2\bar v$. So $\oint_{\partial X}w'\,d\bar z=\omega^2\,\overline{\oint_{\partial X}v\,dz}$. By Stokes, $\oint_{\partial X}v\,dz=\int_X\dzb v\,d\bar z\wedge dz=2i\int_X\dzb v\,d^2k$. By Cauchy Schwarz, $|\int_X\dzb v|\le|X|^{1/2}(\int_X|\dzb v|^2)^{1/2}$. Now $\det Dv=|\dz v|^2-|\dzb v|^2=-(1+|v|^2)^2\mathcal J/4$. By the area formula (C4), $\int_X\det Dv\,d^2k=\int_{|y|<1/\omega}\deg(v,X,y)\,dy$, and $\deg(v,X,y)$ is minus the signed count of preimages, which is $0$. So $\int_X|\dzb v|^2=\int_X|\dz v|^2$. Finally $|\dz v|^2=(\pi/2)(1+|v|^2)^2e\le(\pi/2)(1+\omega^{-2})^2e$ on $X$.
+\end{proof}
+
+A \emph{bubble datum} along a subsequence consists of points $c_j\to k_0$, scales $\lambda_j\to0$, a rotation $R$ and $\mu\ne0$ such that the blow-up limit of $R\,h_j$ at $(c_j,\lambda_j)$ is $S\,B_\mu$ with a real polynomial $S\ge0$, $S\not\equiv0$.
+
+\begin{proposition}[precise form of Theorem~\ref{thm:U}]\label{appU:precise}
+Let $h_j$ be as in (S1) with $r_j\to0$. Then $\liminf_jT_j/r_j\ge2/(\pi d^2)$. More precisely, along any subsequence with $T_j\to0$ and $h_j\to f\,e_\infty$ as in (S3):
+\begin{enumerate}[label=\arabic*.,start=0]
+\item On a further subsequence there is a bubble datum.
+\end{enumerate}
+For every bubble datum along a subsequence:
+\begin{enumerate}[label=\arabic*.]
+\item If $S$ is not constant, or if $R\,e_\infty\ne\hat z$, then $T_j/r_j\to\infty$ along it.
+\item If $S$ is constant and $R\,e_\infty=\hat z$, then $f(k_0)=0$, $\Hess f(k_0)=a\,I$ with $a\ge0$, and $\liminf T_j/r_j\ge1/(\pi a)\ge2/(\pi d^2)$ along it, with the value $\infty$ if $a=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1, the bubble.} By Proposition~\ref{appU:bubble} and Lemma~\ref{appU:structure} there are a subsequence, points $k^*_j$, scales $\lambda_j\to0$, a rotation $R$, $\kappa_1$ and $\mu$ with $R\,G(\kappa_1+\kappa)=S(\kappa)B_\mu(\kappa)$, $G$ the blow-up limit at $(k^*_j,\lambda_j)$. Replace $h_j$ by $R\,h_j$ ($T_j$, $r_j$, $\max|h_j|$ are unchanged; the background direction becomes $R\,e_\infty$, again written $e_\infty$) and put $c_j=k^*_j+\lambda_j\kappa_1$. After renormalising by the constant $\sup_{|\kappa|\le1}|G(\kappa_1+\kappa)|>0$, the blow-up limit at $(c_j,\lambda_j)$ is $G=S\,B_\mu$ with a polynomial $S\ge0$, $S\not\equiv0$. So
+\[
+\hat n_j(\kappa)=n_j(c_j+\lambda_j\kappa)\to N_\mu(\kappa)\quad\text{in }C^1\text{ on compact subsets of }\{S>0\},
+\]
+and $N_\mu(\infty)=\hat z$. The background direction $e_\infty$ may or may not equal $\hat z$. Let $k_0=\lim c_j$. This is item 0. Steps 2 to 4 use nothing about $(c_j,\lambda_j)$ except that it is a bubble datum in this normal form, so they hold for every bubble datum.
+
+\emph{Step 2, lower bound for $T$.} Choose $\mathbf p\in S^2$ and then $\varepsilon>0$ such that
+\begin{enumerate}[label=(p\arabic*)]
+\item $\mathbf p\ne e_\infty$ and $\mathbf p\ne\hat z$;
+\item $\kappa_{\mathbf p}=N_\mu^{-1}(\mathbf p)$ satisfies $S(\kappa_{\mathbf p})>0$;
+\item the closed cap $\bar V$ of angular radius $\varepsilon$ around $\mathbf p$ contains neither $e_\infty$ nor $\hat z$, and $N_\mu^{-1}(\bar V)$ is contained in an open disc $O$ with $\bar O\subset\{S>0\}$.
+\end{enumerate}
+The admissible $\mathbf p$ are dense in $S^2$, because $N_\mu$ maps the zero set of $S$, a proper algebraic subset of $\R^2$, to a set of measure zero. Let $R_1$ be a rotation with $R_1\mathbf p=-\hat z$, $w'_j$ the stereographic coordinate of $R_1n_j$, and for $\varepsilon'\in[\varepsilon/2,\varepsilon]$ let $\bar V_{\varepsilon'}$ be the closed cap of radius $\varepsilon'$ around $\mathbf p$. Then $n_j\in\bar V_{\varepsilon'}$ exactly where $|w'_j|\ge\cot(\varepsilon'/2)$. By Sard (C4) choose $\varepsilon_j\in[\varepsilon/2,\varepsilon]$ such that $\cos\varepsilon_j$ is a regular value of the function $n_j\cdot\mathbf p$ on $\Tor$. Put $\omega_j=\cot(\varepsilon_j/2)\in[\omega_-,\omega_+]$, $\omega_-=\cot(\varepsilon/2)$, $\omega_+=\cot(\varepsilon/4)$, and $Y_j=n_j^{-1}(\bar V_{\varepsilon_j})$, a compact surface with smooth boundary $\{|w'_j|=\omega_j\}$.
+
+On $\bar O$, $\hat n_j\to N_\mu$ in $C^1$, $N_\mu$ is an embedding, and $N_\mu(\partial O)$ has positive distance from $\bar V$. So for large $j$: $\hat n_j(\partial O)$ does not meet $\bar V$; $\hat n_j$ restricted to $\bar O$ is an embedding; and every $\mathbf q\in\bar V$ has exactly one preimage in $O$, with $\mathcal J>0$ there ($N_\mu$ has zero excess, so $\mathcal J=\frac12|\nabla N_\mu|^2>0$). Split
+\[
+Y_j=Y^b_j\cup X_j,\qquad Y^b_j=Y_j\cap(c_j+\lambda_jO),\qquad X_j=Y_j\setminus(c_j+\lambda_j\bar O).
+\]
+Both are compact surfaces with smooth boundary, at positive distance from the circle $c_j+\lambda_j\partial O$. By (S2) item 1 every regular value $\mathbf q$ of $n_j$ in the open cap has signed preimage count $+1$ on $\Tor$, and its preimages lie in $Y_j$. One of them, with sign $+$, lies in $Y^b_j$. So the signed count in $X_j$ is $0$, and Lemma~\ref{appU:degzero} applies to $X_j$ with $\omega=\omega_j$:
+\[
+\Bigl|\oint_{\partial X_j}w'_j\,d\bar z\Bigr|\ \le\ C_\varepsilon\,|X_j|^{1/2}\,T_j^{1/2},\qquad C_\varepsilon=2\omega_+^2(\pi/2)^{1/2}(1+\omega_-^{-2}).
+\]
+Moreover $|X_j|\le|\{k:n_j(k)\in\bar V\}|\to0$, because $n_j\to e_\infty$ almost everywhere and $e_\infty\notin\bar V$.
+
+Let $\Omega_j=\Tor\setminus((c_j+\lambda_j\bar O)\cup X_j)$. On $\Omega_j$, $|w'_j|<\omega_j\le\omega_+$; in particular all poles of $w'_j$ lie in the removed sets and $w'_j$ is smooth on the closure of $\Omega_j$. The boundary of $\Omega_j$ is the circle $c_j+\lambda_j\partial O$ together with $\partial X_j$. Since $d(w'\,d\bar z)=-2i\,\dz w'\,dx\wedge dy$,
+\[
+\Bigl|\int_{\Omega_j}\dz w'_j\,d^2k\Bigr|\ \ge\ \frac12\Bigl|\oint_{c_j+\lambda_j\partial O}w'_j\,d\bar z\Bigr|-\frac12\Bigl|\oint_{\partial X_j}w'_j\,d\bar z\Bigr| .
+\]
+
+\emph{The circle term.} $\oint_{c_j+\lambda_j\partial O}w'_j\,d\bar z=\lambda_j\oint_{\partial O}w'_j(c_j+\lambda_j\kappa)\,d\bar\kappa$, and $w'_j(c_j+\lambda_j\cdot)$ converges uniformly on $\partial O$ to the coordinate $w'_N$ of $R_1N_\mu$. With $w=1/(\bar\mu\bar\kappa)$ and $R_1$ acting as $w'=(\alpha w+\beta)/(-\bar\beta w+\bar\alpha)$, $|\alpha|^2+|\beta|^2=1$,
+\[
+w'_N=\frac\beta{\bar\alpha}+\frac{1}{\bar\alpha^2\bar\mu(\bar\kappa-\bar\kappa_{\mathbf p})},\qquad\bar\kappa_{\mathbf p}=\frac{\bar\beta}{\bar\alpha\bar\mu}
+\]
+(check: $(\alpha+\beta\bar\mu\bar\kappa)/(\bar\alpha\bar\mu\bar\kappa-\bar\beta)-\beta/\bar\alpha=(|\alpha|^2+|\beta|^2)/(\bar\alpha(\bar\alpha\bar\mu\bar\kappa-\bar\beta))$). $\kappa_{\mathbf p}$ is the point of (p2); it lies in $O$, and $\alpha\ne0$ because $\mathbf p\ne\hat z$. So $\oint_{\partial O}w'_N\,d\bar\kappa=-2\pi i/(\bar\alpha^2\bar\mu)$. Further, $\beta/\bar\alpha$ is the coordinate of $R_1\hat z$, whence $1/|\alpha|^2=1+|\beta/\bar\alpha|^2=2/(1-\mathbf p\cdot\hat z)$ (for a unit vector $y$ with coordinate $w_y$, $1+|w_y|^2=2/(1+y_3)$, and $(R_1\hat z)_3=-\mathbf p\cdot\hat z$). Therefore
+\[
+\frac12\Bigl|\oint_{c_j+\lambda_j\partial O}w'_j\,d\bar z\Bigr|=\frac{\pi\lambda_j}{|\mu|}\cdot\frac{2}{1-\mathbf p\cdot\hat z}\,(1+o(1)).
+\]
+
+\emph{The weight.} On $\Omega_j$, $(1+|w'_j|^2)^2\le(1+\omega_+^2)^2$. Almost everywhere $R_1n_j\to R_1e_\infty$, whose coordinate $c_\infty$ is finite ($\mathbf p\ne e_\infty$), with $1+|c_\infty|^2=2/(1-\mathbf p\cdot e_\infty)$. The indicator of $\Omega_j$ converges to $1$ at every point $k\ne k_0$ with $f(k)>0$, hence almost everywhere: such a $k$ lies outside the shrinking disc $c_j+\lambda_j\bar O$ for large $j$, and $n_j(k)\to e_\infty\notin\bar V$, so $k\notin X_j$ for large $j$. By dominated convergence, with the bound $(1+\omega_+^2)^2$,
+\[
+I_j=\int_{\Omega_j}(1+|w'_j|^2)^2\,d^2k\ \to\ 4\pi^2\Bigl(\frac{2}{1-\mathbf p\cdot e_\infty}\Bigr)^2 .
+\]
+
+\emph{Cauchy Schwarz.} By (S2), $e_j=(2/\pi)|\dz w'_j|^2/(1+|w'_j|^2)^2$, so $|\int_{\Omega_j}\dz w'_j|\le(\pi/2)^{1/2}\,T_j^{1/2}\,I_j^{1/2}$. Combining,
+\[
+T_j^{1/2}\Bigl[(\pi/2)^{1/2}I_j^{1/2}+\tfrac12C_\varepsilon|X_j|^{1/2}\Bigr]\ \ge\ \frac{\pi\lambda_j}{|\mu|}\cdot\frac{2}{1-\mathbf p\cdot\hat z}\,(1+o(1)),
+\]
+and the bracket equals $(\pi/2)^{1/2}\cdot2\pi\cdot2/(1-\mathbf p\cdot e_\infty)+o(1)$. Squaring:
+\begin{equation}\label{appU:eq:T}
+T_j\ \ge\ \frac{\lambda_j^2}{2\pi|\mu|^2}\,A(\mathbf p)^2\,(1-o(1)),\qquad A(\mathbf p)=\frac{1-\mathbf p\cdot e_\infty}{1-\mathbf p\cdot\hat z}.
+\end{equation}
+This holds for every admissible $\mathbf p$. If $e_\infty=\hat z$ then $A(\mathbf p)=1$. If $e_\infty\ne\hat z$, let $\mathbf p$ tend to $\hat z$ through admissible points: $A(\mathbf p)\to\infty$, so $T_j/\lambda_j^2\to\infty$. (Each fixed admissible $\mathbf p$ gives a valid inequality in the limit $j\to\infty$; the supremum over $\mathbf p$ is taken afterwards.)
+
+\emph{Step 3, upper bound for $r$.} Let $\varphi_j=h_j\cdot\hat z$, the third component in the present frame. It is a real trigonometric polynomial of range at most $d$, $|\varphi_j|\le1$, and $\varphi_j\to f\,(e_\infty\cdot\hat z)$ uniformly, so $\max\varphi_j-\min\varphi_j\to|e_\infty\cdot\hat z|\le1$. From $\varphi_j(c_j+\lambda_j\kappa)=M_j\,g_{j,3}(\kappa)$ and $g_j\to G$ in $C^\infty$,
+\begin{equation}\label{appU:eq:Taylor}
+\lambda_j^{|\alpha|}\,\partial^\alpha\varphi_j(c_j)=M_j\,\bigl(\partial^\alpha G_3(0)+o(1)\bigr)\quad\text{for every multi-index }\alpha,\qquad G_3=S\,(|\mu|^2|\kappa|^2-1).
+\end{equation}
+Also $r_j=\min|h_j|\le|h_j(c_j)|=M_j|g_j(0)|\le M_j$, and $|g_j(0)|\to|G(0)|=S(0)$.
+
+\emph{Case $S=S_0$ constant, $S_0>0$.} Then $\partial^2G_3/\partial\kappa_x^2=2S_0|\mu|^2$. Bernstein (C3) applied twice to $t\mapsto\varphi_j(c_j+(t,0))$ minus the midpoint of its range gives $\partial_x^2\varphi_j\le(d^2/2)(\max\varphi_j-\min\varphi_j)$. With \eqref{appU:eq:Taylor}: $2M_jS_0|\mu|^2(1+o(1))\le\lambda_j^2(d^2/2)(|e_\infty\cdot\hat z|+o(1))$. Hence
+\begin{equation}\label{appU:eq:r}
+r_j\ \le\ M_j(S_0+o(1))\ \le\ \frac{d^2\lambda_j^2}{4|\mu|^2}\,\bigl(|e_\infty\cdot\hat z|+o(1)\bigr).
+\end{equation}
+
+\emph{Case $S$ not constant.} Then $G_3$ has total degree $D_G\ge3$. Choose $\alpha$ with $|\alpha|=D_G$ and $\partial^\alpha G_3$ a nonzero constant. By (C3) in each variable, $|\partial^\alpha\varphi_j|\le d^{D_G}$. With \eqref{appU:eq:Taylor}, $M_j=O(\lambda_j^{D_G})$, so $r_j\le M_j=o(\lambda_j^2)$.
+
+\emph{Step 4, conclusion.} If $S$ is not constant: $r_j=o(\lambda_j^2)$ and, by \eqref{appU:eq:T} with any fixed admissible $\mathbf p$, $T_j\ge c\,\lambda_j^2$ with $c>0$. So $T_j/r_j\to\infty$.
+
+If $S$ is constant and $e_\infty\ne\hat z$: $r_j=O(\lambda_j^2)$ by \eqref{appU:eq:r} and $T_j/\lambda_j^2\to\infty$ by Step 2. So $T_j/r_j\to\infty$.
+
+If $S$ is constant and $e_\infty=\hat z$: \eqref{appU:eq:T} with $A=1$ and \eqref{appU:eq:r} give
+\[
+\frac{T_j}{r_j}\ \ge\ \frac{1}{2\pi|\mu|^2}\cdot\frac{4|\mu|^2}{d^2}\,(1-o(1))=\frac{2}{\pi d^2}\,(1-o(1)).
+\]
+In this case \eqref{appU:eq:Taylor} for $|\alpha|\le2$ reads $\varphi_j(c_j)=-M_j(S_0+o(1))$ and $\lambda_j^2\Hess\varphi_j(c_j)=M_j(2S_0|\mu|^2I+o(1))$. Since $\varphi_j\to f$ in $C^2$, $f(k_0)=0$ ($M_j\to0$ by \eqref{appU:eq:r}) and $\Hess f(k_0)=a\,I$ with $a=\lim2S_0|\mu|^2M_j/\lambda_j^2\ge0$, the limit existing because the left side converges. Then $r_j\le M_j(S_0+o(1))=(\lambda_j^2/(2|\mu|^2))(a+o(1))$, and with \eqref{appU:eq:T}, $\liminf T_j/r_j\ge1/(\pi a)$, which is $\infty$ if $a=0$. The Bernstein step above is the statement $a\le d^2/2$.
+
+This proves items 1 and 2 (in the original frame, the conditions read $R\,e_\infty\ne\hat z$ and $R\,e_\infty=\hat z$). For the first statement let $L=\liminf T_j/r_j$. If $L=\infty$ there is nothing to prove. Otherwise pass to a subsequence along which $T_j/r_j\to L$. Then $T_j\le C\,r_j$, so $T_j\to0$ and $E_j\to4\pi$; by (S3) a further subsequence has $h_j\to f\,e_\infty$, and by item 0 a further subsequence carries a bubble datum. $T_j/r_j\to L$ along it as well, so the cases of item 1 and the case $a=0$ cannot occur, and item 2 gives $L\ge1/(\pi a)\ge2/(\pi d^2)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:U}}
+
+The first inequality of Theorem~\ref{thm:U} is the first statement of Proposition~\ref{appU:precise}. The remaining statements are the following three corollaries.
+
+\begin{corollary}\label{appU:U1}
+$\kappa^-_d=\liminf_{r\to0}T^*_d(r)/r\ge2/(\pi d^2)$ for every $d\ge1$, and the same holds when $T^*_d(r_0)$ is defined with the constraint $r_h\ge r_0$ instead of $r_h=r_0$.
+\end{corollary}
+
+\begin{proof}
+Take $r_i\to0$ realising the $\liminf$ and maps $h_i$ with gap ratio $r_i$ and $T(h_i)\le T^*_d(r_i)+r_i/i$. Proposition~\ref{appU:precise} applies to $h_i$. If $T^*_d(r_0)$ is defined with the constraint $r_h\ge r_0$, take near minimisers $h_i$ with $r_h(h_i)\ge r_i$. If $r_h(h_i)\to0$ along a subsequence, Proposition~\ref{appU:precise} gives $\liminf T(h_i)/r_h(h_i)\ge2/(\pi d^2)$, and $T(h_i)/r_i\ge T(h_i)/r_h(h_i)$. If $r_h(h_i)\ge c>0$, the normalised maps lie in a compact set of nonvanishing polynomial maps of degree $\pm1$, on which $T$ is continuous and positive ($T=0$ would give a degree one conformal map from the torus to the sphere), so $T(h_i)\ge c'>0$ and $T(h_i)/r_i\to\infty$.
+\end{proof}
+
+\begin{corollary}\label{appU:U2}
+Let $h_j$ be as in (S1) with $r_j\to0$. If $T_j/r_j$ stays bounded along a subsequence, then on a further subsequence: $h_j\to f\,e_\infty$ as in (S3); the limit $f$ has a zero $k_0$ with $\Hess f(k_0)=a\,I$, $a>0$; there are $c_j\to k_0$ and $\lambda_j\to0$ with $n_j(c_j+\lambda_j\kappa)\to N_\mu(\kappa)$ in $C^1$ on all compact subsets of $\R^2$ in the frame where $e_\infty=\hat z$ and in the orientation fixed in (S2) (in the original coordinates the profile is the conjugate one where the reflection was applied), with $a=\lim2|\mu|^2|h_j(c_j)|/\lambda_j^2$; and $\liminf T_j/r_j\ge1/(\pi a)$. Every bubble datum along such a subsequence is of this kind.
+\end{corollary}
+
+\begin{proof}
+$T_j\le C\,r_j\to0$, so (S3) applies on a subsequence. Then Proposition~\ref{appU:precise}, items 0 to 2: item 1 and the case $a=0$ of item 2 are excluded because $T_j/r_j$ is bounded. For constant $S$ the limit $S_0B_\mu$ has no zeros, so the convergence of directions is $C^1$ on all compact sets. The formula for $a$ follows from $|h_j(c_j)|=M_j|g_j(0)|=M_j(S_0+o(1))$ and $a=\lim2S_0|\mu|^2M_j/\lambda_j^2$.
+\end{proof}
+
+\begin{corollary}[degenerate zero sets]\label{appU:U3}
+Let $h_j$ be as in (S1) with $r_j\to0$ and $h_j\to f\,e_\infty$, with $f$ and $e_\infty$ as in (S3). If $f$ has no zero at which the Hessian is a positive multiple of the identity, then $T_j/r_j\to\infty$.
+\end{corollary}
+
+\begin{proof}
+Otherwise $T_j/r_j$ is bounded along a subsequence, and Corollary~\ref{appU:U2} produces a zero $k_0$ of $f$ with $\Hess f(k_0)=a\,I$, $a>0$.
+\end{proof}
+
+A zero with Hessian $a\,I$, $a>0$, is a nondegenerate minimum and hence isolated. So no point of a zero curve of $f$ qualifies, and neither does a zero of order higher than $2$ or one with a rank one or anisotropic Hessian. For example, for $f=(1-\cos k_x)/2$ the Hessian on the zero circle is $\operatorname{diag}(1/2,0)$; for $f=(1-\cos k_x)(1-\cos k_y)/4$ it has rank at most one on the zero circles; for $f_\epsilon=[(1-\cos k_x)(1-\cos k_y)/4+\epsilon(1-\cos(k_x-k_y))]/\max$, $\epsilon>0$, the only zero has a rank one Hessian. In all three cases $T_j/r_j\to\infty$ for every sequence converging to $f\,e_\infty$. A finite limit of $T/r$ requires at least one nondegenerate isotropic zero of $f$, and the bubble sits at such a zero.
+
+\subsection{Theorem~\ref{thm:Uprime}}
+
+Setting as in Theorem~\ref{thm:Uprime}: $\Lambda$ a lattice with cell area $A_{\rm cell}$, $\mathrm{BZ}=\R^2/2\pi\Lambda^*$ of area $A_{\rm BZ}=4\pi^2/A_{\rm cell}$, $S\subset\Lambda$ finite with $-S=S\ni0$, $h(k)=\sum_{R\in S}c_Re^{ik\cdot R}$ with $c_{-R}=\overline{c_R}\in\C^3$, $T=(1/8\pi)\int_{\mathrm{BZ}}|\nabla_kn|^2\,d^2k-1$ with the Euclidean metric in $k$, $r=\min|h|/\max|h|$, $|\deg n|=1$. In this subsection $S$ is the hopping set, and the polynomial factor of a bubble datum is written $\tilde S$. The maximum in the definition of $a^*(S)$ exists, since the admissible $f$ form a closed bounded set in a finite dimensional space.
+
+\emph{Proof of Theorem~\ref{thm:Uprime}.} The proof of Proposition~\ref{appU:precise} goes through with the following changes.
+
+\emph{0. Orientation.} The reflection $k_y\mapsto-k_y$ of (S2) need not preserve the torus or $S$. Instead replace $h_j$ by $-h_j$ for those $j$ with the wrong sign: the antipodal map reverses the sign of $\mathcal J$ and preserves $T$, $r$ and the Fourier support.
+
+\emph{1. Local parts.} Lemmas~\ref{appU:sign} to~\ref{appU:structure}, Proposition~\ref{appU:bubble} and Lemma~\ref{appU:degzero} are local or use only: the finite dimension of the space of maps (compactness), real analyticity, the torus being a compact Riemann surface of genus one (Lemma~\ref{appU:limit}, step A6), the invariance of $\mathcal J\,d^2k$ and $e\,d^2k$ under $k\mapsto c+\lambda k$, and uniform bounds on all derivatives of $h_j$ (finite Fourier support, $|h_j|\le1$). None uses the square shape of the torus or the box shape of $S$.
+
+\emph{2. Step 2.} The only global quantity is $I_j\to A_{\rm BZ}\,(2/(1-\mathbf p\cdot e_\infty))^2$. With $A_{\rm BZ}$ in place of $4\pi^2$, \eqref{appU:eq:T} becomes
+\[
+T_j\ \ge\ \frac{2\pi\lambda_j^2}{A_{\rm BZ}|\mu|^2}\,A(\mathbf p)^2\,(1-o(1)).
+\]
+
+\emph{3. Step 3.} For a nonconstant factor $\tilde S$ the bound $M_j=O(\lambda_j^{D_G})$, $D_G\ge3$, follows from \eqref{appU:eq:Taylor} and the uniform derivative bounds $\|\partial^\alpha\varphi_j\|_\infty\le\sum_{R\in S}|R_x|^{\alpha_x}|R_y|^{\alpha_y}$. For a constant factor $\tilde S=S_0>0$, \eqref{appU:eq:Taylor} gives $\lambda_j^2\partial_x^2\varphi_j(c_j)=M_j(2S_0|\mu|^2+o(1))$, and the left side is $O(\lambda_j^2)$ by the same derivative bound, so $r_j\le M_j=O(\lambda_j^2)$. This replaces \eqref{appU:eq:r}: if $e_\infty\ne\hat z$, Step 2 gives $T_j/\lambda_j^2\to\infty$ and hence $T_j/r_j\to\infty$; if $e_\infty=\hat z$ it gives the boundedness of $M_j/\lambda_j^2$ needed for the Hessian limit. In that aligned case Step 4 gives $f(k_0)=0$, $\Hess f(k_0)=a\,I$ and $r_j\le(\lambda_j^2/(2|\mu|^2))(a+o(1))$. If $a=0$, then $r_j=o(\lambda_j^2)$, while the bound in change~2 above with $A(\mathbf p)=1$ gives $T_j\ge c\,\lambda_j^2$ with $c>0$, so $T_j/r_j\to\infty$. Let $a>0$. The function $f(k_0+\cdot)$ has Fourier support in $S$ and $0\le f\le1$, so $a\le a^*(S)$ by definition. Hence
+\[
+\frac{T_j}{r_j}\ \ge\ \frac{2\pi}{A_{\rm BZ}|\mu|^2}\cdot\frac{2|\mu|^2}{a}\,(1-o(1))\ \ge\ \frac{4\pi}{A_{\rm BZ}\,a^*(S)}\,(1-o(1))=\frac{A_{\rm cell}}{\pi\,a^*(S)}\,(1-o(1)).
+\]
+If $a^*(S)=0$, then $a\le a^*(S)$ forces $a=0$ in the aligned case, so $T_j/r_j\to\infty$ in every case. The conclusion for the whole sequence follows as in the last paragraph of the proof of Proposition~\ref{appU:precise}. $\square$
+
+\begin{remark}
+(1) The case $a^*(S)=0$ does occur for nonempty model classes: $S=\{0,\pm(1,0),\pm(1,1)\}$ on the square lattice admits no positive isotropic Hessian (the Hessian at $0$ of a function with this support is $\left(\begin{smallmatrix}s+t&t\\t&t\end{smallmatrix}\right)$, and equality with $a\,I$ forces $t=0$ and then $a=0$), and $h=(\sin u,\sin v,m+\cos u+\cos v)$, $u=k_x$, $v=k_x+k_y$, $0<m<2$, has this support and degree $\pm1$. (2) For the square lattice and the box $S=\{|R_x|,|R_y|\le d\}$, $a^*=d^2/2$: the Bernstein step of Step 3 gives $a\le d^2/2$ for every admissible $f$, and the value is attained by $(1-\Cheb_d(c))/2$, $c=2\cos^2(k_x/2)\cos^2(k_y/2)-1$ (it has maximum $1$ and Hessian $(d^2/2)I$ at $0$; the source's $(1-\Cheb_d(c))/d^2$ is this function times $2/d^2$, with Hessian $I$ and maximum $2/d^2$, and is not itself admissible for $d=1$). The bound is then $4\pi/(4\pi^2\cdot d^2/2)=2/(\pi d^2)$, as in Theorem~\ref{thm:U}. (3) For nearest neighbour hopping the values $a^*=1/4$ (square lattice) and $a^*=1/3$ (triangular lattice, unit lattice constant) are attained by $f=b(2-\cos u-\cos v)$ with $b=1/4$ and $f=b(3-\cos u-\cos v-\cos(u-v))$, whose maximum is $9b/2$ (since $3+2[\cos u+\cos v+\cos(u-v)]=|1+e^{iu}+e^{iv}|^2\ge0$, with equality at $u=-v=2\pi/3$) and whose Hessian at $0$ is $(3b/2)I$, with $b=2/9$; here $u=k_x$, $v=k_y$ on the square lattice, and $u=k\cdot R_1$, $v=k\cdot R_2$ on the triangular lattice, with $R_1,R_2$ nearest neighbour vectors such that $R_1-R_2$ is also a nearest neighbour vector. These values are also upper bounds. Square lattice: an admissible $f=a_0+a_1\cos u+a_2\cos v+b_1\sin u+b_2\sin v$ has a minimum at $0$, so $b_1=b_2=0$; its Hessian at $0$ is $\operatorname{diag}(-a_1,-a_2)=aI$ and $f(0)=0$, so $f=a(2-\cos u-\cos v)$, and $\max f=4a\le1$. Triangular lattice: write $f=a_0+\sum_{i=1}^3(\alpha_i\cos(k\cdot R_i)+\beta_i\sin(k\cdot R_i))$ with $R_3=R_1-R_2$. The three matrices $R_iR_i^T$ are linearly independent and add up to $(3/2)I$, so the Hessian $-\sum_i\alpha_iR_iR_i^T=aI$ forces $\alpha_i=-2a/3$, and $f(0)=0$ gives $a_0=2a$. The sine part is odd in $k$, and at the two points $\pm K$ where $\sum_i\cos(k\cdot R_i)=-3/2$ the cosine part equals $3a$; hence $\max(f(K),f(-K))\ge3a$ and $a\le1/3$. (This paragraph was added when the appendix was assembled; it is not in the source file.) Other values of $a^*(S)$ quoted in the main text come from a linear program on a grid and are numerical; they are not used in any proof.
+\end{remark}
