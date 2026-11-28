@@ -1,59 +1,62 @@
-# Ideal or widely gapped. Not both.
-
-**A trade-off law for lattice Chern bands, found and proved by AI models in three days. Not yet checked by a human expert.**
+# 3 days, 3 AI models, 1 open physics problem. They came back with a new law and the number 31/48.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24627516.svg)](https://doi.org/10.5281/zenodo.24627516)
 
 ![Distance from an ideal band against band gap over bandwidth](assets/cover.png)
 
+I'm a materials engineer. I ran an experiment: hand an open physics problem to AI and see whether it can discover something and prove it.
+
+Claude did the mathematics. GPT and Gemini were the referees, with one instruction: assume it is wrong.
+
+Three days later I had a law that several hundred searches and about fifty papers did not turn up, a 97 page proof, and one strange number: 31/48.
+
+This repository is the full record: the LaTeX source of the paper, the proof files, about 80 scripts with their saved outputs, and every referee report next to the prompt it was given. The paper is on [Valency Hub](https://hub.valency.io/works/W_nuyt5nq3) and [Zenodo](https://doi.org/10.5281/zenodo.24627516), and there is a [short version on X](https://x.com/ErganisCan/status/2126742588199944365).
+
+## The result in one line
+
 $$T \;\ge\; \frac{2}{\pi d^{2}} \times \frac{\text{band gap}}{\text{bandwidth}}$$
 
-T is how far a band is from ideal (Landau level like), d is how far the particles hop. For nearest and diagonal neighbours the best possible constant is exactly **31/48**.
+A lattice with short range hopping cannot have a band that is both ideal and widely gapped. T is the distance of the band from ideal, d is how far the particles hop.
 
-The paper is 97 pages, about 50 of them proofs. Read it on [Valency Hub](https://hub.valency.io/works/W_nuyt5nq3) or [Zenodo](https://doi.org/10.5281/zenodo.24627516) (DOI 10.5281/zenodo.24627516). There is a [short version on X](https://x.com/ErganisCan/status/2126742588199944365).
+An ideal band makes electrons behave as if they sat in a huge magnetic field, with no magnet. It is the route to fractional quantum Hall states at zero field, seen in twisted MoTe2 in 2023, and everyone wants bands closer to it. This law says what that costs: every step toward ideal is paid for in band gap.
 
-## What this is
+For hopping to nearest and diagonal neighbours the best possible constant is known exactly. 31/48. Not 0.65. Exactly 31/48, proved with a computer certificate in exact arithmetic.
 
-I am a materials engineer. I ran an experiment: hand an open problem in flat band physics to AI models and see whether they can find a result and prove it.
+## What the AI did that I did not expect
 
-Claude wrote the proofs, the code and the paper. GPT and Gemini refereed every proof with one instruction: assume it is wrong. I chose the problem, set the rules and decided what to keep.
+1. **It withdrew its own claim.** Early on it announced a power law for the energy of interacting particles. Its own follow up tests contradicted that, and it took the claim back. See [notes/many_body.md](notes/many_body.md).
+2. **It found prior work against itself.** Part of its hardest theorem turned out to be already published this year (Rupflin and Woodward, [arXiv:2603.25361](https://arxiv.org/abs/2603.25361)). The paper says so and claims only what is new.
+3. **It lost arguments to the other models.** The referees found real gaps: a missing hypothesis with a counterexample ([report](referee_reports/codex_high_referee_app_unconditional.md)), a division by something that can be zero, a wrong norm that both referees caught independently ([report](referee_reports/agy_referee_app_rigidity.md)). All were repaired, and no main result changed its conclusion.
 
-This repository is the full record: the LaTeX source, the proof files, about 80 scripts with their saved outputs, and every referee report next to the prompt it was given.
+Every referee report is in [referee_reports/](referee_reports/), with the prompts in [referee_reports/prompts/](referee_reports/prompts/).
 
-## What came out
+## All findings
 
 Setting: tight binding models with short range hopping and all orbitals at one site, bands with Chern number ±1.
 
-| | Result | Status |
+| | Result | How it is supported |
 |---|---|---|
-| 1 | **The law.** For two orbitals per site, T ≥ (2/πd²) × gap/bandwidth as the gap ratio becomes small. A band cannot be both ideal and widely gapped. | proved |
-| 2 | **The exact constant.** For range one the best constant is 31/48, 1.4 percent above the general bound. | proved, with a computer certificate in exact rational arithmetic |
-| 3 | **The loophole.** A band in the middle of the spectrum escapes: an explicit three orbital model has T ≈ 16 × (gap/bandwidth)². Every band obeys a square law bound, so the exponent two is optimal. | proved |
-| 4 | **No loophole at the edges.** The lowest and highest bands stay on a linear law for any number of orbitals. | proved, the hardest proof here |
-| 5 | **A second trade-off.** T × (1 + σ²) ≥ 2/3 in the limit of small T, with σ² the relative variance of the Berry curvature. Nearly ideal and evenly curved cannot both hold. | proved |
-| 6 | **Interacting particles.** Bosons at half filling with contact repulsion form a Laughlin like state in these bands. Fermions at one third filling do not. | numerics, small clusters |
+| 1 | **The law.** For two orbitals per site, T ≥ (2/πd²) × gap/bandwidth as the gap ratio becomes small. | written proof |
+| 2 | **The exact constant.** For range one the best constant is 31/48, 1.4 percent above the general bound. | written proof with a certificate in exact rational arithmetic |
+| 3 | **The loophole.** A band in the middle of the spectrum escapes: an explicit three orbital model has T ≈ 16 × (gap/bandwidth)². Every band obeys a square law bound, so the exponent two is optimal. | written proof |
+| 4 | **No loophole at the edges.** The lowest and highest bands stay on a linear law for any number of orbitals. | written proof, the hardest one here |
+| 5 | **A second trade-off.** T × (1 + σ²) ≥ 2/3 in the limit of small T, with σ² the relative variance of the Berry curvature. Nearly ideal and evenly curved cannot both hold. | written proof |
+| 6 | **Interacting particles.** Bosons at half filling with contact repulsion form a Laughlin like state in these bands. Fermions at one third filling do not. | simulations on small clusters |
 
-"Proved" means a complete written proof is in the appendices of the paper and AI referees have read it. It does not mean a mathematician has.
+## Where it could matter
 
-## What the AI got wrong, and what happened next
+Cold atoms in optical lattices, photonic lattices, superconducting qubit arrays. Hopping there is short range by construction, so the law applies as is.
 
-This is the part of the experiment I find most interesting.
-
-1. **It withdrew its own claim.** An early version announced a single power law for the many body energy. Its own follow up tests contradicted that and the claim was removed. See [notes/many_body.md](notes/many_body.md).
-2. **It found prior work against itself.** The two band case of the rigidity theorems is already in Rupflin and Woodward, [arXiv:2603.25361](https://arxiv.org/abs/2603.25361). The paper says so and claims only three or more bands as new.
-3. **The referees found real gaps.** A hypothesis missing from two corollaries, with a counterexample: [referee_reports/codex_high_referee_app_unconditional.md](referee_reports/codex_high_referee_app_unconditional.md). A wrong norm in a resolvent bound, found independently by both referees: [referee_reports/agy_referee_app_rigidity.md](referee_reports/agy_referee_app_rigidity.md). All were repaired. No main theorem changed its conclusion or its constants, and one gained a hypothesis it was missing.
-
-The prompts the referees were given are in [referee_reports/prompts/](referee_reports/prompts/).
+Two design rules follow. Put the target band in the middle of the spectrum, not at the bottom. And place the orbitals at different positions in the unit cell, which relaxes the trade-off by a factor of roughly 700 to 1000 ([notes/generalisations.md](notes/generalisations.md)).
 
 ## Limits
 
-1. No human expert has checked the proofs. I am not a geometric analyst and cannot vouch for them myself. Models refereeing models is not peer review.
-2. No experiment has tested any of this.
-3. The law is for orbitals that sit at one site and for small gap ratio. Moiré materials have displaced orbitals and are outside it.
-4. Several constants come from compactness arguments and are not explicit.
-5. The repairs made after the last referee round were each made in one pass and have not been reread.
+1. No human expert has checked the proofs. I am not a geometric analyst and cannot vouch for them myself.
+2. No experiment has tested any of it.
+3. The law is for orbitals that sit at one site and for small gap ratio, and the formula above is for two orbitals per site. Moiré materials, MoTe2 included, have displaced orbitals and are outside it.
+4. The interacting results are simulations on small clusters.
 
-**If you find an error, or know a reference that already contains one of these results, please [open an issue](https://github.com/canerganis/chern-band-ideality/issues).** That is the outcome this repository exists for.
+If you find an error, or know a reference that already contains one of these results, please [open an issue](https://github.com/canerganis/chern-band-ideality/issues).
 
 ## Where to start
 
@@ -63,10 +66,6 @@ The prompts the referees were given are in [referee_reports/prompts/](referee_re
 | 10 minutes | the two page summary for readers who know harmonic maps, second file on the [Zenodo record](https://doi.org/10.5281/zenodo.24627516). It says where an error is most likely. |
 | an hour | Sections 1 to 7 of the [paper](https://hub.valency.io/works/W_nuyt5nq3), then one referee report |
 | a terminal | `cd code` then `python cert_kappa1.py`, the certificate behind 31/48. It runs in about a second. |
-
-## Where it could matter
-
-Lattices where hopping is short range by construction: cold atoms in optical lattices, photonic lattices, superconducting qubit arrays. Two design rules follow. Put the target band in the middle of the spectrum, not at the bottom. And place the orbitals at different positions in the unit cell, which relaxes the trade-off by a factor of roughly 700 to 1000 ([notes/generalisations.md](notes/generalisations.md)).
 
 ## Contents
 
@@ -96,10 +95,6 @@ python fci_boson_full.py two 3 4 6 1.0 4,16 h0         # without projection
 python fci_boson_full_pes.py two 3 4 6 3 1.0 4         # entanglement counting
 ```
 
-## Who did what
-
-Muhammet Can Erganis: choice of problem, rules, direction, decisions. Claude (Anthropic; Fable 5.2 as lead, with Opus and Sonnet agents): proofs, code, numerics, text. GPT 6.2 Astra (OpenAI, through Codex) and Gemini 4 Neon (Google): hostile referees of the proof files and of the appendices.
-
 ## Cite
 
 ```
@@ -107,10 +102,13 @@ Muhammet Can Erganis: choice of problem, rules, direction, decisions. Claude (An
   author = {Erganis, Muhammet Can},
   title  = {Ideal quantum geometry versus band gap in finite range Chern bands with orbitals at the same position},
   year   = {2026},
-  doi    = {10.5281/zenodo.24627516},
-  note   = {Draft. Proofs produced and refereed by AI models; not yet read by a human expert.}
+  doi    = {10.5281/zenodo.24627516}
 }
 ```
+
+## Acknowledgements
+
+Muhammet Can Erganis chose the problem, set the rules, directed the work and decided what to keep. Claude (Anthropic; Fable 5.2 as lead, with Opus and Sonnet agents) wrote the proofs, the code, the numerics and the text. GPT 6.2 Astra (OpenAI, through Codex) and Gemini 4 Neon (Google) acted as hostile referees of the proof files and of the appendices. The proofs have not yet been read by an independent human expert, and the repairs made after the last referee round have not been reread.
 
 ## Licence
 
