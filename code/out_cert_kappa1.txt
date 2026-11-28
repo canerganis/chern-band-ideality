@@ -1,0 +1,22 @@
+Part A: all polynomial identities hold exactly.
+  rho_0 = -(6*t**4 - 10*t**3 - 7*t**2 - 20*t - 69)/240
+  rho_1 = -(3*t**3 - 2*t**2 - 3*t + 22)/30
+  rho_2 = (3*t**3 - 2*t**2 + 7*t + 32)/30
+  EI = -M**2*t**8/4 - M**2*t**7/2 + M**2*t**6/4 + M**2*t**5 + M**2*t**4/4 - M**2*t**3/2 - M**2*t**2/4 + M*t**7/10 + M*t**6/30 - 17*M*t**5/120 + 223*M*t**4/480 + 37*M*t**3/80 - 11*M*t**2/20 - 101*M*t/240 + 5*M/96 - t**6/100 + t**5/75 - 17*t**4/1800 - 73*t**3/800 + 93*t**2/800 + 761*t/7200 - 497/7200
+  EII = -M**2*t**8/4 - M**2*t**7/2 + M**2*t**6/4 + M**2*t**5 + M**2*t**4/4 - M**2*t**3/2 - M**2*t**2/4 + M*t**7/10 + M*t**6/30 - 17*M*t**5/120 + 17*M*t**4/120 + 67*M*t**3/480 - 109*M*t**2/480 - 47*M*t/480 + 5*M/96 - t**6/100 + t**5/75 - 17*t**4/1800 - 2*t**3/75 + 527*t**2/7200 + 923*t/3600 + 4463/7200
+  W = 16*L**2*eps**3 - 64*L**2*eps**2 + 80*L**2*eps - 32*L**2 - L*eps**5/12 - 91*L*eps**4/12 + 50*L*eps**3/3 + 53*L*eps**2/3 - 160*L*eps/3 + 80*L/3 - 31*eps**7/72 + 47*eps**6/12 - 299*eps**5/24 + 121*eps**4/6 - 33*eps**3/2 + 56*eps/9
+  U = 16*L*eps**3 - 64*L*eps**2 + 80*L*eps - 32*L - eps**5/12 - 91*eps**4/12 + 50*eps**3/3 + 53*eps**2/3 - 160*eps/3 + 80/3
+  V = -31*eps**6/72 + 47*eps**5/12 - 299*eps**4/24 + 121*eps**3/6 - 33*eps**2/2 + 56/9
+  Y1 = 80*A**5*Lam/3 + 56*A**5/9 - 32*A**4*Lam**2 - 74*A**4*Lam - 31*A**4/3 + 80*A**3*Lam**2 + 208*A**3*Lam/3 + 53*A**3/9 - 64*A**2*Lam**2 - 179*A**2*Lam/6 - 49*A**2/36 + 16*A*Lam**2 + 21*A*Lam/2 - 5*A/6 - 8*Lam/3 + 17/36
+  E_I(0, 1/7) = -97/1575,  E_II(0, 1/7) = 988/1575
+  (0.2 s)
+Part B: enclosures rounded outward to 2^-160.
+  pi in [3.1415926535897931, 3.1415926535897931], width 1.37e-47
+  ln 2 in [0.69314718055994529, 0.69314718055994529], width 1.37e-48
+  B1  E_I < 0, t = -g^2, g: certified on [0, 99/100] with 519 cells, smallest cell width 1.511e-05, smallest certified margin 1.492e-05
+  B2  E_II > 0, t = h^2, h: certified on [0, 1] with 1 cells, smallest cell width 1.000e+00, smallest certified margin 4.807e-01
+  B2' W > 0, A = (1+h^2)/2, h: certified on [1, 8] with 103 cells, smallest cell width 1.709e-03, smallest certified margin 2.159e-02
+  B3  Y1 >= 0.392354 on [0, 199/20000] x [0, 0.026759]  (A0 = 0.009950)
+  B4  U >= 19.228914, V >= 6.206590 on [0, 2/65] x [0, 0.180805]  (A >= 32.5)
+RESULT: ALL CERTIFIED. kappa(A) > 31/48 for every A > 0, A != 1/2.
+total time 0.8 s

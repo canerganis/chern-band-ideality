@@ -1,0 +1,56 @@
+[1] closed form vs least squares over all nine complex harmonics (kappa_disp.Jmin, Richardson 384/768)
+  A=0.3: closed form J_min = 1.085479739851, least squares = 1.085479739840
+  A=0.45: closed form J_min = 1.025378844824, least squares = 1.025378844856
+  A=0.55: closed form J_min = 1.007079577571, least squares = 1.007079577548
+  A=0.6546932706: closed form J_min = 1.001166898687, least squares = 1.001166898645
+  A=0.8: closed form J_min = 1.010164374728, least squares = 1.010164374730
+  A=1.0: closed form J_min = 1.047197551197, least squares = 1.047197551197
+  A=1.5: closed form J_min = 1.222923252777, least squares = 1.222923252405
+
+[2] minimiser
+  A*            = 0.6546932706240640158407168890211141974742
+  b*            = 0.3113120493777526678965839230621195880468
+  L(A*)         = 0.912598097379111022729334455590479736334
+  J* - 1        = 0.001166898687160705859071321852486798306945
+  kappa_disp    = 0.0009727049967617113696440926214580803188265
+  sqrt(8A*)/pi  = 0.7284740055886882819729930899880222161107
+  second derivative of kappa_disp at A*: 0.800225457955
+  stationarity: Phi(A, L) = 1/pi with Phi = N/D,
+    N = -216*A**9*L**3 + 240*A**9*L**2 + 720*A**8*L**3 - 900*A**8*L**2 + 192*A**8*L - 936*A**7*L**3 + 1320*A**7*L**2 - 522*A**7*L + 36*A**7 + 576*A**6*L**3 - 1056*A**6*L**2 + 616*A**6*L - 71*A**6 - 144*A**5*L**3 + 552*A**5*L**2 - 426*A**5*L + 60*A**5 - 204*A**4*L**2 + 176*A**4*L - 16*A**4 + 48*A**3*L**2 - 50*A**3*L - 7*A**3 + 12*A**2*L + 9*A**2 - 4*A*L - 4*A + 1
+    D = 2*(2*A - 1)**2*(6*A**3*L - 6*A**2*L + 3*A**2 - 2*A + 1)**2
+    check: Phi(A*, L*) * pi - 1 = 7.6453e-57
+  degree of N, D in L: 3 2
+  shape of kappa_disp(A): (A, kappa_disp)
+    (0.20, 0.101316), (0.30, 0.054418), (0.40, 0.025683), (0.50, 0.009214), (0.55, 0.004958), (0.60, 0.002114), (0.65, 0.000981), (0.70, 0.001824), (0.80, 0.010353), (1.00, 0.060094), (1.50, 0.425752), (3.00, 4.238665)
+  scan A in [0.15, 5): grid minimum at A = 0.655, number of local minima on the grid = 1
+  same-site check: 4A j_min at A = 1/2 = 0.645833333333333 (31/48 = 0.645833333333333 )
+
+[3] closed-form search (negative results are evidence only)
+  A* root of an integer polynomial, degree <= 10, |coeff| <= 10^4: None
+  kappa_disp, same search: None
+  PSLQ A* in span{1, pi, 1/pi, pi^2, log 2, sqrt 2, sqrt 3}: None
+  PSLQ h* in span{1, pi, 1/pi, pi^2, log 2, sqrt 2, sqrt 3}: None
+  PSLQ arctan(h*) in span{1, pi, 1/pi}: None
+  PSLQ kappa_disp in span{1, pi, 1/pi, pi^2, 1/pi^2, log 2, sqrt 2}: None
+
+[4] explicit instance h = 5/9, A = 53/81, b = 5/16 (exact)
+  J/pi = -23418751/515160000 + 323141*atan(5/9)/450000
+  (P/pi)(J-1) = 4A J/pi - 4A/pi = -212/(81*pi) - 23418751/196830000 + 17126473*atan(5/9)/9112500
+  numerically: 0.0009785045977665428423446139  (kappa_disp = 0.00097270499676171136964 )
+
+[5] (s1, s2) directions of the three-parameter p family at A* (kappa_disp_scan.kappa)
+    Lemma 2 of disp_theory.md: J = +infinity for s != 0, so the grid value must grow like log(grid)
+  grid 192: kappa(A*, 0, 0) = 0.000976320, d/ds1 = -9.7e-12, d2/ds1^2 = 12.6163
+  grid 384: kappa(A*, 0, 0) = 0.000973609, d/ds1 = 2.4e-11, d2/ds1^2 = 14.4393, increase 1.8231
+  grid 768: kappa(A*, 0, 0) = 0.000972931, d/ds1 = -6.6e-11, d2/ds1^2 = 16.2620, increase 1.8226
+  predicted increase per doubling of the grid: 4 A* ln 2 = 1.8152
+
+[6] Weierstrass zeta of the lattice 2 pi Z + 2 pi i Z: zeta(pi) should be 1/4 (remark in section 2)
+  square truncation N = 100: zeta(pi) = 0.2500006566
+  square truncation N = 200: zeta(pi) = 0.2500001650
+  square truncation N = 400: zeta(pi) = 0.2500000413
+
+[7] same-site by-product: kappa_same(A) = max(2, 4A) * J_min(A)/pi on the family p_A (closed form)
+    (0.20, 0.737936), (0.30, 0.691038), (0.40, 0.662302), (0.45, 0.652776), (0.49, 0.647033), (0.50, 0.645833), (0.51, 0.657617), (0.55, 0.705239), (0.60, 0.766058), (0.80, 1.028945), (1.50, 2.335611)
+  scan A in [0.15, 5): minimum at A = 0.500, value 0.645833333 (31/48 = 0.645833333)
+  one-sided slopes d kappa_same/dA at A = 1/2: left (P = 2) -0.11547664 , right (P = 4A) 1.1761907

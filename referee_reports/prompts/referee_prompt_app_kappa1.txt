@@ -1,0 +1,13 @@
+You are a hostile referee. Work in this directory. Read files only. Do not run commands that modify anything and do not edit any file.
+
+Task: the LaTeX appendix paper/app_kappa1.tex was transcribed by an AI from the Markdown proof source proof_kappa1.md (Sections 1 to 5), with dependencies in proof_general.md and disp_theory.md, and the scripts cert_kappa1.py and exact_J_A.py. It is meant to contain exactly the mathematics of the source, with the source's review patches merged, for the paper paper/main.tex. Content: Theorem K: for range one the constant is exactly 31/48. Check in particular that what is attributed to the computer certificate matches what the scripts actually certify (read the scripts, do not run long computations).
+
+Assume the transcription introduced errors and find them. Compare the appendix with the source statement by statement:
+1. Any statement, hypothesis, quantifier, constant, exponent, sign, inequality direction or domain that differs from the source. Quote both versions with their locations.
+2. Any step of the source that is missing from the appendix and is needed for the argument, and any patch of the source's review record that was not merged or was merged wrongly.
+3. Any step that the appendix adds beyond the source: is it correct?
+4. Any mathematical error or gap you find in the argument itself, whether or not it is also in the source. Say which.
+5. Any reference to a main-text theorem or lemma (by 
+ef label) whose statement in paper/main.tex does not match how the appendix uses it.
+
+Report format: a numbered list of findings, each with the exact place in both files, what is wrong, and the fix. Separate (A) errors that change or break the mathematics, (B) discrepancies with the source that do not break it, (C) minor points. If you find nothing in (A), say which three steps you trust least and why. Be concrete. No praise. Write the report in English.

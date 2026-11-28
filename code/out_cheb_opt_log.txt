@@ -1,0 +1,7 @@
+31/192 = 0.16145833333333334
+rho=0.14 seed: fit residual=8.3e-15 deg=-1.0000 r=0.01921 rs=0.02399 T/r=0.163638
+rho=0.14 optimised: deg=-1.0000 r=0.01922 rs=0.02399 T=3.088221e-03 T/r=0.160710
+rho=0.1 seed: fit residual=8.3e-15 deg=-1.0000 r=0.00990 rs=0.01250 T/r=0.162429
+rho=0.1 optimised: deg=-1.0000 r=0.00990 rs=0.01250 T=1.593067e-03 T/r=0.160886
+rho=0.07 seed: fit residual=8.3e-15 deg=-1.0000 r=0.00488 rs=0.00623 T/r=0.161857
+rho=0.07 optimised: deg=-1.0000 r=0.00487 rs=0.00623 T=7.853223e-04 T/r=0.161139

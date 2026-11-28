@@ -1,0 +1,25 @@
+lowest levels: (0,0)0.11453 (0,2)0.13652 (2,0)0.23314 (1,0)0.23314 (1,2)0.24884
+two 1.4 3x4 N=6 NA=3: trace=1.000000 total levels=364 Laughlin count=112
+  xi[109..114] = 6.068 6.078 6.668 9.695 9.733 10.003
+  entanglement gap at the Laughlin count: 3.027
+  largest gap among the first 336 levels: 3.027 after level 112
+lowest levels: (0,0)0.00311 (0,2)0.00427 (1,0)0.03110 (2,0)0.03110 (0,0)0.03374
+two 0.7 3x4 N=6 NA=3: trace=1.000000 total levels=364 Laughlin count=112
+  xi[109..114] = 7.104 7.104 8.114 13.334 13.334 13.335
+  entanglement gap at the Laughlin count: 5.220
+  largest gap among the first 336 levels: 5.220 after level 112
+lowest levels: (0,0)0.02225 (0,0)0.03087 (2,2)0.09151 (2,0)0.09364 (0,2)0.09364
+two 1.0 4x4 N=8 NA=3: trace=1.000000 total levels=816 Laughlin count=352
+  xi[349..354] = 8.205 8.205 9.131 11.857 12.040 12.040
+  entanglement gap at the Laughlin count: 2.726
+  largest gap among the first 816 levels: 2.726 after level 352
+lowest levels: (0,0)0.02225 (0,0)0.03087 (2,2)0.09151 (2,0)0.09364 (0,2)0.09364
+two 1.0 4x4 N=8 NA=4: trace=1.000000 total levels=3876 Laughlin count=660
+  xi[657..662] = 9.347 9.448 10.060 12.433 12.433 12.433
+  entanglement gap at the Laughlin count: 2.374
+  largest gap among the first 1980 levels: 2.374 after level 660
+lowest levels: (0,0)0.12624 (0,0)0.15194 (2,2)0.23909 (0,2)0.24962 (2,0)0.24962
+two 1.4 4x4 N=8 NA=4: trace=1.000000 total levels=3876 Laughlin count=660
+  xi[657..662] = 8.740 8.791 9.095 11.156 11.156 11.156
+  entanglement gap at the Laughlin count: 2.062
+  largest gap among the first 1980 levels: 2.062 after level 660

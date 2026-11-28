@@ -1,0 +1,14 @@
+You are a hostile referee for a mathematical proof in this directory. Do not run commands that modify anything. Read files only.
+
+File to referee: proof_Q.md (Theorem Q: an L2 rigidity estimate at the bubble scale for degree one maps from the torus to CP^{N-1}).
+Background it relies on (treat the statements there as given, but check that they are quoted and used correctly, with their exact hypotheses): proof_rigidity.md (conventions R0 to R4, Lemma 0, Lemmas 1 to 4, Proposition 5, Theorem R), proof_nband.md (conventions N1 to N4), proof_extremal_reduction.md (the statement (Q) that Theorem Q is supposed to deliver, including its review patches).
+
+The claim is strong and the proof is unrefereed. Assume it is wrong and find the error. Check line by line, in particular:
+1. Lemma A (weighted flux identity): derive it yourself from scratch. Check the signs of the two chirality terms, the bound t^3 |<y, d y>|^2 <= e_z, the claim that the defect is in 2 pi Z, and what regularity of the cut off and of the domain boundary is needed.
+2. Lemma B and every place where the defect is asserted to be exactly zero: is that proved for the actual domains used (disc interiors, disc exteriors on the torus), for maps that converge only weakly at the bubble scale? Thin tentacles of small energy inside and outside the disc are allowed; does the argument survive them?
+3. The interior step: the Cauchy transform estimate, the definition of the antiholomorphic curve [h], constants and their dependence on N.
+4. The exterior step: periodicity and poles of zeta(z - a) - zeta(z), the contour integral, orientation conventions (ideal maps are holomorphic in z-bar in orientation N3), the O(lambda^2) lattice correction and the use of Theorem R, and why the conic [1 : kappa-bar : eps kappa-bar^2] is excluded.
+5. The passage from "regular part constant up to C T^{1/2}" to (Q1) and (Q2) with one line map L on the whole disc D_{3.2 lambda}, the compactness argument giving delta_Q(N), and whether the constant is really independent of N.
+6. Whether the theorem as proved is exactly hypothesis (Q) of proof_extremal_reduction.md (orientation, normal form, the disc radius 3.2 lambda, the Hilbert Schmidt norm).
+
+Report format: verdict (proven / fixable gap / wrong), then a numbered list of findings, each with the exact place, what is wrong, and the fix if there is one. Separate fatal findings from minor ones. If you find no fatal error, say which three steps you trust least and why. Be concrete. No praise.

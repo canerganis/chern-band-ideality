@@ -1,0 +1,12 @@
+You are a hostile referee for two short mathematical notes in this directory. Do not run commands that modify anything. Read files only.
+
+Files to referee: proof_extremal_reduction.md and proof_uncertainty.md.
+Background they rely on (treat the statements there as given, but check that they are quoted and used correctly): proof_rigidity.md (Lemma 0, Proposition 5, Theorems R and S, conventions R0, R1), proof_extremal.md (E0, E1, Lemma G), proof_nband.md (conventions N1 to N4).
+
+Assume each note is wrong and try to find the error. Check every inequality and every constant line by line, in particular:
+1. proof_extremal_reduction.md Lemma 1: the expansion of v in the basis (phi, chi), the sign of the cross terms, the Cauchy Schwarz step for a semidefinite M, the claim <chi, psi> = 0, the three cases.
+2. Theorem F' there: the mean value inequality for the trigonometric polynomial u, the bound on its Laplacian, the thresholds for t' on the inner disc and on the annulus, the density bound for the averaged circle measure, the arithmetic of Step 3 and Step 4, and whether hypothesis (Q) as stated is really all that is used.
+3. Whether hypothesis (Q) is plausible or is refuted by an example you can construct (a smooth degree one map from the torus to CP^{N-1} with small T that is far from every line in L2 at the bubble scale compared with T^{1/2}).
+4. proof_uncertainty.md: part (a) (flux through the half energy disc, Cauchy Schwarz, use of Theorem R), part (b) (vague convergence of the curvature measures, weak L2 compactness, lower semicontinuity, the integral 4 pi/3, the product of two liminf), the definition of sigma_F and the identity 1 + sigma_F^2 = integral of F^2 for the Brillouin zone [0, 2 pi)^2 and |C| = 1.
+
+Report format: verdict for each theorem (proven / fixable gap / wrong), then a numbered list of findings, each with the exact place, what is wrong, and the fix if there is one. Separate fatal findings from minor ones. Be concrete and short. No praise.

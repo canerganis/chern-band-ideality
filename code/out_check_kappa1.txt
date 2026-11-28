@@ -1,0 +1,43 @@
+1. closed form J(A,b) against midpoint grid, Richardson 1024/2048
+   A=0.1 b=0.0: closed 6.357764925  grid 6.357764925  diff -3.3e-11
+   A=0.1 b=0.4: closed 1.361254053  grid 1.361254053  diff -6.9e-11
+   A=0.1 b=1.0: closed 8.452160028  grid 8.452160028  diff -1.3e-10
+   A=0.3 b=0.0: closed 2.598499276  grid 2.598499276  diff -2.0e-10
+   A=0.3 b=0.4: closed 1.085950571  grid 1.085950571  diff -2.4e-10
+   A=0.3 b=1.0: closed 4.692894379  grid 4.692894378  diff -2.9e-10
+   A=0.45 b=0.0: closed 1.937425032  grid 1.937425032  diff -3.8e-11
+   A=0.45 b=0.4: closed 1.039912846  grid 1.039912846  diff -6.5e-12
+   A=0.45 b=1.0: closed 4.031820134  grid 4.031820134  diff +4.6e-11
+   A=0.8 b=0.0: closed 1.401030096  grid 1.401030096  diff -8.7e-11
+   A=0.8 b=0.4: closed 1.075430763  grid 1.075430763  diff -5.7e-11
+   A=0.8 b=1.0: closed 3.495425199  grid 3.495425199  diff +1.9e-12
+   A=2.0 b=0.0: closed 1.512013933  grid 1.512013933  diff -1.1e-10
+   A=2.0 b=0.4: closed 1.693237895  grid 1.693237895  diff -1.4e-10
+   A=2.0 b=1.0: closed 3.606409036  grid 3.606409036  diff -1.4e-10
+2. minimum over all nine-harmonic q (least squares, grids 256/512 Richardson) against closed form
+   A=0.1: closed kappa 0.81645726  least squares 0.81645726
+   A=0.3: closed kappa 0.69103786  least squares 0.69103786
+   A=0.45: closed kappa 0.65277645  least squares 0.65277645
+   A=0.5: closed kappa 0.64583333  least squares 0.64583333
+   A=0.8: closed kappa 1.02894498  least squares 1.02894498
+   A=2.0: closed kappa 3.75464275  least squares 3.75464274
+3. A = 0, b = 1/2: J/pi (grid, Richardson) = 0.500000000 (exact 1/2)
+   closed form kappa(A) as A -> 0: 0.01: 0.961302, 0.0001: 0.999159, 1e-06: 0.999987
+4. explicit family, b = b*(A), mu = rho^2/2: T/r for rho = 0.2, 0.1, 0.05, 0.025 and kappa(A)
+   A=0.3: 0.67952, 0.68691, 0.68968, 0.69061   kappa(A) = 0.69104
+   A=0.4534: 0.64006, 0.64798, 0.65085, 0.65180   kappa(A) = 0.65223
+   A=0.5: 0.63373, 0.64159, 0.64445, 0.64541   kappa(A) = 0.64583
+   A=0.6: 0.75156, 0.76092, 0.76437, 0.76554   kappa(A) = 0.76606
+5. stored optimiser minima (true r from refined min and max of |h|, T from a 1024 grid, analytic derivatives)
+   r_true    T/r      A_eff    p(pi,0)  aniso     s1        s2       b_eff   nonconf
+   0.004504  0.64314  0.45338  2.00000  -3.7e-09  +1.2e-08  +4.7e-09  0.3550  4.9e-09
+   0.005315  0.64183  0.45345  2.00000  -8.6e-10  -7.7e-09  +1.1e-07  0.3550  5.3e-11
+   0.006271  0.64049  0.45348  2.00034  +3.4e-04  -6.5e-04  +1.1e-04  0.3562  1.0e-04
+   0.014342  0.62971  0.45379  2.00000  -2.9e-09  -6.1e-08  +9.5e-08  0.3554  1.6e-09
+   0.016923  0.62676  0.45387  2.00000  -3.4e-09  +5.7e-08  -1.4e-08  0.3554  4.7e-10
+   0.019968  0.62348  0.45395  2.00000  +3.8e-08  -1.1e-07  +2.8e-08  0.3554  3.1e-09
+   same true r in the explicit family, best (b, mu), for A = A_eff of the stored minimum and A = 1/2
+   target r=0.004504: A=0.4534  r=0.004504  T/r=0.64313  b=0.3549
+   target r=0.004504: A=0.5000  r=0.004504  T/r=0.63692  b=0.3447
+   target r=0.005315: A=0.4535  r=0.005315  T/r=0.64182  b=0.3549
+   target r=0.005315: A=0.5000  r=0.005315  T/r=0.63566  b=0.3448

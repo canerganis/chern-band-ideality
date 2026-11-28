@@ -1,0 +1,8 @@
+three rho=0.4: T=0.06529 lam=0.4013 T/lam^2=0.4055 (1/2pi=0.1592) int||P-L||^2=4.255e-03 R=0.405 grid pts in disc=14745
+three rho=0.2: T=0.01703 lam=0.2010 T/lam^2=0.4216 (1/2pi=0.1592) int||P-L||^2=1.491e-04 R=0.217 grid pts in disc=12989
+three rho=0.1: T=0.00401 lam=0.1001 T/lam^2=0.4002 (1/2pi=0.1592) int||P-L||^2=7.583e-06 R=0.189 grid pts in disc=12917
+three rho=0.05: T=0.00067 lam=0.0501 T/lam^2=0.2665 (1/2pi=0.1592) int||P-L||^2=4.483e-07 R=0.268 grid pts in disc=12917
+two rho=0.7: T=0.08093 lam=0.7177 T/lam^2=0.1571 (1/2pi=0.1592) int||P-L||^2=5.849e-02 R=1.403 grid pts in disc=47129
+two rho=0.5: T=0.04001 lam=0.5066 T/lam^2=0.1559 (1/2pi=0.1592) int||P-L||^2=5.932e-03 R=0.578 grid pts in disc=23509
+two rho=0.25: T=0.00952 lam=0.2512 T/lam^2=0.1509 (1/2pi=0.1592) int||P-L||^2=7.671e-05 R=0.128 grid pts in disc=12989
+two rho=0.12: T=0.00186 lam=0.1206 T/lam^2=0.1276 (1/2pi=0.1592) int||P-L||^2=9.075e-07 R=0.034 grid pts in disc=12989

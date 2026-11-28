@@ -1,0 +1,48 @@
+pair: A = 0.654693270624064, b = 0.311312049377753, P = 2.618773, J - 1 = 0.0011668987, (P/pi)(J-1) = 0.0009727050
+  grid 768: J - 1 = 0.0011671722, int d_z(q/p) = -6.28318616 +6.0e-21 (lemma: -6.28318531), sup (p-|q|^2)/p^2 = 0.5000
+  grid 1536: J - 1 = 0.0011669672, int d_z(q/p) = -6.28318552 +1.1e-19 (lemma: -6.28318531), sup (p-|q|^2)/p^2 = 0.5000
+
+[1] three evaluations of T (fd is offset_check.fd_T on the 27 coefficients)
+  rho=0.3 theta=90 lam=1.0: fd 1.4677458873e-04 (C=-1.000000, r=0.017488)  vec 1.4677458920e-04  stereo 1.4677458920e-04  r=0.017484
+  rho=0.3 theta=60 lam=1.0: fd 5.1775647815e-04 (C=-1.000000, r=0.017488)  vec 5.1775647897e-04  stereo 5.1775647897e-04  r=0.017484
+  rho=0.3 theta=35 lam=0.6: fd 3.2449749464e-03 (C=-1.000000, r=0.017488)  vec 3.2449749473e-03  stereo 3.2449749473e-03  r=0.017484
+  rho=0.15 theta=90 lam=1.0: fd 1.2251378856e-05 (C=-1.000000, r=0.004318)  vec 1.2251379053e-05  stereo 1.2251379053e-05  r=0.004314
+  generic delta direction, rho=0.3 theta=70:
+    fd 3.3783343897e-02  vec 3.3783343898e-02  stereo 3.3783343898e-02
+
+[2] limit T/r -> (P/pi)(J-1) at theta = 90, 60, 30 degrees, delta = (0, rho/(pi sin theta))
+  (J-1)/2pi = 1.857177e-04
+  theta=90 rho=0.4     L=768   r=3.151e-02 min|h|/(rho^2/2)=1.000000 max|h|-P=-8.00e-02 T/rho^2=2.781435e-03 (T/rho^2-lead)/rho^2=+1.6223e-02 T/r=1.412286e-02 |T-Tstereo|/T=8.5e-16 sup(e)/rho^2=5.884e-03 delta_opt/(rho/(pi sin))=1.012663
+  theta=90 rho=0.2     L=768   r=7.696e-03 min|h|/(rho^2/2)=1.000000 max|h|-P=-2.00e-02 T/rho^2=8.247612e-04 (T/rho^2-lead)/rho^2=+1.5976e-02 T/r=4.286734e-03 |T-Tstereo|/T=6.2e-15 sup(e)/rho^2=5.864e-03 delta_opt/(rho/(pi sin))=1.003146
+  theta=90 rho=0.1     L=768   r=1.913e-03 min|h|/(rho^2/2)=1.000000 max|h|-P=-5.00e-03 T/rho^2=3.446734e-04 (T/rho^2-lead)/rho^2=+1.5896e-02 T/r=1.801796e-03 |T-Tstereo|/T=1.3e-14 sup(e)/rho^2=5.822e-03 delta_opt/(rho/(pi sin))=1.000782
+  theta=90 rho=0.05    L=800   r=4.776e-04 min|h|/(rho^2/2)=1.000000 max|h|-P=-1.25e-03 T/rho^2=2.251176e-04 (T/rho^2-lead)/rho^2=+1.5760e-02 T/r=1.178501e-03 |T-Tstereo|/T=1.3e-14 sup(e)/rho^2=5.707e-03 delta_opt/(rho/(pi sin))=1.000194
+  theta=90 rho=0.025   L=1600  r=1.193e-04 min|h|/(rho^2/2)=1.000000 max|h|-P=-3.13e-04 T/rho^2=1.954555e-04 (T/rho^2-lead)/rho^2=+1.5581e-02 T/r=1.023585e-03 |T-Tstereo|/T=8.0e-15 sup(e)/rho^2=5.707e-03 delta_opt/(rho/(pi sin))=1.000048
+  theta=90 rho=0.0125  L=3200  r=2.983e-05 min|h|/(rho^2/2)=1.000000 max|h|-P=-7.81e-05 T/rho^2=1.881211e-04 (T/rho^2-lead)/rho^2=+1.5382e-02 T/r=9.852636e-04 |T-Tstereo|/T=2.6e-14 sup(e)/rho^2=5.707e-03 delta_opt/(rho/(pi sin))=1.000012
+  theta=60 rho=0.4     L=768   r=3.151e-02 min|h|/(rho^2/2)=1.000000 max|h|-P=-8.00e-02 T/rho^2=8.876747e-03 (T/rho^2-lead)/rho^2=+5.4319e-02 T/r=4.507209e-02 |T-Tstereo|/T=4.6e-16 sup(e)/rho^2=6.915e-03 delta_opt/(rho/(pi sin))=0.973123 T-T90=9.752499e-04 identity(I2)=9.752499e-04
+  theta=60 rho=0.2     L=768   r=7.696e-03 min|h|/(rho^2/2)=1.000000 max|h|-P=-2.00e-02 T/rho^2=3.128622e-03 (T/rho^2-lead)/rho^2=+7.3573e-02 T/r=1.626116e-02 |T-Tstereo|/T=1.7e-15 sup(e)/rho^2=6.897e-03 delta_opt/(rho/(pi sin))=0.988519 T-T90=9.215441e-05 identity(I2)=9.215441e-05
+  theta=60 rho=0.1     L=768   r=1.913e-03 min|h|/(rho^2/2)=1.000000 max|h|-P=-5.00e-03 T/rho^2=1.138632e-03 (T/rho^2-lead)/rho^2=+9.5291e-02 T/r=5.952251e-03 |T-Tstereo|/T=1.5e-14 sup(e)/rho^2=6.871e-03 delta_opt/(rho/(pi sin))=0.995777 T-T90=7.939585e-06 identity(I2)=7.939585e-06
+  theta=60 rho=0.05    L=800   r=4.776e-04 min|h|/(rho^2/2)=1.000000 max|h|-P=-1.25e-03 T/rho^2=4.806727e-04 (T/rho^2-lead)/rho^2=+1.1798e-01 T/r=2.516344e-03 |T-Tstereo|/T=9.7e-15 sup(e)/rho^2=6.893e-03 delta_opt/(rho/(pi sin))=0.998587 T-T90=6.388878e-07 identity(I2)=6.388878e-07
+  theta=60 rho=0.025   L=1600  r=1.193e-04 min|h|/(rho^2/2)=1.000000 max|h|-P=-3.13e-04 T/rho^2=2.738545e-04 (T/rho^2-lead)/rho^2=+1.4102e-01 T/r=1.434154e-03 |T-Tstereo|/T=1.1e-14 sup(e)/rho^2=6.893e-03 delta_opt/(rho/(pi sin))=0.999555 T-T90=4.899933e-08 identity(I2)=4.899933e-08
+  theta=60 rho=0.0125  L=3200  r=2.983e-05 min|h|/(rho^2/2)=1.000000 max|h|-P=-7.81e-05 T/rho^2=2.113692e-04 (T/rho^2-lead)/rho^2=+1.6417e-01 T/r=1.107023e-03 |T-Tstereo|/T=6.4e-15 sup(e)/rho^2=6.893e-03 delta_opt/(rho/(pi sin))=0.999866 T-T90=3.632513e-09 identity(I2)=3.632513e-09
+  theta=30 rho=0.4     L=768   r=3.151e-02 min|h|/(rho^2/2)=1.000000 max|h|-P=-8.00e-02 T/rho^2=5.763924e-02 (T/rho^2-lead)/rho^2=+3.5908e-01 T/r=2.926659e-01 |T-Tstereo|/T=0.0e+00 sup(e)/rho^2=1.661e-02 delta_opt/(rho/(pi sin))=0.741503 T-T90=8.777249e-03 identity(I2)=8.777249e-03
+  theta=30 rho=0.2     L=768   r=7.696e-03 min|h|/(rho^2/2)=1.000000 max|h|-P=-2.00e-02 T/rho^2=2.155950e-02 (T/rho^2-lead)/rho^2=+5.3434e-01 T/r=1.120565e-01 |T-Tstereo|/T=3.8e-16 sup(e)/rho^2=1.657e-02 delta_opt/(rho/(pi sin))=0.885255 T-T90=8.293897e-04 identity(I2)=8.293897e-04
+  theta=30 rho=0.1     L=768   r=1.913e-03 min|h|/(rho^2/2)=1.000000 max|h|-P=-5.00e-03 T/rho^2=7.490300e-03 (T/rho^2-lead)/rho^2=+7.3046e-01 T/r=3.915589e-02 |T-Tstereo|/T=1.8e-15 sup(e)/rho^2=1.654e-02 delta_opt/(rho/(pi sin))=0.957470 T-T90=7.145627e-05 identity(I2)=7.145627e-05
+  theta=30 rho=0.05    L=800   r=4.776e-04 min|h|/(rho^2/2)=1.000000 max|h|-P=-1.25e-03 T/rho^2=2.525114e-03 (T/rho^2-lead)/rho^2=+9.3576e-01 T/r=1.321909e-02 |T-Tstereo|/T=2.4e-15 sup(e)/rho^2=1.656e-02 delta_opt/(rho/(pi sin))=0.985912 T-T90=5.749990e-06 identity(I2)=5.749990e-06
+  theta=30 rho=0.025   L=1600  r=1.193e-04 min|h|/(rho^2/2)=1.000000 max|h|-P=-3.13e-04 T/rho^2=9.010459e-04 (T/rho^2-lead)/rho^2=+1.1445e+00 T/r=4.718706e-03 |T-Tstereo|/T=1.7e-14 sup(e)/rho^2=1.655e-02 delta_opt/(rho/(pi sin))=0.995631 T-T90=4.409940e-07 identity(I2)=4.409940e-07
+  theta=30 rho=0.0125  L=3200  r=2.983e-05 min|h|/(rho^2/2)=1.000000 max|h|-P=-7.81e-05 T/rho^2=3.973539e-04 (T/rho^2-lead)/rho^2=+1.3545e+00 T/r=2.081097e-03 |T-Tstereo|/T=2.1e-14 sup(e)/rho^2=1.655e-02 delta_opt/(rho/(pi sin))=0.998699 T-T90=3.269262e-08 identity(I2)=3.269262e-08
+
+[3] delta = lam * delta*, limit (P/pi)(J - 1 + (lam-1)^2); and an orthogonal component delta_x = eta rho/pi: + eta^2
+  lam=+0.0 eta=0.0: T/r = 0.81863, 0.82886, 0.83268, 0.83397  -> predicted 0.83455
+  lam=-1.0 eta=0.0: T/r = 3.25149, 3.30744, 3.32653, 3.33265  -> predicted 3.33530
+  lam=+0.5 eta=0.0: T/r = 0.20915, 0.20889, 0.20913, 0.20928  -> predicted 0.20937
+  lam=+1.0 eta=1.0: T/r = 0.81354, 0.82757, 0.83236, 0.83389  -> predicted 0.83455
+
+[4] T is an exact quadratic in delta (three-point check at rho = 0.1, theta = 90)
+  delta=(0.0, 0.03183098861837907): T = 3.446734350348e-06, T(0) + delta.j/4pi + |delta|^2 perp/8pi = 3.446734350347e-06
+  delta=(0.013, 0.021): T = 4.506570488501e-04, T(0) + delta.j/4pi + |delta|^2 perp/8pi = 4.506570488501e-04
+  delta=(-0.02, 0.04): T = 7.304689210710e-04, T(0) + delta.j/4pi + |delta|^2 perp/8pi = 7.304689210710e-04
+
+[5] other admissible pairs: limit (P/pi)(J(A,b)-1), theta = 90
+  A=0.500000 b=0.343750: T/r = 0.011303, 0.009656, 0.009302, 0.009230  -> predicted 0.009214
+  A=0.654321 b=0.312500: T/r = 0.004292, 0.001808, 0.001185, 0.001030  -> predicted 0.000979
+  A=0.800000 b=0.200000: T/r = 0.048676, 0.045941, 0.045329, 0.045196  -> predicted 0.045162

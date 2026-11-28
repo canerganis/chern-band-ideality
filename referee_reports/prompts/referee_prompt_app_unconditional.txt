@@ -1,0 +1,13 @@
+You are a hostile referee. Work in this directory. Read files only. Do not run commands that modify anything and do not edit any file.
+
+Task: the LaTeX appendix paper/app_unconditional.tex was transcribed by an AI from the Markdown proof source proof_unconditional.md (Sections 1 to 5, 5b, patches of Section 10b) and proof_general.md (Lemma A, Lemma C2). It is meant to contain exactly the mathematics of the source, with the source's review patches merged, for the paper paper/main.tex. Content: Theorem U (liminf T/r >= 2/(pi d^2) for two band models) and Theorem U-prime (general lattice and hopping set). Extra point: the last remark contains a paragraph, added during assembly and not in the source, proving that a* = 1/4 (square lattice, nearest neighbour) and a* = 1/3 (triangular lattice, nearest neighbour) are upper bounds. Check that paragraph from scratch.
+
+Assume the transcription introduced errors and find them. Compare the appendix with the source statement by statement:
+1. Any statement, hypothesis, quantifier, constant, exponent, sign, inequality direction or domain that differs from the source. Quote both versions with their locations.
+2. Any step of the source that is missing from the appendix and is needed for the argument, and any patch of the source's review record that was not merged or was merged wrongly.
+3. Any step that the appendix adds beyond the source: is it correct?
+4. Any mathematical error or gap you find in the argument itself, whether or not it is also in the source. Say which.
+5. Any reference to a main-text theorem or lemma (by 
+ef label) whose statement in paper/main.tex does not match how the appendix uses it.
+
+Report format: a numbered list of findings, each with the exact place in both files, what is wrong, and the fix. Separate (A) errors that change or break the mathematics, (B) discrepancies with the source that do not break it, (C) minor points. If you find nothing in (A), say which three steps you trust least and why. Be concrete. No praise. Write the report in English.
