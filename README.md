@@ -31,7 +31,7 @@ No mathematician has read the proofs. The author is not a specialist in geometri
 | `proofs/` | The Markdown proof files the appendices were transcribed from, with their review records. |
 | `referee_reports/` | AI referee reports and the prompts they were given. |
 | `code/` | Python scripts, their saved outputs (`out_*.txt`) and saved model parameters (`*.npy`, `*.pt`, `*.json`). |
-| `notes/` | Working notes (`README_tr.md` is the project log, in Turkish). |
+| `notes/` | Working notes (`project_log.md` is the running project log; the notes are in Turkish). |
 
 Which text is authoritative: the appendices of the paper. The last referee round found gaps that were repaired there only; the files in `proofs/` still contain them (for example a missing hypothesis r to 0 in two corollaries, and the case a = 0 in the proof of the general lattice theorem).
 

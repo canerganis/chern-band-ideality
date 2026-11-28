@@ -1,13 +1,27 @@
 \documentclass[11pt]{article}
 
-\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.6cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{longtable}
 \usepackage{enumitem}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage[hidelinks]{hyperref}
+\definecolor{linkblue}{HTML}{1C5CAB}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Ideal quantum geometry versus band gap}
+\fancyhead[R]{\small\itshape\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{1.5em}
 \usepackage{url}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -559,7 +573,7 @@ The statements below about other papers are taken from our literature notes. Sev
 
 \section{The range one family: identities, Proposition~\ref{prop:J}, Theorem~\ref{thm:family}}\label{app:family}
 
-Source: \texttt{proof.md}, Sections 0 to 2 (translated from Turkish). In this appendix $\Dh=|h|+h_3$ (written $D$ in the source; renamed to avoid a clash with the gap) and $\nu=\rho^2/2$ (written $\mu$ in the source).
+Source: \texttt{proof.md}, Sections 0 to 2. In this appendix $\Dh=|h|+h_3$ (written $D$ in the source; renamed to avoid a clash with the gap) and $\nu=\rho^2/2$ (written $\mu$ in the source).
 
 \subsection{Two identities}
 $h:\Tor\to\R^3\setminus\{0\}$ is a real trigonometric polynomial of range at most $d$, $n=h/|h|$, $|\deg n|=1$, $T=(1/8\pi)\int|\nabla n|^2-1$, $r=\min|h|/\max|h|$. Write $h=(h_\perp,h_3)$ with $h_\perp=h_1+ih_2$, $\Dh=|h|+h_3$ and $w=h_\perp/\Dh$ (stereographic coordinate from the south pole). Fix the orientation, if necessary by the reflection $k_y\mapsto-k_y$, so that
@@ -598,7 +612,7 @@ Steps 3 and 4 give $T(\rho)/\rho^2\to J/2\pi$ (the inner disc contributes at mos
 
 \section{Theorems~\ref{thm:rangeD} and~\ref{thm:larged}}\label{app:rangeD}
 
-Source: \texttt{proof.md}, Sections 4b and 4c (translated from Turkish).
+Source: \texttt{proof.md}, Sections 4b and 4c.
 
 \subsection{Proof of Theorem~\ref{thm:rangeD}}
 Let $g_\rho$ be the family of Theorem~\ref{thm:family}; its longitudinal profile is $p=2-(1+\cos k_x)(1+\cos k_y)/2$. Write $w=\cos^2(k_x/2)\cos^2(k_y/2)$ and $c=2w-1$, so $p=1-c$. The multiplier is
@@ -955,20 +969,20 @@ Section~\ref{sec:uncertainty}, Theorem~\ref{thm:V}, Appendix~\ref{app:V} & \text
 (Q), Theorem~\ref{thm:Fprime}, Lemma~\ref{lem:Q1}, Appendix~\ref{app:Fprime} & \texttt{proof\_extremal\_reduction.md} (Q), Lemma 1, Theorem F$'$; review record patches 1 to 9 (Codex and Neon)\\
 Theorem~\ref{conj:linear} & \texttt{proof\_Q.md} Corollary Q1 (Theorem Q with \texttt{proof\_extremal\_reduction.md} Theorem F$'$); the question is \texttt{proof\_nband.md} Section 6.3; $N=2$ from \texttt{proof\_unconditional.md} Theorem U, Corollary U1\\
 (Q), Theorem~\ref{thm:Q}, Lemmas~\ref{lem:Q0} to~\ref{lem:QZ}, Propositions~\ref{prop:QD}, \ref{prop:QE}, Appendix~\ref{app:Q} & \texttt{proof\_Q.md} Theorem Q, Lemmas 0, A, A$'$, B, C, Z, Propositions D, E, Sections 1 to 7, patches P1 to P4 of its review record; status from that record, \texttt{out\_codex\_referee\_Q.txt} and \texttt{out\_agy\_referee\_Q.txt} (findings 1 to 6)\\
-Section~\ref{sec:manybody} & \texttt{many\_body.md} Sections 0 (corrected list), 1, 2, 3, 3b, 3c, 3d, 4, 6b [NUMERICAL]; Section 6 there is withdrawn and not used; \texttt{out\_fci\_boson\_pes.txt} for the entanglement counts; \texttt{README.md} ``2026-11-28 eklemeleri'' item 3 for the $3\times6$ fermion cluster\\
+Section~\ref{sec:manybody} & \texttt{many\_body.md} Sections 0 (corrected list), 1, 2, 3, 3b, 3c, 3d, 4, 6b [NUMERICAL]; Section 6 there is withdrawn and not used; \texttt{out\_fci\_boson\_pes.txt} for the entanglement counts; the project log (\texttt{notes/project\_log.md}), entries of 28 November 2026, item 3, for the $3\times6$ fermion cluster\\
 Numerical minimum $T\int F^2=0.6059$ & \texttt{proof\_uncertainty.md} review record patch 3 (\texttt{uncertainty\_opt.py}) [NUMERICAL]; the three orbital rerun is reported by the session lead only\\
-Related work on curvature fluctuation and on Rupflin and Woodward & \texttt{README.md} section ``2026-11-28 eklemeleri'' items 1, 2\\
+Related work on curvature fluctuation and on Rupflin and Woodward & the project log (\texttt{notes/project\_log.md}), entries of 28 November 2026, items 1 and 2\\
 Theorem~\ref{thm:E}, Lemma~\ref{lem:G} & \texttt{proof\_extremal.md} Theorem E, Lemma G$_m$\\
 Theorem~\ref{thm:F}, Corollary~\ref{cor:E2} & \texttt{proof\_extremal.md} Theorem F, Corollary E2 (patched)\\
 Lemmas~\ref{lem:bernsteinmatrix}, \ref{lem:gradient}, \ref{lem:lambdapi} & \texttt{proof\_nband.md} Lemmas 1, 2; \texttt{proof\_rigidity.md} Lemma 0\\
 Lemmas~\ref{lem:3interl} to~\ref{lem:3vec} & \texttt{proof\_three\_band.md} Lemmas 1, 2, 3, 4, 5, 6 (in this order)\\
-Section~\ref{sec:twoband} numerical observations & \texttt{README.md} table and Section ``Neye dayan\i yor''; \texttt{proof\_kappa1.md} Sections 6 and 7 item 2; \texttt{proof.md} Section 4b\\
+Section~\ref{sec:twoband} numerical observations & the project log (results table and the section on supporting checks); \texttt{proof\_kappa1.md} Sections 6 and 7 item 2; \texttt{proof.md} Section 4b\\
 Section~\ref{sec:physical} numbers & \texttt{three\_band.md} Section 1 [NUMERICAL]; \texttt{proof\_unconditional.md} Section 5b ``Physical reading''\\
-$T/r^2=4.07$ at $r=0.02205$ & \texttt{three\_band.md} Section 3 (third stage, \texttt{out\_nband\_mid\_stage3.txt}) [NUMERICAL]; the value 4.6 in \texttt{README.md} is the earlier second stage\\
+$T/r^2=4.07$ at $r=0.02205$ & \texttt{three\_band.md} Section 3 (third stage, \texttt{out\_nband\_mid\_stage3.txt}) [NUMERICAL]; the value 4.6 in the project log is the earlier second stage\\
 Numerical evidence (lowest band) & \texttt{three\_band.md} Section 4; \texttt{proof\_extremal.md} Section 7 C, D [NUMERICAL]\\
 $T/\lambda_\pi^2\approx0.208$ for a bubble family & \texttt{proof\_rigidity.md} Section 9 A [NUMERICAL]\\
-Open problem on $|C|=2$ & \texttt{README.md} ``Ayr\i\ g\"ozlem''; \texttt{out\_ideal\_deficit.json} [NUMERICAL]\\
-Related work & \texttt{genellemeler.md} Section 5; \texttt{three\_band.md} Section 6; \texttt{README.md}; \texttt{proof\_rigidity.md} Section 8\\
+Open problem on $|C|=2$ & the project log (section on the separate observation); \texttt{out\_ideal\_deficit.json} [NUMERICAL]\\
+Related work & \texttt{notes/generalisations.md} Section 5; \texttt{three\_band.md} Section 6; the project log; \texttt{proof\_rigidity.md} Section 8\\
 \bottomrule
 \end{longtable}}
 
