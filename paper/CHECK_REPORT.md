@@ -10,23 +10,23 @@ Verdicts: OK (matches the source), CHANGED (the paper said more than or differen
 |---|---|---|---|---|
 | 1 | Abstract, two band bounds 2/(πd²) and 31/(48d²) | proof_unconditional.md Thm U, Cor U1; proof.md Thm 3 | OK | none |
 | 2 | Abstract, range one limit 31/48 and unique profile | proof_kappa1.md Thm K, Cor K1, K2 | OK | none |
-| 3 | Abstract, "one step" computer assisted | proof_kappa1.md §9 items 6, 8; proof.md Önerme 1 | CHANGED | now "three steps", matching the intro paragraph |
-| 4 | Abstract, d²κ_d → 2/π | proof.md Teorem 4 (c) | OK | none |
+| 3 | Abstract, "one step" computer assisted | proof_kappa1.md §9 items 6, 8; proof.md Proposition 1 | CHANGED | now "three steps", matching the intro paragraph |
+| 4 | Abstract, d²κ_d → 2/π | proof.md Theorem 4 (c) | OK | none |
 | 5 | Abstract, T ≥ 2c_N r²/d², liminf T/r² ≥ 2/(πd²), extremal T/r² → ∞ | proof_rigidity.md Cor R2, S1, R3 and review 8b item 7 | OK | none |
 | 6 | Abstract and intro (v), "interior bands reach the quadratic law" | proof_three_band.md Thm 1, Thm 3, Cor 4 (one family, middle band, N = 3) | CHANGED | "at least one interior band attains the quadratic order" |
 | 7 | Abstract, "adding a multiple of the identity" | proof_three_band.md §4 (H′ = H + m(k)·1) | CHANGED | "m(k) times the identity" |
 | 8 | Abstract and intro (vii), extremal bands | proof_extremal.md Thm E, Thm F; proof_extremal_reduction.md Thm F′ | CHANGED | adds the reduction to (Q); says neither (M) nor (Q) is proved |
 | 9 | Abstract and intro (vi), Theorem V | proof_uncertainty.md Thm V (a), (b) | ADDED | statement, fixed N, no range or gap condition, one AI referee |
-| 10 | Intro, computer assisted steps | proof.md Önerme 1; disp_theory.md Prop 6; proof_kappa1.md Prop 5, Lemma 3.4 | CHANGED | names the sympy identities in cert_kappa1.py; list of results resting on Hélein now includes Cor three, Thm V, Thm F′; "three band theorems" replaced by Thm three and Thm D |
+| 10 | Intro, computer assisted steps | proof.md Proposition 1; disp_theory.md Prop 6; proof_kappa1.md Prop 5, Lemma 3.4 | CHANGED | names the sympy identities in cert_kappa1.py; list of results resting on Hélein now includes Cor three, Thm V, Thm F′; "three band theorems" replaced by Thm three and Thm D |
 | 11 | Intro, r = 0.285, T = 0.145 < 0.181 | README.md "Hopping range dependence" | OK | none |
 | 12 | Thm U (thm:U) statement | proof_unconditional.md Thm U, Cor U2, U3 | CHANGED | the "T/r → ∞" clause now states its hypothesis h_j → f·e_∞ for the whole sequence (U3) |
 | 13 | Thm U sketch: (5.1), (5.3), descent in at most ord f steps | proof_unconditional.md Prop 4, Thm U Steps 2, 3 | OK | none |
-| 14 | Prop J (prop:J), coefficients 23/40, −22/15, 32/15, b = 11/32, 31π/96 | proof.md Önerme 1 | OK | none |
-| 15 | Thm family (thm:family), r = (ρ²/4)(1 + O(ρ²)), T/r → 31/48; values 0.6147 to 0.6432 | proof.md Teorem 1 and its numerical check | OK | none |
-| 16 | Thm rangeD (thm:rangeD), factor 31π/96 ≈ 1.0145 | proof.md Teorem 3; proof_unconditional.md §8 | OK | none |
+| 14 | Prop J (prop:J), coefficients 23/40, −22/15, 32/15, b = 11/32, 31π/96 | proof.md Proposition 1 | OK | none |
+| 15 | Thm family (thm:family), r = (ρ²/4)(1 + O(ρ²)), T/r → 31/48; values 0.6147 to 0.6432 | proof.md Theorem 1 and its numerical check | OK | none |
+| 16 | Thm rangeD (thm:rangeD), factor 31π/96 ≈ 1.0145 | proof.md Theorem 3; proof_unconditional.md §8 | OK | none |
 | 17 | Thm K (thm:K) and sketch: κ(A) = max(2,4A)·min_b J/π, A = 0 gives L ≥ 1, 625 cells, slopes −97/840 and 247/210 | proof_kappa1.md Prop R, Lemmas 3.2 to 3.5, Prop 5 (cells 1 + 519 + 1 + 103 + 1), Remark after Prop 5 | OK | none |
 | 18 | "A human proof of the inequality is not known to us" | proof_kappa1.md §7 item 5 | OK | none |
-| 19 | Thm larged (thm:larged) (a), (b), (c) | proof.md Teorem 4 | OK | none |
+| 19 | Thm larged (thm:larged) (a), (b), (c) | proof.md Theorem 4 | OK | none |
 | 20 | "lower bound attained asymptotically as d → ∞" (DRAFT_REPORT point 3) | proof.md §4c "is sharp" | CHANGED | "asymptotically optimal as d → ∞ in the sense of (c)"; added that it is not attained at d = 1 (Thm K) and unknown for fixed d ≥ 2 |
 | 21 | J_1 = 1.01447, J_2 = 1.003393, J_3 = 1.001412, J_5 = 1.000467; d ≥ 183 | proof.md §4c numerics and "Reading" | OK | none |
 | 22 | Thm Uprime (thm:Uprime), a* = d²/2, 1/4, 1/3, bounds 4/π, 0.8270 | proof_unconditional.md §5b | OK | none |
@@ -35,7 +35,7 @@ Verdicts: OK (matches the source), CHANGED (the paper said more than or differen
 | 25 | Numerical observation (b): 0.0121, 0.0042, 0.0014, 0.0004; rate r^0.75 to r^0.9 | proof_kappa1.md §7 item 2 | OK | none |
 | 26 | Numerical observation (c): range two 0.1614 to 0.1617, 0.5 to 2 percent | proof.md §4b "Optimality check" | OK | none |
 | 27 | Physical reading, D/W ≤ r_h and T ≥ (2/(πd²) − o(1))·D/W | proof_unconditional.md §5b "Physical reading", Cor U1 patch | OK | added one sentence: D is the single particle direct gap (genellemeler.md §5, sixth search, item 3) |
-| 28 | Physical reading, T/r = 0.095 at r = 0.0058, crossover r ≈ 0.04, T ≈ 0.16 at r = 0.1 | three_band.md §1 [SAYISAL] | OK | none (already introduced as numerical) |
+| 28 | Physical reading, T/r = 0.095 at r = 0.0058, crossover r ≈ 0.04, T ≈ 0.16 at r = 0.1 | three_band.md §1 [NUMERICAL] | OK | none (already introduced as numerical) |
 | 29 | Physical reading, flat band | proof_three_band.md Prop 2 | OK | none |
 | 30 | Thm R (thm:R) | proof_rigidity.md Thm R | OK | none |
 | 31 | Cor R2 (cor:R2) | proof_rigidity.md Cor R1, R2; proof_nband.md Lemma 2 | OK | none |
