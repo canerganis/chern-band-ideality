@@ -2,7 +2,7 @@
 
 Draft, 28 November 2026. The proofs have not been read by an independent human expert.
 
-This repository holds the code, the saved outputs, the source proof files and the referee reports for the paper "Ideal quantum geometry versus band gap in finite range Chern bands with orbitals at the same position" (M. C. Erganis, draft). The PDF of the paper is distributed separately; a link will be added here. Its LaTeX source is in `paper/`.
+This repository holds the code, the saved outputs, the source proof files and the referee reports for the paper "Ideal quantum geometry versus band gap in finite range Chern bands with orbitals at the same position" (M. C. Erganis, draft). Paper (PDF): https://doi.org/10.5281/zenodo.24627516. Its LaTeX source is in `paper/`.
 
 ## What is claimed
 
@@ -53,7 +53,7 @@ python fci_boson_full_pes.py two 3 4 6 3 1.0 4         # entanglement counting
 
 ## Licence
 
-No licence has been chosen yet. Until one is added, all rights are reserved; reading, checking and citing are welcome.
+The paper is published on Zenodo under CC BY 4.0. No licence has been chosen yet for the code and the other files in this repository; until one is added, all rights are reserved for those. Reading, checking and citing are welcome.
 
 ## Contact
 
