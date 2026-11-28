@@ -345,7 +345,7 @@ has, for large Δ, a lowest band that is a bubble of size one in the plane of th
 
 Heuristic for the linear law [CONJECTURE, not a proof]. In the example the lowest band state near the bubble is [−t/(a·z) : 1 : −G·z] to leading order, where G = c/Δ₃ is the slope of the admixture of the third band, c ≤ dW/2 is the coupling and a = G·c is the Hessian that sets D ≈ a·λ². The admixture w₃ = −G·z cannot continue: it must stay small on the whole torus (an excursion of order one outside the bubble costs energy that is not available when T → 0), so it has to be cut off on some scale ρ₀ ≥ λ, and the cut off region contributes about G²ρ₀² to T. Together with the bubble's own λ²/2π: T ≳ max(1, G²)·λ², D ≈ G·c·λ², so D/T ≲ c·G/max(1, G²) ≤ dW/2. The same count with Bernstein's inequality for the trigonometric polynomial that plays the role of the coupling gives G = O(d). What is missing: a proof that the admixture has this two scale form, and a treatment of more than one intermediate band (a hierarchy of clusters at different distances).
 
-Earlier numerical evidence [INHERITED from the README, item 3 of "Kısıtların ötesi"]: for the lowest band a third orbital at the same position did not lower T at fixed r in a local optimisation. I did not rerun it.
+Earlier numerical evidence [INHERITED from the README, item 3 of "Beyond the constraints"]: for the lowest band a third orbital at the same position did not lower T at fixed r in a local optimisation. I did not rerun it.
 
 ### 6.4 Is (1) false? What a counterexample would need
 

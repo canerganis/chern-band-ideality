@@ -18,7 +18,7 @@ Verdicts: OK (matches the source), CHANGED (the paper said more than or differen
 | 8 | Abstract and intro (vii), extremal bands | proof_extremal.md Thm E, Thm F; proof_extremal_reduction.md Thm F′ | CHANGED | adds the reduction to (Q); says neither (M) nor (Q) is proved |
 | 9 | Abstract and intro (vi), Theorem V | proof_uncertainty.md Thm V (a), (b) | ADDED | statement, fixed N, no range or gap condition, one AI referee |
 | 10 | Intro, computer assisted steps | proof.md Önerme 1; disp_theory.md Prop 6; proof_kappa1.md Prop 5, Lemma 3.4 | CHANGED | names the sympy identities in cert_kappa1.py; list of results resting on Hélein now includes Cor three, Thm V, Thm F′; "three band theorems" replaced by Thm three and Thm D |
-| 11 | Intro, r = 0.285, T = 0.145 < 0.181 | README.md "Erim bağımlılığı" | OK | none |
+| 11 | Intro, r = 0.285, T = 0.145 < 0.181 | README.md "Hopping range dependence" | OK | none |
 | 12 | Thm U (thm:U) statement | proof_unconditional.md Thm U, Cor U2, U3 | CHANGED | the "T/r → ∞" clause now states its hypothesis h_j → f·e_∞ for the whole sequence (U3) |
 | 13 | Thm U sketch: (5.1), (5.3), descent in at most ord f steps | proof_unconditional.md Prop 4, Thm U Steps 2, 3 | OK | none |
 | 14 | Prop J (prop:J), coefficients 23/40, −22/15, 32/15, b = 11/32, 31π/96 | proof.md Önerme 1 | OK | none |
@@ -27,13 +27,13 @@ Verdicts: OK (matches the source), CHANGED (the paper said more than or differen
 | 17 | Thm K (thm:K) and sketch: κ(A) = max(2,4A)·min_b J/π, A = 0 gives L ≥ 1, 625 cells, slopes −97/840 and 247/210 | proof_kappa1.md Prop R, Lemmas 3.2 to 3.5, Prop 5 (cells 1 + 519 + 1 + 103 + 1), Remark after Prop 5 | OK | none |
 | 18 | "A human proof of the inequality is not known to us" | proof_kappa1.md §7 item 5 | OK | none |
 | 19 | Thm larged (thm:larged) (a), (b), (c) | proof.md Teorem 4 | OK | none |
-| 20 | "lower bound attained asymptotically as d → ∞" (DRAFT_REPORT point 3) | proof.md §4c "keskindir" | CHANGED | "asymptotically optimal as d → ∞ in the sense of (c)"; added that it is not attained at d = 1 (Thm K) and unknown for fixed d ≥ 2 |
-| 21 | J_1 = 1.01447, J_2 = 1.003393, J_3 = 1.001412, J_5 = 1.000467; d ≥ 183 | proof.md §4c numerics and "Okunuşu" | OK | none |
+| 20 | "lower bound attained asymptotically as d → ∞" (DRAFT_REPORT point 3) | proof.md §4c "is sharp" | CHANGED | "asymptotically optimal as d → ∞ in the sense of (c)"; added that it is not attained at d = 1 (Thm K) and unknown for fixed d ≥ 2 |
+| 21 | J_1 = 1.01447, J_2 = 1.003393, J_3 = 1.001412, J_5 = 1.000467; d ≥ 183 | proof.md §4c numerics and "Reading" | OK | none |
 | 22 | Thm Uprime (thm:Uprime), a* = d²/2, 1/4, 1/3, bounds 4/π, 0.8270 | proof_unconditional.md §5b | OK | none |
 | 23 | Slopes 5/3, 5/6 numerical | genellemeler.md §1; proof_unconditional.md §5b table | OK | none |
 | 24 | Numerical observation (a): 0.417 at r ≈ 0.94; 0.643 at r = 0.0045; A ≈ 0.4534; 0.6369 | README.md table; proof_kappa1.md §6 item 5 | OK | none |
 | 25 | Numerical observation (b): 0.0121, 0.0042, 0.0014, 0.0004; rate r^0.75 to r^0.9 | proof_kappa1.md §7 item 2 | OK | none |
-| 26 | Numerical observation (c): range two 0.1614 to 0.1617, 0.5 to 2 percent | proof.md §4b "En iyilik sınaması" | OK | none |
+| 26 | Numerical observation (c): range two 0.1614 to 0.1617, 0.5 to 2 percent | proof.md §4b "Optimality check" | OK | none |
 | 27 | Physical reading, D/W ≤ r_h and T ≥ (2/(πd²) − o(1))·D/W | proof_unconditional.md §5b "Physical reading", Cor U1 patch | OK | added one sentence: D is the single particle direct gap (genellemeler.md §5, sixth search, item 3) |
 | 28 | Physical reading, T/r = 0.095 at r = 0.0058, crossover r ≈ 0.04, T ≈ 0.16 at r = 0.1 | three_band.md §1 [SAYISAL] | OK | none (already introduced as numerical) |
 | 29 | Physical reading, flat band | proof_three_band.md Prop 2 | OK | none |
@@ -68,11 +68,11 @@ Verdicts: OK (matches the source), CHANGED (the paper said more than or differen
 | 58 | Thm V (c) "2/3 is the value of the free bubble", "c′_N must tend to 0" | proof_uncertainty.md Thm V (c), §0; referee finding 4 | CHANGED (not carried over) | the paper says 2/3 is a product of two asymptotic lower bounds, not known to be approached; the Landau level argument is dropped |
 | 59 | Thm V numerics: 1.032 ... 0.675, limit near 0.676, "minimum 0.6655 below 2/3" | proof_uncertainty.md §3 table; referee finding 9; uncertainty_check.py line 12 (grid L = 40/ρ, step 2πρ/40) | CHANGED | values reported as grid samples; the claim that the product drops below 2/3 at finite T is not made; (2/3)(31π/96) = 0.676 marked as not proved |
 | 60 | Thm V three band values 1.56 to 1.9 | proof_uncertainty.md §3 last paragraph | OK | reported as coarse grid |
-| 61 | Status table, definition of "proved" | README.md "Kanıtlanmayanlar"; proof_general.md and disp_theory.md headers | CHANGED | "proved" now means a written proof exists; readings go to Notes; inherited lemmas of proof_general.md and disp_theory.md had no separate referee; added "conditional" and "numerical" |
+| 61 | Status table, definition of "proved" | README.md "Unproved items"; proof_general.md and disp_theory.md headers | CHANGED | "proved" now means a written proof exists; readings go to Notes; inherited lemmas of proof_general.md and disp_theory.md had no separate referee; added "conditional" and "numerical" |
 | 62 | Status table referee counts (DRAFT_REPORT point 8) | review records of each proof file; README.md | CHANGED | added: Thm U′ one referee with three repairs; Prop logbound one referee; Thm S two referees and the doubted selection step; Thm D row (one referee); Cor R3 note (referee verdicts name R, S, R2, not R3); Cor three row; V, F′ rows with the Codex note; Thm F row marked conditional |
-| 63 | Related work, Jackson Möller Roy | README.md; genellemeler.md §4 "Çözüldü" | CHANGED | added that their ⟨T⟩ differs from ours by A_BZ/2π |
+| 63 | Related work, Jackson Möller Roy | README.md; genellemeler.md §4 "Resolved" | CHANGED | added that their ⟨T⟩ differs from ours by A_BZ/2π |
 | 64 | Related work, Jackson Bauer Roy (DRAFT_REPORT point 9) | genellemeler.md §5, sixth search, item 4 (Eq. 40 taken from the source) | CHANGED | now states the flux expansion and that the normalisation match was not checked |
-| 65 | Related work, Roberts Lemma 3.1 (DRAFT_REPORT point 9) | genellemeler.md §5 item 5; README.md "Neye dayanıyor" item 5 | CHANGED | records that the lemma was read from a page image and that the normalisation match is ours |
+| 65 | Related work, Roberts Lemma 3.1 (DRAFT_REPORT point 9) | genellemeler.md §5 item 5; README.md "What it rests on" item 5 | CHANGED | records that the lemma was read from a page image and that the normalisation match is ours |
 | 66 | Related work, curvature fluctuation | proof_uncertainty.md §4 item 4; three_band.md §6; genellemeler.md §5 item 1 | ADDED | says prior work for Thm V was not searched |
 | 67 | Related work, all "we did not find" statements (DRAFT_REPORT point 10) | genellemeler.md §5; three_band.md §6; README.md | OK | no novelty claim beyond "we did not find"; status table wording "new" replaced by "source file dated 2026-11-28" |
 | 68 | Displaced orbitals: r = 0.26, T = 1.4e-4 against 0.133; 0.728√r (DRAFT_REPORT point 11) | genellemeler.md §3 table; disp_theory.md §0 | OK | none (numerical, out of scope) |
@@ -80,7 +80,7 @@ Verdicts: OK (matches the source), CHANGED (the paper said more than or differen
 | 70 | Open problem 6 | proof_extremal.md §10; proof_extremal_reduction.md | CHANGED | adds (Q) |
 | 71 | Open problem on Thm V | proof_uncertainty.md §4 | ADDED | infimum of T(1 + σ_F²), attainment of 2/3, dependence of c′_N on N |
 | 72 | Open problem 7, regularity "should exist in the literature" | proof_rigidity.md §8 item 1 | CHANGED | "we expect ... we have not located one" |
-| 73 | Open problem 9, C = 2 "interior minimum" (DRAFT_REPORT point 5) | README.md "Ayrı gözlem"; out_ideal_deficit.json; ideal_deficit.py header | CHANGED | "interior" is correct in the sense that the minimum over all range 1 models sits at a model with positive gap ratio (r = 0.61, 0.33, 0.34), not at r → 0; T is defined with −\|C\|; polished values agree to about 1e-13 for N = 2, 3, 4; labelled numerical |
+| 73 | Open problem 9, C = 2 "interior minimum" (DRAFT_REPORT point 5) | README.md "Separate observation"; out_ideal_deficit.json; ideal_deficit.py header | CHANGED | "interior" is correct in the sense that the minimum over all range 1 models sits at a model with positive gap ratio (r = 0.61, 0.33, 0.34), not at r → 0; T is defined with −\|C\|; polished values agree to about 1e-13 for N = 2, 3, 4; labelled numerical |
 | 74 | Appendix A (proof of Thm family) | proof.md §0 to §2 | OK | none |
 | 75 | Appendix B (Thms rangeD, larged), numbers for d = 2 and d = 5 | proof.md §4b, §4c | OK | none |
 | 76 | Appendix E, Lemmas bernsteinmatrix, gradient, lambdapi | proof_nband.md Lemmas 1, 2; proof_rigidity.md Lemma 0 | OK | none |
@@ -92,7 +92,7 @@ Verdicts: OK (matches the source), CHANGED (the paper said more than or differen
 | 82 | DRAFT_REPORT point 4 (quadratic upper bound only for the N = 3 middle band) | proof_three_band.md Cor 4, Cor 5 item 1 | OK | the paper keeps it restricted |
 | 83 | DRAFT_REPORT point 6 (notation r_h, κ±_d, 𝒟, ν, 𝒯_d) | proof.md §0, §4c | NOTE | notation is the paper's own; it is defined where used and Appendix A states the renaming |
 | 84 | DRAFT_REPORT point 7 (Thms U, K depend on proof_general.md and disp_theory.md) | proof_general.md Lemmas A, B, B1, A3, C2; disp_theory.md Lemmas 1, 2, Prop 6 | OK | labels in the placeholders exist in those files |
-| 86 | Provenance paragraph, "checked by independent AI referees" | review records of all proof files; README.md "Kanıtlanmayanlar" | CHANGED | now "most of them were read by one or two AI referees ... some inherited lemmas were checked only by the AI authors" |
+| 86 | Provenance paragraph, "checked by independent AI referees" | review records of all proof files; README.md "Unproved items" | CHANGED | now "most of them were read by one or two AI referees ... some inherited lemmas were checked only by the AI authors" |
 | 85 | DRAFT_REPORT point 12 (omitted references) | genellemeler.md §5 | NOTE | not added: 2611.23409, 2608.24013, 2606.07323, 1910.08429 are named in the notes but not cited in the paper |
 
 Claims checked: 86. Changed: 31 (the 28 CHANGED lines plus the small edits recorded in lines 27, 50 and 67). Added: 9 (lines 9, 53, 54, 55, 56, 57, 66, 71, 80).
