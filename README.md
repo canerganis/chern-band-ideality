@@ -2,7 +2,7 @@
 
 Draft, 28 November 2026. The proofs have not been read by an independent human expert.
 
-This repository holds the code, the saved outputs, the source proof files and the referee reports for the paper "Ideal quantum geometry versus band gap in finite range Chern bands with orbitals at the same position" (M. C. Erganis, draft). Paper (PDF): https://doi.org/10.5281/zenodo.24627516. Its LaTeX source is in `paper/`.
+This repository holds the code, the saved outputs, the source proof files and the referee reports for the paper "Ideal quantum geometry versus band gap in finite range Chern bands with orbitals at the same position" (M. C. Erganis, draft). Paper: https://hub.valency.io/works/W_nuyt5nq3 (Valency Hub) and https://doi.org/10.5281/zenodo.24627516 (Zenodo, same PDF). Its LaTeX source is in `paper/`.
 
 ## What is claimed
 
