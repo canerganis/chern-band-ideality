@@ -10,7 +10,7 @@ Claude did the mathematics. GPT and Gemini were the referees, with one instructi
 
 Three days later I had a law that several hundred searches and about fifty papers did not turn up, a 97 page proof, and one strange number: 31/48.
 
-This repository is the full record: the LaTeX source of the paper, the proof files, about 80 scripts with their saved outputs, and every referee report next to the prompt it was given. The paper is on [Valency Hub](https://hub.valency.io/works/W_nuyt5nq3) and [Zenodo](https://doi.org/10.5281/zenodo.24627516), and there is a [short version on X](https://x.com/ErganisCan/status/2126742588199944365).
+This repository is the full record: the LaTeX source of the paper, the proof files, about 80 scripts with their saved outputs, the AI referee reports with the prompts of the final rounds, and a Lean 4 proof of the constant 31/48. The paper is on [Valency Hub](https://hub.valency.io/works/W_nuyt5nq3) and [Zenodo](https://doi.org/10.5281/zenodo.24627516), and there is a [short version on X](https://x.com/ErganisCan/status/2126742588199944365).
 
 ## The result in one line
 
@@ -22,13 +22,15 @@ An ideal band makes electrons behave as if they sat in a huge magnetic field, wi
 
 For hopping to nearest and diagonal neighbours the best possible constant is known exactly. 31/48. Not 0.65. Exactly 31/48, proved with a computer certificate in exact arithmetic.
 
+The inequality behind 31/48 is also proved in Lean 4 with Mathlib, so it no longer rests on trust in any AI or person. No `sorry`, no `native_decide`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. See [lean/](lean/). What Lean does not check: the reduction from the band problem to this one variable inequality, and that the closed forms equal the integrals over the torus (checked symbolically in `exact_J_A.py`).
+
 ## What the AI did that I did not expect
 
 1. **It withdrew its own claim.** Early on it announced a power law for the energy of interacting particles. Its own follow up tests contradicted that, and it took the claim back. See [notes/many_body.md](notes/many_body.md).
 2. **It found prior work against itself.** Part of its hardest theorem turned out to be already published this year (Rupflin and Woodward, [arXiv:2603.25361](https://arxiv.org/abs/2603.25361)). The paper says so and claims only what is new.
 3. **It lost arguments to the other models.** The referees found real gaps: a missing hypothesis with a counterexample ([report](referee_reports/codex_high_referee_app_unconditional.md)), a division by something that can be zero, a wrong norm that both referees caught independently ([report](referee_reports/agy_referee_app_rigidity.md)). All were repaired, and no main result changed its conclusion.
 
-Every referee report is in [referee_reports/](referee_reports/), with the prompts in [referee_reports/prompts/](referee_reports/prompts/).
+All 21 referee reports are in [referee_reports/](referee_reports/). The prompts of the final rounds, which cover 16 of them, are in [referee_reports/prompts/](referee_reports/prompts/). The prompts of the five earliest reports were not saved.
 
 ## All findings
 
@@ -37,7 +39,7 @@ Setting: tight binding models with short range hopping and all orbitals at one s
 | | Result | How it is supported |
 |---|---|---|
 | 1 | **The law.** For two orbitals per site, T ≥ (2/πd²) × gap/bandwidth as the gap ratio becomes small. | written proof |
-| 2 | **The exact constant.** For range one the best constant is 31/48, 1.4 percent above the general bound. | written proof with a certificate in exact rational arithmetic |
+| 2 | **The exact constant.** For range one the best constant is 31/48, 1.4 percent above the general bound. | written proof with a certificate in exact rational arithmetic; the inequality behind it is proved in Lean 4 |
 | 3 | **The loophole.** A band in the middle of the spectrum escapes: an explicit three orbital model has T ≈ 16 × (gap/bandwidth)². Every band obeys a square law bound, so the exponent two is optimal. | written proof |
 | 4 | **No loophole at the edges.** The lowest and highest bands stay on a linear law for any number of orbitals. | written proof, the hardest one here |
 | 5 | **A second trade-off.** T × (1 + σ²) ≥ 2/3 in the limit of small T, with σ² the relative variance of the Berry curvature. Nearly ideal and evenly curved cannot both hold. | written proof |
@@ -51,7 +53,7 @@ Two design rules follow. Put the target band in the middle of the spectrum, not 
 
 ## Limits
 
-1. No human expert has checked the proofs. I am not a geometric analyst and cannot vouch for them myself.
+1. No human expert has checked the proofs. I am not a geometric analyst and cannot vouch for them myself. The only part checked by a machine is the one variable inequality behind 31/48.
 2. No experiment has tested any of it.
 3. The law is for orbitals that sit at one site and for small gap ratio, and the formula above is for two orbitals per site. Moiré materials, MoTe2 included, have displaced orbitals and are outside it.
 4. The interacting results are simulations on small clusters.
@@ -66,6 +68,7 @@ If you find an error, or know a reference that already contains one of these res
 | 10 minutes | the two page summary for readers who know harmonic maps, second file on the [Zenodo record](https://doi.org/10.5281/zenodo.24627516). It says where an error is most likely. |
 | an hour | Sections 1 to 7 of the [paper](https://hub.valency.io/works/W_nuyt5nq3), then one referee report |
 | a terminal | `cd code` then `python cert_kappa1.py`, the certificate behind 31/48. It runs in about a second. |
+| Lean 4 | `cd lean`, `lake exe cache get`, `lake build`. The statement is in `lean/Qgeo/Main.lean`, the definitions in `lean/Qgeo/Defs.lean`, about 50 lines together. |
 
 ## Contents
 
@@ -76,6 +79,7 @@ If you find an error, or know a reference that already contains one of these res
 | `referee_reports/` | AI referee reports and the prompts they were given, unedited apart from the removal of local file paths. |
 | `code/` | Python scripts, their saved outputs (`out_*.txt`) and saved model parameters (`*.npy`, `*.pt`, `*.json`). |
 | `notes/` | Working notes and the project log. |
+| `lean/` | Lean 4 and Mathlib proof of the inequality behind 31/48 (Proposition 5 of Appendix K), with `STATUS.md` describing what is proved and where it departs from the Python certificate. |
 
 Which text is authoritative: the appendices of the paper. The last referee round found gaps that were repaired there only, so the files in `proofs/` still contain them. `notes/project_log.md`, `notes/generalisations.md`, `notes/three_band.md`, `proofs/proof.md` and two early referee reports were written in Turkish and are given here in English translation, with formulas and numbers unchanged.
 
@@ -108,7 +112,7 @@ python fci_boson_full_pes.py two 3 4 6 3 1.0 4         # entanglement counting
 
 ## Acknowledgements
 
-Muhammet Can Erganis chose the problem, set the rules, directed the work and decided what to keep. Claude (Anthropic; Fable 5.2 as lead, with Opus and Sonnet agents) wrote the proofs, the code, the numerics and the text. GPT 6.2 Astra (OpenAI, through Codex) and Gemini 4 Neon (Google) acted as hostile referees of the proof files and of the appendices. The proofs have not yet been read by an independent human expert, and the repairs made after the last referee round have not been reread.
+Muhammet Can Erganis chose the problem, set the rules, directed the work and decided what to keep. Claude (Anthropic; Fable 5.2 as lead, with Opus and Sonnet agents) wrote the proofs, the code, the numerics and the text. GPT 6.2 Astra (OpenAI, through Codex) and Gemini 4 Neon (Google) acted as hostile referees of the proof files and of the appendices. Claude (Opus) wrote the Lean formalization, which the Lean kernel checked. The proofs have not yet been read by an independent human expert, and the repairs made after the last referee round have not been reread.
 
 ## Licence
 
