@@ -53,7 +53,7 @@ Two design rules follow. Put the target band in the middle of the spectrum, not 
 
 ## Limits
 
-1. No human expert has checked the proofs. I am not a geometric analyst and cannot vouch for them myself. The only part checked by a machine is the computation behind 31/48 for the one parameter family of profiles.
+1. No human expert has checked the proofs. I am not a geometric analyst and cannot vouch for them myself. The parts checked by a machine are the computation behind 31/48 and two lemmas of its reduction (see [lean/](lean/)); the bubble analysis and the rest of the paper are not.
 2. No experiment has tested any of it.
 3. The law is for orbitals that sit at one site and for small gap ratio, and the formula above is for two orbitals per site. Moiré materials, MoTe2 included, have displaced orbitals and are outside it.
 4. The interacting results are simulations on small clusters.
