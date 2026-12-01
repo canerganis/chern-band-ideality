@@ -20,9 +20,9 @@ A lattice with short range hopping cannot have a band that is both ideal and wid
 
 An ideal band makes electrons behave as if they sat in a huge magnetic field, with no magnet. It is the route to fractional quantum Hall states at zero field, seen in twisted MoTe2 in 2023, and everyone wants bands closer to it. This law says what that costs: every step toward ideal is paid for in band gap.
 
-For hopping to nearest and diagonal neighbours the best possible constant is known exactly. 31/48. Not 0.65. Exactly 31/48, proved with a computer certificate in exact arithmetic.
+For hopping to nearest and diagonal neighbours the best possible constant is known exactly. 31/48. Not 0.65. Exactly 31/48, proved with exact computer algebra and an inequality that can now be checked by hand.
 
-The three computer assisted steps behind 31/48 are also proved in Lean 4 with Mathlib, starting from the integral over the torus, so they no longer rest on trust in any AI or person. No `sorry`, no `native_decide`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. See [lean/](lean/). Lean also proves that the one parameter family of profiles is enough (Lemma appK:sym), that a cubic term in the profile is excluded (Lemma appK:cubic) and the value π/2 of the case A = 0. Together: for every normalised range one profile pair the reduced bound is at least 31/48, with one hypothesis at A = 0 that comes from the bubble analysis. What Lean does not check: Proposition appK:R, the bubble steps of Lemma appK:A0 and the reduction from the band problem; these use the sequence of maps and its bubble, for which Mathlib has no theory.
+Everything computational behind 31/48 is also proved in Lean 4 with Mathlib, starting from the integral over the torus, so they no longer rest on trust in any AI or person. No `sorry`, no `native_decide`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. See [lean/](lean/). Lean also proves that the one parameter family of profiles is enough (Lemma appK:sym), that a cubic term in the profile is excluded (Lemma appK:cubic) and the value π/2 of the case A = 0. Together: for every normalised range one profile pair the reduced bound is at least 31/48, with one hypothesis at A = 0 that comes from the bubble analysis. What Lean does not check: Proposition appK:R, the bubble steps of Lemma appK:A0 and the reduction from the band problem; these use the sequence of maps and its bubble, for which Mathlib has no theory.
 
 ## What the AI did that I did not expect
 
@@ -39,7 +39,7 @@ Setting: tight binding models with short range hopping and all orbitals at one s
 | | Result | How it is supported |
 |---|---|---|
 | 1 | **The law.** For two orbitals per site, T ≥ (2/πd²) × gap/bandwidth as the gap ratio becomes small. | written proof |
-| 2 | **The exact constant.** For range one the best constant is 31/48, 1.4 percent above the general bound. | written proof with a certificate in exact rational arithmetic; its three computer assisted steps are proved in Lean 4 from the torus integral |
+| 2 | **The exact constant.** For range one the best constant is 31/48, 1.4 percent above the general bound. | written proof; its two computer assisted steps and the final inequality (proved by hand since version 4) are also proved in Lean 4 from the torus integral |
 | 3 | **The loophole.** A band in the middle of the spectrum escapes: an explicit three orbital model has T ≈ 16 × (gap/bandwidth)². Every band obeys a square law bound, so the exponent two is optimal. | written proof |
 | 4 | **No loophole at the edges.** The lowest and highest bands stay on a linear law for any number of orbitals. | written proof, the hardest one here |
 | 5 | **A second trade-off.** T × (1 + σ²) ≥ 2/3 in the limit of small T, with σ² the relative variance of the Berry curvature. Nearly ideal and evenly curved cannot both hold. | written proof |
@@ -67,7 +67,7 @@ If you find an error, or know a reference that already contains one of these res
 | 2 minutes | this page |
 | 10 minutes | the two page summary for readers who know harmonic maps, second file on the [Zenodo record](https://doi.org/10.5281/zenodo.24627516). It says where an error is most likely. |
 | an hour | Sections 1 to 7 of the [paper](https://hub.valency.io/works/W_nuyt5nq3), then one referee report |
-| a terminal | `cd code` then `python cert_kappa1.py`, the certificate behind 31/48. It runs in about a second. |
+| a terminal | `cd code` then `python check_kappa_hand_exact.py`, the exact checks of the hand proof of the inequality behind 31/48, or `python cert_kappa1.py`, the older interval certificate. Each runs in seconds. |
 | Lean 4 | `cd lean`, `lake exe cache get`, `lake build`. The statement is in `lean/Qgeo/Main.lean`, the definitions in `lean/Qgeo/Defs.lean`, about 50 lines together. |
 
 ## Contents
@@ -89,7 +89,8 @@ Python 3.12 with numpy, scipy, torch, numba, sympy. Run from `code/`. Everything
 
 ```
 python exact_J.py            # the integral 31 pi/96, exact rational arithmetic
-python cert_kappa1.py        # certificate for the range one constant 31/48
+python check_kappa_hand_exact.py  # exact checks of the hand proof behind 31/48
+python cert_kappa1.py        # older interval certificate for the same inequality
 python check_proof.py        # numerical checks of the steps of the first proof file
 python three_band.py         # three band family, T/r^2
 python rigidity_check.py all # checks for the bubble scale bound
