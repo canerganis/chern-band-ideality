@@ -12,8 +12,9 @@ The definitions it uses are in `Qgeo/Defs.lean` (about 40 lines):
 * `Φ A = j0 A - j1 A ^ 2 / (4 * j2 A)` and `κ A = max 2 (4 * A) * Φ A`: Definition
   `appK:defkappa`.
 
-Out of scope: the reduction from the band problem to this inequality, the identification of the
-closed forms with the torus integrals (`exact_J_A.py`), and the value `κ(1/2) = 31/48`. At
+Out of scope here: the reduction from the band problem to this inequality and the value
+`κ(1/2) = 31/48`. (The identification of the closed forms with the torus integrals is proved in
+`Qgeo/TorusMain.lean`, `J_closed`; the integral-defined version is `kappaInt_gt` there.) At
 `A = 1/2` the closed forms divide by zero and Lean's convention `x / 0 = 0` gives `κ(1/2) = 0`,
 so "equality only at `A = 1/2`" is not part of this statement.
 

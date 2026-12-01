@@ -12,7 +12,7 @@ The closed forms of Lemma `appK:closed` divide by `(2A-1)²`, so at `A = 1/2` th
 * `kappat_half`: `κt (1/2) = 31/48`.
 * `kappat_min`: `31/48 ≤ κt A` for `A > 0`, with equality iff `A = 1/2`
   (the full statement of Proposition `appK:prop5` for these forms; that they equal the torus
-  integrals at `A = 1/2` is, as for the closed forms elsewhere, not formalized).
+  integrals, also at `A = 1/2`, is `Jint_eq_jt` in `Qgeo/TorusMain.lean`).
 * `kappa_tendsto_half`: the closed-form `κ` tends to `31/48` as `A → 1/2`, `A ≠ 1/2`; so `κt` is
   the continuous extension of `κ`, not an arbitrary choice at `1/2`.
 -/
@@ -55,7 +55,7 @@ theorem kappat_half : κt (1 / 2) = 31 / 48 := by
   norm_num
 
 /-- Proposition `appK:prop5` in full, for the forms of eq. `appK:33` (their identification with
-the torus integrals is not formalized). -/
+the torus integrals is `Jint_eq_jt` in `Qgeo/TorusMain.lean`). -/
 theorem kappat_min {A : ℝ} (h0 : 0 < A) : 31 / 48 ≤ κt A ∧ (κt A = 31 / 48 ↔ A = 1 / 2) := by
   by_cases h : A = 1 / 2
   · subst h; rw [kappat_half]; simp

@@ -1,6 +1,6 @@
 # 3 days, 3 AI models, 1 open physics problem. They came back with a new law and the number 31/48.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24627516.svg)](https://doi.org/10.5281/zenodo.24627516)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24627515.svg)](https://doi.org/10.5281/zenodo.24627515)
 
 ![Distance from an ideal band against band gap over bandwidth](assets/cover.png)
 
@@ -22,7 +22,7 @@ An ideal band makes electrons behave as if they sat in a huge magnetic field, wi
 
 For hopping to nearest and diagonal neighbours the best possible constant is known exactly. 31/48. Not 0.65. Exactly 31/48, proved with a computer certificate in exact arithmetic.
 
-The inequality behind 31/48 is also proved in Lean 4 with Mathlib, so it no longer rests on trust in any AI or person. No `sorry`, no `native_decide`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. See [lean/](lean/). What Lean does not check: the reduction from the band problem to this one variable inequality, and that the closed forms equal the integrals over the torus (checked symbolically in `exact_J_A.py`).
+The three computer assisted steps behind 31/48 are also proved in Lean 4 with Mathlib, starting from the integral over the torus, so they no longer rest on trust in any AI or person. No `sorry`, no `native_decide`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. See [lean/](lean/). What Lean does not check: that the one parameter family of profiles is enough (Lemma appK:sym) and the reduction from the band problem to it.
 
 ## What the AI did that I did not expect
 
@@ -39,7 +39,7 @@ Setting: tight binding models with short range hopping and all orbitals at one s
 | | Result | How it is supported |
 |---|---|---|
 | 1 | **The law.** For two orbitals per site, T ≥ (2/πd²) × gap/bandwidth as the gap ratio becomes small. | written proof |
-| 2 | **The exact constant.** For range one the best constant is 31/48, 1.4 percent above the general bound. | written proof with a certificate in exact rational arithmetic; the inequality behind it is proved in Lean 4 |
+| 2 | **The exact constant.** For range one the best constant is 31/48, 1.4 percent above the general bound. | written proof with a certificate in exact rational arithmetic; its three computer assisted steps are proved in Lean 4 from the torus integral |
 | 3 | **The loophole.** A band in the middle of the spectrum escapes: an explicit three orbital model has T ≈ 16 × (gap/bandwidth)². Every band obeys a square law bound, so the exponent two is optimal. | written proof |
 | 4 | **No loophole at the edges.** The lowest and highest bands stay on a linear law for any number of orbitals. | written proof, the hardest one here |
 | 5 | **A second trade-off.** T × (1 + σ²) ≥ 2/3 in the limit of small T, with σ² the relative variance of the Berry curvature. Nearly ideal and evenly curved cannot both hold. | written proof |
@@ -53,7 +53,7 @@ Two design rules follow. Put the target band in the middle of the spectrum, not 
 
 ## Limits
 
-1. No human expert has checked the proofs. I am not a geometric analyst and cannot vouch for them myself. The only part checked by a machine is the one variable inequality behind 31/48.
+1. No human expert has checked the proofs. I am not a geometric analyst and cannot vouch for them myself. The only part checked by a machine is the computation behind 31/48 for the one parameter family of profiles.
 2. No experiment has tested any of it.
 3. The law is for orbitals that sit at one site and for small gap ratio, and the formula above is for two orbitals per site. Moiré materials, MoTe2 included, have displaced orbitals and are outside it.
 4. The interacting results are simulations on small clusters.
@@ -79,7 +79,7 @@ If you find an error, or know a reference that already contains one of these res
 | `referee_reports/` | AI referee reports and the prompts they were given, unedited apart from the removal of local file paths. |
 | `code/` | Python scripts, their saved outputs (`out_*.txt`) and saved model parameters (`*.npy`, `*.pt`, `*.json`). |
 | `notes/` | Working notes and the project log. |
-| `lean/` | Lean 4 and Mathlib proof of the inequality behind 31/48 (Proposition 5 of Appendix K), with `STATUS.md` describing what is proved and where it departs from the Python certificate. |
+| `lean/` | Lean 4 and Mathlib proof of the computation behind 31/48 from the torus integral (Lemma appK:closed, Proposition 3.2 and Proposition 5 of Appendix K), with `STATUS.md` describing what is proved and where it departs from the Python certificate. |
 
 Which text is authoritative: the appendices of the paper. The last referee round found gaps that were repaired there only, so the files in `proofs/` still contain them. `notes/project_log.md`, `notes/generalisations.md`, `notes/three_band.md`, `proofs/proof.md` and two early referee reports were written in Turkish and are given here in English translation, with formulas and numbers unchanged.
 

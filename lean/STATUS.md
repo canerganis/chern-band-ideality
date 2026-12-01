@@ -15,8 +15,8 @@ closed forms of Lemma `appK:closed`.
 'Qgeo.kappa_tendsto_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-Toolchain: Lean 4.36.0, Mathlib tag `v4.36.0`. Build (PowerShell), about 1.5 minutes with a warm
-cache; the two kernel certificates (`Qgeo/Cert.lean`) take about 1.5 minutes more when rebuilt:
+Toolchain: Lean 4.36.0, Mathlib tag `v4.36.0`. Build (PowerShell). Measured 2026-12-01: 5 minutes
+for a full rebuild of the project after a change to `Qgeo/Defs.lean` (Mathlib from the cache):
 
 ```
 $env:PATH = "<home>\.elan\bin;" + $env:PATH
@@ -28,9 +28,10 @@ lake build
 ## What is proved, what is only stated
 
 Proved: the inequality for the definitions in `Qgeo/Defs.lean` (about 40 lines, the only thing a
-reader has to trust besides Lean and Mathlib). Not formalized, and not claimed: the reduction from
-the band problem to this inequality, the identification of the closed forms with the torus
-integrals (`exact_J_A.py`).
+reader has to trust besides Lean and Mathlib), and (later link, end of this file) the same
+inequality with `Φ` taken from the torus integral `J(A,b)` (`Qgeo/Torus.lean` definitions,
+`kappaInt_gt`). Not formalized, and not claimed: the reduction from the band problem to this
+inequality and Lemma `appK:sym`.
 
 The equality case is in `Equality.lean` (optional variant): `κt` uses the forms of eq. `appK:33`
 (`A j_k = ρ̂_k - A² σ̂_k t L₃`), which are defined at `A = 1/2`. Proved: `κt = κ` for `A ≠ 1/2`,
@@ -87,3 +88,64 @@ mirrors of the same algorithm with the same parameters: B1 519 cells, smallest m
 Simulation scripts used to choose the method: `sim/simB1log.py` (the B1 checker as implemented),
 `sim/simB2p.py`, `sim/simB34.py`; `sim/simB1.py`, `sim/simB1b.py` are the rejected pure-series
 variant for B1 (it needs 400 to 700 terms per point).
+
+# Next link: `J(A,b)` from the torus integral (done, 2026-12-01)
+
+The assumption that `j0, j1, j2` equal the torus integrals is removed. New theorems, all with
+only the three standard axioms:
+
+```
+'Qgeo.J_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qgeo.J_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qgeo.kappaInt_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qgeo.kappaInt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+* `J_closed`: Lemma `appK:closed`, `J(A,b)/π = j₀ + j₁ b + j₂ b²` for `A > 0`, `A ≠ 1/2`, where
+  `J(A,b) = ∫_{[-π,π]²} |∂_z(q_b/p_A)|² d²k` with `∂_z = (∂_x - i∂_y)/2` via `deriv`.
+* `J_integrable`: the density is integrable, so `J` is a genuine Lebesgue integral.
+* `Jint_eq_jt`: the same for every real `A > 0` in the form of eq. `appK:33` (valid at `A = 1/2`).
+* `J_half`, `J_half_min`, `J_half_ge`: Proposition 3.2 (`prop:J`), `J(b)/π = 23/40 - 22/15 b +
+  32/15 b²` at `A = 1/2`, minimum `31π/96` at `b = 11/32`. No residue calculus: it comes out of the
+  analytic continuation.
+* `kappaInt_gt`: `max(2,4A) · inf_b J(A,b)/π > 31/48` for `A > 0`, `A ≠ 1/2`; `kappaInt_half`:
+  `= 31/48` at `A = 1/2`. The existing `kappa_gt` is unchanged.
+
+Out of scope, not claimed: the band reduction, and Lemma `appK:sym` (that the minimum over all
+admissible profiles is attained on the family `q_b`).
+
+How (files, about 2200 lines):
+
+| File | Content |
+|---|---|
+| `Torus.lean` | definitions only |
+| `Dz.lean` | `|∂_z(q/p)|² = G(cos x, cos y)/p⁴` where `p ≠ 0` (complex `HasDerivAt`) |
+| `Bound.lean` | `Re N = -(b/2)(a-c)² + A ac(b(a+c)/2 - 1)` (`a = 1-X`, `c = 1-Y`), `p ≥ min(A,1)(a+c)`, so `G/p⁴` is bounded; integrability; `Jdens = G/p⁴` a.e. |
+| `TrigInt.lean` | `∫(α - β cos y)^{-m}`, `m = 1..4`, by antiderivatives smooth on all of `ℝ` (no `tan(y/2)` singularity) |
+| `TorusData.lean` | generated polynomial data (`sim/gen_torus.py`, `sim/emit_lean.py`); trusted for nothing |
+| `TorusAlg.lean` | the algebraic identities, all by `ring`/`field_simp` |
+| `Stage1.lean` | `J(A,b) = π(j₀ + j₁ b + j₂ b²)` for `1/2 < A < 1`: Fubini, evenness, inner integral, substitution `u = cos(x/2)/√(cos²(x/2) + 2A sin²(x/2))`, partial fractions, `arctan` |
+| `Holo.lean` | `A ↦ J(A,b)` holomorphic on `Re A > 0` (dominated differentiation with explicit bounds), the right side of eq. `appK:33` holomorphic (complex `L₃`) |
+| `TorusMain.lean` | identity theorem on the half-plane, `J_closed`, `J_half`, `kappaInt_gt` |
+
+Deviations from the appendix's computer-assisted part (`exact_J_A.py`): the outer variable is
+`u` (rational integrand on `[0,1]`, denominators `(t+u²)⁴(1+tu²)`) instead of `v ∈ (1, ∞)`, so there
+is no exceptional value at `A = 1` and no improper integral; the `c₄` part is integrated with the
+same `∫(α - β cos)^{-m}` lemma instead of `tan(x/2)` over `ℝ`; the computation is done only on
+`1/2 < A < 1`, and the identity theorem gives all `Re A > 0`, including `A = 1/2`. The appendix's
+holomorphy argument (item 3) is formalized with explicit bounds instead of Morera.
+
+Findings: no gap found. What that covers: the closed form of Lemma `appK:closed` and the values
+`23/40, -22/15, 32/15` of Proposition 3.2 are reproduced independently in Lean from the integral.
+What it does not cover: the code of `exact_J_A.py` and `exact_J.py` was not run or audited, and the
+appendix's description of what they certify was not checked line by line (the Lean route replaces
+them). The normalisation (`∂_z`, Lebesgue measure on `[-π,π]²`) was checked numerically before
+formalizing (`sim/check_norm.py`).
+
+`TorusData.lean` is regenerated by `python sim/gen_torus.py` then `python sim/emit_lean.py`.
+
+Build: `lake build` (5 minutes for the whole project, measured, see the top; `TorusData` alone
+takes about 1.5 minutes to elaborate). `set_option maxHeartbeats 0` is used in `TorusData.lean` and
+`TorusAlg.lean` (large polynomial literals and `ring` identities); it changes no axiom.
+`kappaInt_min` gives the full Proposition `appK:prop5` with `Φ` from the integral:
+`31/48 ≤ κ(A)` for `A > 0`, with equality iff `A = 1/2`.

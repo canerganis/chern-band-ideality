@@ -9,8 +9,9 @@ Every definition below is copied from `qgeo/paper/app_kappa1.tex`:
   A>0" (the line before eq. `appK:32`). It is defined as the integral, not through `arctan` or
   `artanh`. Only `t > -1` (that is `A > 0`) is ever used.
 * `j0`, `j1`, `j2` are the closed forms of Lemma `appK:closed`, with `L = L(2A-1)`. They are
-  taken as definitions here; that they equal the torus integrals `J(A,b)/π` is the content of
-  `exact_J_A.py` and of the proof of Lemma `appK:closed`, which are not formalized.
+  taken as definitions here. That they equal the torus integrals `J(A,b)/π` (Lemma
+  `appK:closed`) is proved separately from the integral definition in `Qgeo/TorusMain.lean`
+  (`J_closed`).
 * `Φ` and `κ` are Definition `appK:defkappa`.
 
 At `A = 1/2` the closed forms divide by zero (Lean's `x / 0 = 0`), so the main theorem is stated
