@@ -134,9 +134,27 @@ Yeni olanlar:
 
 Tahmin: A > 1/2 için 900 ile 1500 satır, A < 1/2 dalı için 500 ile 900 satır daha, `kappa_gt` ile birleştirme 100 ile 200 satır. Toplam 1500 ile 2600; önceki 2500 ile 5000 tahmininin alt yarısı. Pilot tahminin yaklaşık 0.4 ile 0.7 katında kaldı; bu oranı genel duruma aynen taşımıyorum, çünkü kök içeren dış ters türev bu pilotta hiç sınanmadı.
 
+## Köprü ve genel A (güncelleme, 2026-12-01)
+
+Diğer oturum (`qgeo-lean`) genel A'yı bitirdi: `Qgeo.J_closed` (Lemma `appK:closed`, her `A > 0`, `A ≠ 1/2`), `Qgeo.J_half` (Prop. J, holomorfi ve özdeşlik teoremiyle), `Qgeo.kappaInt_gt`, `Qgeo.kappaInt_min`. Ayrıntı `STATUS.md`.
+
+`Qgeo/PropJBridge.lean` iki tanımı bağlıyor:
+
+| Teorem | İfade |
+|---|---|
+| `Qgeo.Jint_half_eq_J` | her `b` için `Jint (1/2) b = PropJ.J b` |
+| `Qgeo.J_half_via_propJ` | `Jint (1/2) b / π = 23/40 − 22/15 b + 32/15 b²`, `PropJ.propJ` üzerinden |
+
+```
+'Qgeo.Jint_half_eq_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qgeo.J_half_via_propJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Böylece Prop. J'nin Lean'de birbirinden bağımsız iki kanıtı var: doğrudan (`PropJ.propJ`, açık ters türevler) ve analitik devamla (`Qgeo.J_half`). İkisi aynı tanım üzerinde aynı sonucu veriyor.
+
+Not: `qgeo-lean`'in `0c1c90c` commit'i `Qgeo.lean`'deki `import Qgeo.PropJ` satırını silmişti; `import Qgeo.PropJBridge` ile geri geldi (köprü `PropJ`'yi de import ediyor). Tam `lake build` temiz, yaklaşık 6 dakika.
+
 ## Açık kalanlar
 
-* Diğer oturum (`qgeo-lean`) aynı `lean/` klasöründe genel A kapalı formu üzerinde çalışıyor (`Torus.lean` commit edilmiş, `TrigInt.lean` commit edilmemiş). Bu oturum onların dosyalarına dokunmadı; `Qgeo.lean`'e yalnız `import Qgeo.PropJ` satırı eklendi. Tek yazar kuralı için sıradaki adımı onlarla paylaşmadan başlatmamak gerekir.
-
-* `Jint (1/2) b = J b` köprüsü (`Torus.lean` ile) yapılmadı; diğer oturumun alanı.
+* Formalize edilmeyen: bant probleminden indirgeme. Lemma `appK:sym` sonradan kanıtlandı, bkz. `SYM_STATUS.md`.
 * `exact_J.py`'nin kodu denetlenmedi; yalnız çıktısı karşılaştırıldı.

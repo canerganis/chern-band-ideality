@@ -26,9 +26,11 @@ theorem Jint_half_eq_J (b : ℝ) : Jint (1 / 2) b = PropJ.J b := by
       = fun x y => PropJ.q b x y / ((PropJ.p x y : ℝ) : ℂ) := by
     funext x y
     rw [pA_half_eq_p]
+    unfold qb PropJ.q
     rfl
   unfold Jint Jdens PropJ.J
   rw [hF]
+  unfold Qgeo.dz PropJ.dz Qgeo.square PropJ.square
   rfl
 
 /-- Proposition 3.2 for the torus definition, obtained from the direct proof `PropJ.propJ`. -/

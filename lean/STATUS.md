@@ -30,8 +30,9 @@ lake build
 Proved: the inequality for the definitions in `Qgeo/Defs.lean` (about 40 lines, the only thing a
 reader has to trust besides Lean and Mathlib), and (later link, end of this file) the same
 inequality with `Φ` taken from the torus integral `J(A,b)` (`Qgeo/Torus.lean` definitions,
-`kappaInt_gt`). Not formalized, and not claimed: the reduction from the band problem to this
-inequality and Lemma `appK:sym`.
+`kappaInt_gt`). Lemma `appK:sym`, Lemma `appK:cubic` and the `A = 0` value are proved in
+`Qgeo/Sym*.lean` (see `SYM_STATUS.md`). Not formalized, and not claimed: the reduction from the
+band problem (Proposition `appK:R`, the bubble steps of Lemma `appK:A0`).
 
 The equality case is in `Equality.lean` (optional variant): `κt` uses the forms of eq. `appK:33`
 (`A j_k = ρ̂_k - A² σ̂_k t L₃`), which are defined at `A = 1/2`. Proved: `κt = κ` for `A ≠ 1/2`,
@@ -111,8 +112,8 @@ only the three standard axioms:
 * `kappaInt_gt`: `max(2,4A) · inf_b J(A,b)/π > 31/48` for `A > 0`, `A ≠ 1/2`; `kappaInt_half`:
   `= 31/48` at `A = 1/2`. The existing `kappa_gt` is unchanged.
 
-Out of scope, not claimed: the band reduction, and Lemma `appK:sym` (that the minimum over all
-admissible profiles is attained on the family `q_b`).
+Out of scope here, not claimed: the band reduction. Lemma `appK:sym` (that the minimum over all
+admissible profiles is attained on the family `q_b`) was proved later, see `SYM_STATUS.md`.
 
 How (files, about 2200 lines):
 

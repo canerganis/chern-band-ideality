@@ -22,7 +22,7 @@ An ideal band makes electrons behave as if they sat in a huge magnetic field, wi
 
 For hopping to nearest and diagonal neighbours the best possible constant is known exactly. 31/48. Not 0.65. Exactly 31/48, proved with a computer certificate in exact arithmetic.
 
-The three computer assisted steps behind 31/48 are also proved in Lean 4 with Mathlib, starting from the integral over the torus, so they no longer rest on trust in any AI or person. No `sorry`, no `native_decide`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. See [lean/](lean/). What Lean does not check: that the one parameter family of profiles is enough (Lemma appK:sym) and the reduction from the band problem to it.
+The three computer assisted steps behind 31/48 are also proved in Lean 4 with Mathlib, starting from the integral over the torus, so they no longer rest on trust in any AI or person. No `sorry`, no `native_decide`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. See [lean/](lean/). Lean also proves that the one parameter family of profiles is enough (Lemma appK:sym), that a cubic term in the profile is excluded (Lemma appK:cubic) and the value π/2 of the case A = 0. Together: for every normalised range one profile pair the reduced bound is at least 31/48, with one hypothesis at A = 0 that comes from the bubble analysis. What Lean does not check: Proposition appK:R, the bubble steps of Lemma appK:A0 and the reduction from the band problem; these use the sequence of maps and its bubble, for which Mathlib has no theory.
 
 ## What the AI did that I did not expect
 
@@ -79,7 +79,7 @@ If you find an error, or know a reference that already contains one of these res
 | `referee_reports/` | AI referee reports and the prompts they were given, unedited apart from the removal of local file paths. |
 | `code/` | Python scripts, their saved outputs (`out_*.txt`) and saved model parameters (`*.npy`, `*.pt`, `*.json`). |
 | `notes/` | Working notes and the project log. |
-| `lean/` | Lean 4 and Mathlib proof of the computation behind 31/48 from the torus integral (Lemma appK:closed, Proposition 3.2 and Proposition 5 of Appendix K), with `STATUS.md` describing what is proved and where it departs from the Python certificate. |
+| `lean/` | Lean 4 and Mathlib proof of the computation behind 31/48 from the torus integral (Lemma appK:closed, Proposition 3.2 and Proposition 5 of Appendix K) and of Lemmas appK:sym and appK:cubic, with `STATUS.md`, `PROPJ_STATUS.md` and `SYM_STATUS.md` describing what is proved and where it departs from the paper and the Python certificate. |
 
 Which text is authoritative: the appendices of the paper. The last referee round found gaps that were repaired there only, so the files in `proofs/` still contain them. `notes/project_log.md`, `notes/generalisations.md`, `notes/three_band.md`, `proofs/proof.md` and two early referee reports were written in Turkish and are given here in English translation, with formulas and numbers unchanged.
 
