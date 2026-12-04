@@ -117,7 +117,7 @@ Muhammet Can Erganis chose the problem, set the rules, directed the work and dec
 
 ## Licence
 
-The paper is published on Zenodo under CC BY 4.0. No licence has been chosen yet for the code and the other files in this repository; until one is added, all rights are reserved for those. Reading, checking and citing are welcome.
+The code (`code/`, `lean/`) is released under the MIT License, see [LICENSE](LICENSE). The paper and the other text (`paper/`, `proofs/`, `notes/`, `referee_reports/`, `assets/`) are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the licence of the paper on Zenodo.
 
 ## Contact
 
