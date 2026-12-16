@@ -22,7 +22,7 @@ Verdicts: OK (matches the source), CHANGED (the paper said more than or differen
 | 12 | Thm U (thm:U) statement | proof_unconditional.md Thm U, Cor U2, U3 | CHANGED | the "T/r → ∞" clause now states its hypothesis h_j → f·e_∞ for the whole sequence (U3) |
 | 13 | Thm U sketch: (5.1), (5.3), descent in at most ord f steps | proof_unconditional.md Prop 4, Thm U Steps 2, 3 | OK | none |
 | 14 | Prop J (prop:J), coefficients 23/40, −22/15, 32/15, b = 11/32, 31π/96 | proof.md Proposition 1 | OK | none |
-| 15 | Thm family (thm:family), r = (ρ²/4)(1 + O(ρ²)), T/r → 31/48; values 0.6147 to 0.6432 | proof.md Theorem 1 and its numerical check | OK | none |
+| 15 | Thm family (thm:family), r = (ρ²/4)(1 + O(ρ²)), T/r → 31/48; values 0.6147 to 0.6445 | proof.md Theorem 1 and its numerical check | OK | none |
 | 16 | Thm rangeD (thm:rangeD), factor 31π/96 ≈ 1.0145 | proof.md Theorem 3; proof_unconditional.md §8 | OK | none |
 | 17 | Thm K (thm:K) and sketch: κ(A) = max(2,4A)·min_b J/π, A = 0 gives L ≥ 1, 625 cells, slopes −97/840 and 247/210 | proof_kappa1.md Prop R, Lemmas 3.2 to 3.5, Prop 5 (cells 1 + 519 + 1 + 103 + 1), Remark after Prop 5 | OK | none |
 | 18 | "A human proof of the inequality is not known to us" | proof_kappa1.md §7 item 5 | OK | none |
