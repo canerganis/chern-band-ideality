@@ -20,8 +20,9 @@ for rho in (0.2, 0.1, 0.05):
     s = np.cos(x / 2) ** 2 * np.cos(y / 2) ** 2 + rho**2
     es = s * e
     i = np.unravel_index(es.argmin(), es.shape)
-    print(f"rho={rho}: C={C:+.4f} T={T:.6e} r={es.min() / es.max():.5e} T/r={T / (es.min() / es.max()):.5f} "
-          f"argmin k=({x[i]:.3f},{y[i]:.3f}) min/(rho^2/2)={es.min() / (rho**2 / 2):.5f}")
+    emin = min(es.min(), (1 + rho**2) * rho**2 / 2)  # the grid misses k = 0, where s|h| has this exact value
+    print(f"rho={rho}: C={C:+.4f} T={T:.6e} r={emin / es.max():.5e} T/r={T / (emin / es.max()):.5f} "
+          f"argmin k=({x[i]:.3f},{y[i]:.3f}) min/(rho^2/2)={emin / (rho**2 / 2):.5f}")
 
 print("2. stored range-2 pair")
 d = 2

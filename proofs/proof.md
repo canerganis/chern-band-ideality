@@ -48,7 +48,7 @@ Step 4, outer region. For |z| ≥ δ, p ≥ c_δ > 0, |h| → p, D → 2p, ∂D 
 
 Steps 3 and 4 together: T(ρ)/ρ² → J/2π (the contribution of the inner disc is at most Cπδ², with δ arbitrary). With Step 1, T(ρ)/r(ρ) → 2J/π = 31/48. ∎
 
-Numerical check (`check_proof.py`): for ρ = 0.4, 0.2, 0.1, 0.05, T/r = 0.6147, 0.6337, 0.6413, 0.6432; sup(e)/ρ² stays constant; min|h|/(ρ²/2) = 1.
+Numerical check (`check_proof.py`): for ρ = 0.4, 0.2, 0.1, 0.05, T/r = 0.6147, 0.6337, 0.6416, 0.6445; sup(e)/ρ² stays constant; min|h|/(ρ²/2) = 1.
 
 ## 3. Theorem 2 (lower bound, nondegenerate sequences)
 

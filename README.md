@@ -26,6 +26,8 @@ Everything computational behind 31/48 is also proved in Lean 4 with Mathlib, sta
 
 Since December 2026 the Lean folder also has a conditional check of the linear law in a form without d: along a subsequence, liminf T·ã/min|h| ≥ A_cell/π, where ã is the curvature at the zero of the limit profile and A_cell is the area of the unit cell. This form is not a new result. It is the sentence of Theorem U that begins with "Moreover", in the general lattice form that the proof of Theorem U′ contains; the paper in this repository (version 4) does not state it as a separate corollary. Lean checks the chain of constants that leads to it, conditional on the steps of the proof that stay on paper (the bubble, Stokes on a cut domain, Lemma appU:degzero, uniform convergence at the bubble), and for the aligned case, to which the proof in the paper reduces the others. It is not a Lean proof of the band statement. Lean also proves the Bernstein bound behind the factor d²/2. See [lean/RANGEFREE_STATUS.md](lean/RANGEFREE_STATUS.md).
 
+The Lean folder also has 56 modules written on 14 December 2026, see [lean/BATCH3_STATUS.md](lean/BATCH3_STATUS.md). They check explicit constants, finite dimensional lemmas and steps of deduction of the paper. Some lemmas are proved with the paper's own hypotheses, for example the gradient bound for an isolated lowest or highest band (`lowest_band` and `highest_band` in `lean/Qgeo/ExtremalBand.lean`). Other files prove only that a conclusion follows from analytic inputs, which they take as hypotheses. None of this is a Lean proof of a theorem of the paper about bands: the Chern number, the excess T as an integral over the torus and the bubble analysis are not formalised.
+
 ## What the AI did that I did not expect
 
 1. **It withdrew its own claim.** Early on it announced a power law for the energy of interacting particles. Its own follow up tests contradicted that, and it took the claim back. See [notes/many_body.md](notes/many_body.md).
@@ -55,7 +57,7 @@ Two design rules follow. Put the target band in the middle of the spectrum, not 
 
 ## Limits
 
-1. No human expert has checked the proofs. I am not a geometric analyst and cannot vouch for them myself. The parts checked by a machine are the computation behind 31/48, two lemmas of its reduction, and the chain of constants of the d free form with its Bernstein step, conditional on named steps of the paper's proof (see [lean/](lean/)); the bubble analysis and the rest of the paper are not.
+1. No human expert has checked the proofs. I am not a geometric analyst and cannot vouch for them myself. The parts checked by a machine are the computation behind 31/48, two lemmas of its reduction, and the chain of constants of the d free form with its Bernstein step, conditional on named steps of the paper's proof, and the constants, lemmas and deduction steps listed in [lean/BATCH3_STATUS.md](lean/BATCH3_STATUS.md); the bubble analysis and the rest of the paper are not.
 2. No experiment has tested any of it.
 3. The law is for orbitals that sit at one site and for small gap ratio, and the formula above is for two orbitals per site. Moiré materials, MoTe2 included, have displaced orbitals and are outside it.
 4. The interacting results are simulations on small clusters.
@@ -81,7 +83,7 @@ If you find an error, or know a reference that already contains one of these res
 | `referee_reports/` | AI referee reports and the prompts they were given, unedited apart from the removal of local file paths. |
 | `code/` | Python scripts, their saved outputs (`out_*.txt`) and saved model parameters (`*.npy`, `*.pt`, `*.json`). |
 | `notes/` | Working notes and the project log. |
-| `lean/` | Lean 4 and Mathlib proof of the computation behind 31/48 from the torus integral (Lemma appK:closed, Proposition 3.2 and Proposition 5 of Appendix K) of Lemmas appK:sym and appK:cubic, and the conditional chain of the d free form with the Bernstein bound, with `STATUS.md`, `PROPJ_STATUS.md`, `SYM_STATUS.md`, `RANGEFREE_STATUS.md` and `BERNSTEIN_STATUS.md` describing what is proved and where it departs from the paper and the Python certificate. |
+| `lean/` | Lean 4 and Mathlib proof of the computation behind 31/48 from the torus integral (Lemma appK:closed, Proposition 3.2 and Proposition 5 of Appendix K) of Lemmas appK:sym and appK:cubic, the conditional chain of the d free form with the Bernstein bound, and the 56 modules of 14 December 2026, with `STATUS.md`, `PROPJ_STATUS.md`, `SYM_STATUS.md`, `RANGEFREE_STATUS.md`, `BERNSTEIN_STATUS.md` and `BATCH3_STATUS.md` describing what is proved and where it departs from the paper and the Python certificate. |
 
 Which text is authoritative: the appendices of the paper. The last referee round found gaps that were repaired there only, so the files in `proofs/` still contain them. `notes/project_log.md`, `notes/generalisations.md`, `notes/three_band.md`, `proofs/proof.md` and two early referee reports were written in Turkish and are given here in English translation, with formulas and numbers unchanged.
 

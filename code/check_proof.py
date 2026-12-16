@@ -44,7 +44,8 @@ def measure(rho, mu, L=2000, **kw):
     C = om.sum() * dA / (2 * math.pi)
     T = (trg.sum() * dA) / (2 * math.pi) - abs(C)
     dens = (trg - np.sign(C) * om)
-    return dict(C=C, T=T, r=e.min() / e.max(), emin=e.min(), sup=dens.max())
+    emin = min(e.min(), abs(mu))  # the grid misses k = 0, where |h| = |mu| exactly
+    return dict(C=C, T=T, r=emin / e.max(), emin=emin, sup=dens.max())
 
 
 if __name__ == "__main__":
