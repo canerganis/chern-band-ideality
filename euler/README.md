@@ -27,7 +27,7 @@ At hopping range one the class is empty: no such model exists.
 | `paper/` | LaTeX source and the PDF, [main.pdf](paper/main.pdf). |
 | `proofs/` | `E_proof.md`, the full proof note with its review record. The source arguments it was assembled from: `out_astra_bridge.md`, `out_astra_m2.md`, `out_neon_hunt.md`, `out_neon_m2.md`. `rw_check.md` compares the cited theorem of Rupflin and Woodward with the estimate used here. |
 | `referee_reports/` | Reports of the four AI referee rounds. |
-| `code/` | Numerical and symbolic checks with their saved outputs. |
+| `code/` | Numerical and symbolic checks with their saved outputs. The local search and its commands: [E3_SEARCH.md](code/E3_SEARCH.md). |
 | `lean/` | Eleven Lean 4 files, the files that test their hypotheses, the control files that must fail, and the build outputs. |
 
 `out_astra_bridge.md`, `out_astra_m2.md`, `out_astra_referee.md`, `out_ref3_astra.md` and `out_ref4_astra.md` were written in Turkish and are given in an English translation made by an AI model. The other reports are the model outputs as they were.
