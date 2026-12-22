@@ -1,0 +1,43 @@
+NO FATAL ERROR
+
+1. **Section 6, location of extrema and $d$ dependence of $O(\rho^2)$**
+Quoted line: `"Its minimum is (\mathcal T_d(1+\frac{\rho^2}2)-1)(1+O(\rho^2))=\frac{d^2\rho^2}2(1+O(\rho^2)) (at p=0) and its maximum 2(1+O(\rho^2)) (where \mathcal T_d(1-p)=-1), so r_d(\rho)=\frac{d^2\rho^2}4(1+O(\rho^2)), continuous in \rho."`
+What is wrong: For $d \ge 2$, the minimum of $|g|$ is not attained at $p = 0$. The Chebyshev factor $\mathcal T_d(1+\rho^2/2) - \mathcal T_d(1-p)$ takes its minimum $\mathcal T_d(1+\rho^2/2) - 1$ at $p = 0$ and also at every $p = 1 - \cos(2\pi m/d) > 0$ for $1 \le m \le \lfloor d/2 \rfloor$. Because $|q|^2 - 2p = -p^2 + (1-\cos k_x)(1-\cos k_y)(7\cos k_x\cos k_y + 32\cos k_x + 32\cos k_y + 57)/512$ is strictly negative whenever $p > 0$ (in fact $-p^2 \le |q|^2 - 2p \le -\frac{15}{16}p^2$), the ratio $|h_\rho|/(p+\rho^2/2)$ equals $1$ at $p = 0$ and is strictly less than $1$ for $p > 0$. Thus for $d \ge 2$, $\min |g|$ is strictly smaller than $|g(0,0)|$ (attained at $p = 2$ for $d = 2, 4$ and near $p = 3/2$ for $d = 3$). Similarly, the exact maximizer of $|g|$ need not lie strictly on $\mathcal T_d(1-p) = -1$. The asymptotic values of $\min |g|$, $\max |g|$, and $r_d(\rho)$ remain valid because multiplying a positive function by $1 + O(\rho^2)$ uniformly changes both its minimum and maximum by $1 + O(\rho^2)$. Also, the implied constants in $O(\rho^2)$ depend on $d$ (since $\mathcal T_d(1+\rho^2/2) - 1 = \frac{d^2\rho^2}{2}(1 + \frac{d^2-1}{12}\rho^2 + \dots)$ and $\mathcal T_d(1+\rho^2/2) + 1 = 2 + \frac{d^2\rho^2}{2} + \dots$), which is harmless at fixed $d$ as $\rho \to 0$ but worth marking explicitly.
+Class: FIXABLE
+Repair: Attach `"(at p=0)"` and `"(where \mathcal T_d(1-p)=-1)"` to the Chebyshev factor $\mathcal T_d(1+\rho^2/2) - \mathcal T_d(1-p)$ rather than to $|g|$, note that multiplying by the uniform factor $1 + O(\rho^2)$ preserves both extrema up to $1 + O(\rho^2)$, and write $O_d(\rho^2)$ for fixed $d$.
+
+2. **Section 6, forcing $\rho_s \to 0$ when every small ratio is attained**
+Quoted line: `"With T/\rho^2\to31/192 (the range 1 family): T/r_d\to\frac{31}{48d^2}, and every small ratio is attained."` (and the analogous line in Proposition S: `"r_E(\rho) is continuous in \rho ... and tends to 0, so every small s>0 is some r_E(\rho)"`)
+What is wrong: Deducing $\limsup_{s\to 0} T^*_{E,2d}(s)/\sqrt{s} \le \lim_{\rho\to 0} T(\rho)/r_d(\rho)$ requires not only that every small $s > 0$ is attained as $r_E(\rho_s) = r_d(\rho_s)^2$, but also that $\rho_s \to 0$ as $s \to 0$. Globally, $h_\rho$ vanishes at $\rho = 2$ (at $k = (\pi, 0)$, where $p = 2$ and $q = 0$), so $r_d(\rho)$ also approaches $0$ as $\rho \to 2^-$.
+Class: MINOR
+Repair: Explicitly restrict to an interval $(0, \rho_0]$ on which $r_d(\rho) = \frac{d^2\rho^2}{4}(1 + O_d(\rho^2)) \ge \frac{d^2\rho^2}{8} > 0$. By continuity and the intermediate value theorem, every $s \in (0, r_d(\rho_0)^2)$ is attained at some $\rho_s \in (0, \rho_0)$, and $r_d(\rho_s)^2 = s \to 0$ forces $\rho_s \to 0$.
+
+3. **Section 5, B3 prose on integrating good set bounds**
+Quoted line: `"A pointwise bound valid on the good set integrates to the same bound times 1-D_\rho/\kappa^2, and \Delta\le\Sigma."`
+What is wrong: The wording is imprecise. Only the constant $\pm c\Delta$ term gets multiplied by $\mu(\mathrm{good}) = 1 - \mu(\mathrm{bad})$, while the $|\delta|^2$ error term integrates over the good set to at most $D_\rho$ (without the $1 - D_\rho/\kappa^2$ factor), and the bad set adds $\pm \Sigma\,\mu(\mathrm{bad})$. All three numerical constants in the subsequent bullets are nonetheless computed with the exact formula $(\frac{c+1}{\kappa^2} + b)\Sigma D_\rho$, giving $458 = \frac{400}{8} + 8 + 400$, $64839.6 = 0.037\cdot 62500 + 27.1 + 62500 \le 65000$, and $602 = \frac{400}{2} + 2 + 400$, and this bound holds unconditionally without needing $D_\rho/\kappa^2 \le 1$.
+Class: MINOR
+Repair: Replace the sentence with the explicit split: on the good set $u^T B u \ge c\Delta - b\Sigma|\delta|^2$ and on the bad set $u^T B u \ge -\Sigma$, yielding $I \ge c\Delta(1 - \mu(\mathrm{bad})) - b\Sigma D_\rho - \Sigma\mu(\mathrm{bad}) \ge c\Delta - (\frac{c+1}{\kappa^2} + b)\Sigma D_\rho$ (and symmetrically for the upper bound at $\rho_1$).
+
+4. **Section 5, B3 constant convention and implicit $d \ge 1$**
+Quoted line: `"With B1 and B0: \Delta\le C(d^4\lambda^4+d^2\lambda^2T)W\le C_Bd^4T^2W."`
+What is wrong: In Setting, $C$ is defined to denote absolute constants, whereas the coefficient of $d^2\lambda^2 T$ comes from $D_{\rho_i} \le C(K)T$ in B0 and depends on $K$. Also, passing from $d^2\lambda^2 T \le C_0 d^2 T^2$ to $C_B d^4 T^2$ implicitly uses $d \ge 1$ (valid because $\deg n = -1$ rules out constant $H$).
+Class: MINOR
+Repair: Write $\Delta \le (C d^4\lambda^4 + C(K) d^2\lambda^2 T)W \le C_B d^4 T^2 W$ and note that $d \ge 1$ since $\deg n = -1$.
+
+5. **Section 5, B2 notation clash and minor bookkeeping in B1**
+Quoted line: `"If u=e^{i\theta} at the point p+\lambda\rho e^{i\theta}, then p=((\hat u^\perp,0)\cdot n)^2=((\hat u^\perp,0)\cdot\delta)^2\le|\delta|^2"` (also in B1 (v): `"(the referee's cruder F\le2D_{\rho_1}+4(\rho_1-1)^2 gives 0.198, out_astra_referee.md 5.2)"`; and in B1 (iii): `"With (ii): \|H_0\|\le\|B(p)\|+|v(p)|\le..."`)
+What is wrong: In B2, the symbol $p$ denotes both the bubble center in $\mathbb{T}^2$ and the scalar $\sin^2\alpha\sin^2\psi$ in the same sentence. In B1 (v), the cruder bound evaluates to $66 \cdot 0.002008 + 164 \cdot 4 \cdot 10^{-4} = 0.198128$, which rounds to $0.198$ rather than being bounded above by $0.198$ (the author's sharper bound $0.165328 \le 0.166$ is exact). In B1 (iii), bounding $|v(p)|$ uses (i) in addition to (ii).
+Class: MINOR
+Repair: Rename the scalar $p$ in B2 (for example to $s$), write $\approx 0.198$ (or $0.1982$) in the parenthetical remark in B1 (v), and change `"With (ii)"` to `"With (i) and (ii)"` in B1 (iii).
+
+6. **Section 7, Corollary 7.2 range 1 in one direction suffices**
+Quoted line: `"If H is a real symmetric 3\times 3 trigonometric polynomial of range 1 with simple bottom band and orientable eigenvector field n, then \deg n=0."`
+What is wrong: Nothing is mathematically wrong in the statement or proof, since range 1 in both directions ($|R_x|, |R_y| \le 1$) implies range 1 in $k_x$. However, the proof uses only range 1 in $k_x$ and arbitrary continuous dependence on $k_y$, so the conclusion holds under the weaker hypothesis of range 1 in a single coordinate direction.
+Class: MINOR
+Repair: Optionally note in the statement or a remark that range 1 in one coordinate direction alone suffices.
+
+Verdict for Proposition 5.1: PROVEN. Every recomputed constant checks out: B1 (v) bracket $66(2\cdot 0.001 + 8\cdot 0.001^2) + 164\cdot 2\cdot 10^{-4} = 0.165328 \le 0.166$ (with exact profile distance $2(\rho_1-1)^2/(1+\rho_1^2) \le 10^{-4}$); B2 radial identity holds symbolically; B3 bad set measures $400 D_{\rho_0}$, $62500 D_{\rho_2}$, $400 D_{\rho_1}$; outer circle $t \ge 2(\frac{21}{29} - 0.004)^2 - 1 \approx 0.037197 > 0.037$ and $1/t \le 26.884 < 27.1$; integrated error coefficients $458$, $64839.6 \le 65000$, $602$; interpolation weights $w, 1-w \in (0,1)$ with $w\frac{1}{8} + (1-w)0.037 \ge 0.037$ and $0.5 + 0.037 = 0.537 \ge \frac{1}{2}$; fourth order Taylor remainder coefficient $\frac{(\sqrt 2)^4}{24}(\rho_0^4 + \rho_1^4 + \rho_2^4) \le \frac{1}{6}(0.001^4 + 1.01^4 + 2.65^4) \approx 8.3927 \le 8.4 \le 9$.
+
+Verdict for Corollary 7.2: PROVEN. Range 1 in one direction suffices; $t = \tan(x/2)$ gives the degree $\le 2$ real symmetric matrix polynomial $P_y(t) = (1+t^2)H(2\arctan t, y) = A(1+t^2) + B(1-t^2) + 2tC$ with simple bottom band; orientability guarantees $2\pi$ periodicity $n(-\pi, y) = n(\pi, y)$ so the bottom eigenvector has the same limit $n(\pi, y)$ as $t \to \pm\infty$; the 1D Lemma L argument excludes $n(x, y) = -n(\pi, y)$ everywhere, making the normalized linear homotopy to $n(\pi, y)$ well defined and forcing $\deg n = 0$.
+
+Verdict for the $D^{-2}$ sharpness statement: PROVEN (modulo the minor fix in Finding 1 regarding the exact location of $\min |g|$ and $\max |g|$). Positivity $F_{d,\rho}(p) > 0$ holds because $p \in [0, 2]$ gives $|\mathcal T_d(1-p)| \le 1 < \mathcal T_d(1+\rho^2/2)$ for all $d \ge 1$ and $\rho > 0$; the uniform ratio $|h_\rho| = (p+\rho^2/2)(1+O(\rho^2))$ holds from $|q|^2 - 2p = O(p^2)$ and $p/(p+\rho^2/2) \le 1$; the asymptotics $r_d(\rho) = \frac{d^2\rho^2}{4}(1+O_d(\rho^2))$ and $T/r_d \to \frac{31}{48d^2}$ are exact; restricting to small $(0, \rho_0]$ yields every small ratio with $\rho_s \to 0$; and $-gg^T$ of range $2\lfloor D/2\rfloor \le D$ closes the $D^{-2}$ bound for all $D \ge 2$.

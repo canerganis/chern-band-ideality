@@ -1,0 +1,24 @@
+COMPILE_BEGIN control_Homotopy.lean sha256 995f54cacc366a395fd92958dc838193a9505f564f267f9f020c963f1721a6a7 lines 75
+/content/control_Homotopy.lean:43:10: error(lean.unknownIdentifier): Unknown identifier `hne`
+/content/control_Homotopy.lean:58:2: error: Type mismatch
+  h
+has type
+  homC n0 (fun x ↦ v0) n0 n1 n2 (fun x ↦ v0) (fun x ↦ v1) (fun x ↦ v2) (1, p) = v0 ∧
+    homC n1 (fun x ↦ v1) n0 n1 n2 (fun x ↦ v0) (fun x ↦ v1) (fun x ↦ v2) (1, p) = v1 ∧
+      homC n2 (fun x ↦ v2) n0 n1 n2 (fun x ↦ v0) (fun x ↦ v1) (fun x ↦ v2) (1, p) = v2
+but is expected to have type
+  homC n0 (fun x ↦ v0) n0 n1 n2 (fun x ↦ v0) (fun x ↦ v1) (fun x ↦ v2) (1, p) = -v0 ∧
+    homC n1 (fun x ↦ v1) n0 n1 n2 (fun x ↦ v0) (fun x ↦ v1) (fun x ↦ v2) (1, p) = -v1 ∧
+      homC n2 (fun x ↦ v2) n0 n1 n2 (fun x ↦ v0) (fun x ↦ v1) (fun x ↦ v2) (1, p) = -v2
+/content/control_Homotopy.lean:72:2: error: Type mismatch
+  ((cor72_homotopy A B C n0 n1 n2 μ hc0 hc1 hc2 hx0 hx1 hx2 hy0 hy1 hy2 hunit hbot).right.right.right.right.right.left
+      p).left
+has type
+  homC n0 (atPi n0) n0 n1 n2 (atPi n0) (atPi n1) (atPi n2) (1, p) = n0 (π, p.2)
+but is expected to have type
+  homC n0 (atPi n0) n0 n1 n2 (atPi n0) (atPi n1) (atPi n2) (1, p) = n0 (0, p.2)
+
+COMPILE_END exit=1 lean=230s chars=1104 errors=3 warnings=0 sorry=False
+
+LOCAL_SHA256 995f54cacc366a395fd92958dc838193a9505f564f267f9f020c963f1721a6a7 MATCH
+CLI_EXIT 0

@@ -1,0 +1,768 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.6cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\definecolor{linkblue}{HTML}{1C5CAB}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape A square root law for Euler models}
+\fancyhead[R]{\small\itshape\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{1.5em}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremM}{Theorem M}
+\newtheorem*{corMprime}{Corollary M$'$}
+\newtheorem*{propS}{Proposition S}
+\newtheorem*{lemmaL}{Lemma L}
+\newtheorem*{hypU}{Hypothesis U}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Tor}{\mathbb{T}^2}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Sym}{\mathrm{Sym}_3(\R)}
+\newcommand{\Cheb}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\eps}{\varepsilon}
+\def\Xint#1{\mathchoice{\XXint\displaystyle\textstyle{#1}}{\XXint\textstyle\scriptstyle{#1}}{\XXint\scriptstyle\scriptscriptstyle{#1}}{\XXint\scriptscriptstyle\scriptscriptstyle{#1}}\!\int}
+\def\XXint#1#2#3{{\setbox0=\hbox{$#1{#2#3}{\int}$ }\vcenter{\hbox{$#2#3$ }}\kern-.6\wd0}}
+\def\fint{\Xint-}
+
+\title{Ideal quantum geometry versus band gap for real three band Euler models: a square root law}
+\author{Muhammet Can Erganis \\ {\small Independent researcher} \\ {\small \url{https://github.com/canerganis}}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider real symmetric $3\times3$ Bloch Hamiltonians on the square lattice whose entries are trigonometric polynomials of range $d$, with a bottom band that is isolated at every $k$ and an orientable bottom eigenvector field $n:\Tor\to S^2$ of degree $\pm1$, so that the top pair of bands carries Euler number $\pm2$. Let $T_E=\frac1{8\pi}\int|\nabla n|^2-1\ge0$, the relative excess of the integrated quantum metric of the bottom band over its topological lower bound, and let $r_E=\Delta/W$ be the ratio of the smallest direct gap above the bottom band to the total band width. Modulo a cited map level input described below, we prove that $T_E\ge(c_B/d^2)\sqrt{r_E}$ for every such model, with a universal constant $c_B>0$ that is not explicit, and that $\liminf d^2T_E/\sqrt{r_E}\ge1.2\cdot10^{-5}$ along every sequence of models with $d^2T_E\to0$. The exponent $1/2$ and the order $d^{-2}$ are sharp for the smallest attainable excess at a given gap ratio: the map $h\mapsto-hh^T$, applied with a Chebyshev factor to two band Chern families of an earlier paper (whose limit constant $31/48$ is taken from that paper, where its proof is model written), gives for every range $D\ge2$ models with $T_E/\sqrt{r_E}\to31/(48\lfloor D/2\rfloor^2)$ as $r_E\to0$. Individual models can lie arbitrarily far above this. The mechanism is local: on the plane, a real symmetric $3\times3$ polynomial matrix of degree at most $3$ with a simple bottom eigenvalue has no continuous bottom eigenvector field that tends to a limit at infinity and wraps the sphere, while degree $4$ suffices; this lemma explains the exponent but is not used in the proofs of the two bounds, and as a consequence of it the class is empty at range one. For complex two band Chern models the earlier paper gives, also with model written proofs, an optimal law that is linear in the gap ratio. The map level step of the proof rests either on a quantitative rigidity theorem of Rupflin and Woodward for degree one maps from the torus to $S^2$, whose statement was checked against the preprint but whose proof was not read, or on a compactness argument written here whose first step cites an earlier model written proposition; the explicit constant uses the second. The proofs were written and refereed by AI models over four referee rounds and have not been read by any human. In Lean~4 we check the local lemma in degree at most $3$ and the range one statement, each without its final degree step, that the bound $3$ cannot be raised to $4$, and, in the first proof of the Hamiltonian step, the two finite dimensional inequalities and the eigenvector inequalities with their integral estimates (two of the norms in ray coordinates, not as integrals over the disc) and the first sentence of the kernel lemma; the proposition that combines them, the map level step and Theorems~A and~B as a whole are not checked in Lean.
+\end{abstract}
+
+\paragraph{Provenance of the proofs.}
+The proofs in this paper were written by AI models (language model agents) and refereed by other AI models instructed to look for errors. The source arguments for the map level step and for the two proofs of the Hamiltonian step were written by two models and each was refereed by the other (round one). A proof note assembled from them by a Claude (Opus) agent was refereed in three further rounds by the same two models (rounds two to four; rounds three and four read the changes made after the preceding round and selected sections). The edits made after round four, and the record of the Lean checks, were not refereed again. On 22 December 2026 some passages were corrected after two automatic reviews of private drafts (Valency Review): Remark~\ref{rem:metric}, the convention for $S(X)$ in Section~\ref{sec:hamiltonian}, the paragraph on the role of the local lemma in Section~\ref{sec:local}, the heuristic paragraph of Section~\ref{sec:contrast}, the chart radius in Appendix~\ref{app:transfer}, the definition of $F$ in Appendix~\ref{app:routeB}, and the local search in Appendix~\ref{app:numerics}. These corrections were made by the AI session lead. Each referee of round one had written the other route, and the referees were told beforehand which steps the session lead had checked; this lowers the weight of the refereeing. The following parts were written for this paper and were not part of any referee round: the direct proof of Theorem~B from Hypothesis~U (Section~\ref{sec:hamiltonian}), Remarks~\ref{rem:metric} and~\ref{rem:permodel}, and the condensed forms of Appendices~\ref{app:M} and~\ref{app:routeB}; a read only check of a first draft by a further Claude (Opus) agent found no error in them. No human has read the proofs. Below, ``we'' and ``our'' refer to this project, whose mathematical work was done by the AI agents named in the acknowledgements. Section~\ref{sec:lean} states exactly what is checked in Lean, and Appendix~\ref{app:status} lists, for each statement, whether it is proved here, cited, checked in Lean or numerical.
+
+\section{Introduction}\label{sec:intro}
+
+A band whose quantum metric saturates a topological lower bound is called ideal. For a complex band with Chern number $C$ the trace of the quantum metric integrates to at least $2\pi|C|$; for real Hamiltonians (with a $C_2\mathcal T$ or $\mathcal{PT}$ type reality condition) the relevant invariant of a pair of bands is the Euler class \cite{AhnParkYang,BouhonSlager}, and trace and volume bounds of the metric in terms of the Euler class were given in \cite{JankowskiEtAl,KwonYang}. For Chern ideal bands, and for Wilson loop ideal bands, Zhao, Ge, Ryu and Yu prove that exact ideality is impossible with finite range hopping \cite{ZhaoGeRyuYu}. In the class studied here exact ideality is excluded at any range, because $T_E>0$ for every smooth map $\Tor\to S^2$ of degree $\pm1$ (Appendix~\ref{app:M}). The question here is therefore quantitative: at a given gap and a given hopping range, how far from ideal must a real band be?
+
+We study the simplest real case. $H(k)$ is real symmetric $3\times3$ on the Brillouin torus $\Tor=(\R/2\pi\Z)^2$, its entries are trigonometric polynomials with harmonics $|R_x|,|R_y|\le d$, the bottom band is isolated everywhere, and its eigenvector line bundle is orientable, so that it has a unit section $n:\Tor\to S^2$. If $|\deg n|=1$, the top pair of bands, whose bundle is $n^\perp\cong n^*TS^2$, has Euler number $\pm2$. The quantum metric of the bottom band is $g_{ij}=\partial_in\cdot\partial_jn$ (Remark~\ref{rem:metric}), so $\int\tr g\ge8\pi|\deg n|$, and we measure the distance from ideality by
+\[
+T_E=\frac1{8\pi}\int_{\Tor}|\nabla n|^2\,d^2k-1\ \ge0 .
+\]
+The gap is measured by $r_E=\Delta/W$, with $\Delta=\min_k(\lambda_2-\lambda_1)$ and $W=\max\lambda_3-\min\lambda_1$.
+
+An earlier paper \cite{ErganisChern}, whose proofs are also model written, treated complex two band Chern models with $|C|=1$ and gave a linear law for the smallest attainable excess $T^*_d(r)$ at gap ratio $r$: $2/(\pi d^2)\le\liminf_{r\to0}T^*_d(r)/r\le\limsup_{r\to0}T^*_d(r)/r\le31/(48d^2)$. The real three band case behaves differently.
+
+\paragraph{Results.}
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Square root lower bound.} Given the map level input of Section~\ref{sec:map} (cited, see below), every model satisfies $T_E\ge(c_B/d^2)\sqrt{r_E}$ with a universal $c_B>0$ (Theorem~B). Along every sequence with $d^2T_E\to0$, $\liminf d^2T_E/\sqrt{r_E}\ge c_A$ with $c_A\approx1.209\cdot10^{-5}$ (Theorem~A).
+\item \emph{Sharpness.} For every range $D\ge2$ the smallest attainable excess $T^*_{E,D}(s)$ at gap ratio $s$ satisfies
+\[
+\frac{c_A}{D^2}\le\liminf_{s\to0}\frac{T^*_{E,D}(s)}{\sqrt s}\le\limsup_{s\to0}\frac{T^*_{E,D}(s)}{\sqrt s}\le\frac{31}{48\lfloor D/2\rfloor^2}
+\]
+(Proposition~S and Corollary~\ref{cor:sandwich}), so the exponent $1/2$ and the order $D^{-2}$ are sharp. The upper bounds use the range one family of \cite[Theorem~3.3]{ErganisChern}, whose proof is model written, and concern only the optimum: individual models can have $T_E/\sqrt{r_E}$ arbitrarily large (Remark~\ref{rem:permodel}).
+\item \emph{Local lemma.} If a real symmetric $3\times3$ polynomial matrix of degree at most $3$ on $\R^2$ has a simple bottom eigenvalue and a continuous bottom eigenvector field with a limit at infinity, that field omits the antipode of the limit and cannot wrap the sphere (Lemma~L and Corollary~\ref{cor:deg3}); degree $4$ suffices to wrap (Example~\ref{ex:deg4}). Consequently no model of the class exists at range one (Corollary~\ref{cor:range1}), and the range two of the sharpness family is the smallest possible.
+\end{enumerate}
+So the optimal excess is $\Theta(r/d^2)$ for complex two band Chern models (by the cited results of \cite{ErganisChern}) and $\Theta(\sqrt{r_E}/d^2)$ for real three band Euler models. At equal small gap ratio and fixed range the real bottom band is forced much further from ideal than an optimal Chern band (Section~\ref{sec:contrast}). The heuristic reason is that the sphere valued field enters differently: a real symmetric matrix is built from its real unit eigenvector $n$ quadratically, through $nn^T$, while a $2\times2$ Hermitian matrix is linear in its Bloch vector (which is itself quadratic in the normalised complex eigenvector); the wrapping profile therefore needs local degree $4$ instead of $2$.
+
+\paragraph{What the proofs rest on.} The proof has two layers. The map level layer uses no Hamiltonian: a degree one map $n:\Tor\to S^2$ with small $T_E$ is $L^2$ close, on the unit disc of bubble coordinates, to a rotated standard bubble of scale $\lambda$ with $\lambda^2\lesssim T_E$. For the uniform bound (Theorem~B) this input can be taken from Theorem~1.1(ii) of Rupflin and Woodward \cite{RupflinWoodward}, an arXiv preprint whose statement we checked against the primary text but whose proof we did not read; for the explicit asymptotic constant (Theorem~A) we use Theorem~M below, proved in Appendix~\ref{app:M}, whose first step cites a model written proposition of \cite{ErganisChern} that in turn rests on H\'elein's regularity theorem \cite{Helein1991}. The Hamiltonian layer (Section~\ref{sec:hamiltonian}) is proved in full here and combines the eigenvector equation with Bernstein's inequality and two finite dimensional polynomial inequalities. An independent second proof of the Hamiltonian layer is sketched in Appendix~\ref{app:routeB}. The local lemma is not used in the proofs of Theorems~A and~B; it explains the exponent and gives the range one statement.
+
+\paragraph{Organisation.} Section~\ref{sec:setting} fixes the setting and two tools. Section~\ref{sec:results} states the results. Section~\ref{sec:map} states the map level input, Section~\ref{sec:hamiltonian} proves Theorems~A and~B, Section~\ref{sec:sharp} proves sharpness, Section~\ref{sec:local} the local lemma. Section~\ref{sec:contrast} compares with the Chern case, Section~\ref{sec:lean} records the Lean checks, Section~\ref{sec:status} the limits, Section~\ref{sec:related} related work; Appendix~\ref{app:status} lists the status of each statement.
+
+\section{Setting and two tools}\label{sec:setting}
+
+\begin{definition}\label{def:model}
+Let $d\ge1$ be an integer. A \emph{range $d$ Euler model} is a map $H:\Tor\to\Sym$ such that
+\begin{enumerate}[label=(M\arabic*)]
+\item $H(k)=\sum_{R\in\Z^2,\ |R_x|,|R_y|\le d}c_Re^{ik\cdot R}$ is real symmetric for every $k$;
+\item its eigenvalues satisfy $\lambda_1(k)<\lambda_2(k)\le\lambda_3(k)$ for every $k$, the bottom eigenline bundle is orientable, and a smooth unit bottom eigenvector field $n:\Tor\to S^2$ has $|\deg n|=1$;
+\item $T_E=\frac1{8\pi}\int_{\Tor}|\nabla n|^2d^2k-1$, $\Delta=\min_k(\lambda_2-\lambda_1)$, $W=\max_k\lambda_3-\min_k\lambda_1$ and $r_E=\Delta/W$.
+\end{enumerate}
+For $D\ge1$ and $s>0$ let $T^*_{E,D}(s)$ be the infimum of $T_E$ over range $D$ Euler models with $r_E=s$.
+\end{definition}
+
+The bottom eigenprojector is real analytic by (M2), and orientability gives the smooth field $n$, unique up to sign. With $J(n)=n\cdot(\partial_xn\times\partial_yn)$ one has $J(-n)=-J(n)$, so $\deg(-n)=-\deg n$, while $T_E$ does not depend on the sign. The top pair $n^\perp\cong n^*TS^2$ has Euler number $2\deg n=\pm2$. Since $\frac12|\nabla n|^2\ge|J(n)|$ and $\int J=4\pi\deg n$, $T_E\ge0$. Since $\lambda_2-\lambda_1\le\lambda_3-\lambda_1\le W$ pointwise, $0<r_E\le1$. The box $|R_x|,|R_y|\le d$ is used only through the bound $|R\cdot u|\le d(|u_1|+|u_2|)\le\sqrt2\,d$ for unit $u\in\R^2$. By Corollary~\ref{cor:range1} the class is empty for $d=1$; nothing before Section~\ref{sec:local} uses this.
+
+\begin{remark}[quantum metric]\label{rem:metric}
+For the rank one projector $P=nn^T$, $\partial_iP=\partial_in\,n^T+n\,\partial_in^T$ and $n\cdot\partial_in=0$ give $\frac12\tr(\partial_iP\,\partial_jP)=\partial_in\cdot\partial_jn$. So the quantum metric of the bottom band is $g_{ij}=\partial_in\cdot\partial_jn$, $\tr g=|\nabla n|^2$, and $T_E=\frac1{8\pi}\int\tr g-1$ is the relative excess of the integrated trace over its lower bound $8\pi$ for $|\deg n|=1$. This bound is the infimum over smooth maps of degree $\pm1$ (the family of Section~\ref{sec:sharp} has $T_E\to0$), but no such map attains it (Appendix~\ref{app:M}). In our reading of \cite{JankowskiEtAl} this is the relative excess in their trace bound in terms of the Euler class (Eq.~(3) there).
+\end{remark}
+
+\subsection{Invariances and normalisation}
+
+The following operations preserve the class (with the same $d$), $T_E$, $\Delta$, $W$ and $r_E$: replacing $n$ by $-n$ (which reverses $\deg n$); replacing $H$ by $O^THO$ for a constant $O\in O(3)$ (the eigenvector becomes $O^Tn$); translating $k$ and reflecting $k_y\mapsto-k_y$. Replacing $H$ by $H+c(k)I$ with a real trigonometric polynomial $c$ of range at most $d$ keeps eigenvectors and pointwise eigenvalue differences, hence $T_E$ and $\Delta$, but in general not $W$; it is used only inside estimates, where $W$ always denotes the band width of the original $H$. \emph{From now on $\deg n=-1$.}
+
+Put $M(k)=(H(k)-H_{33}(k)I)/W$. Then $M_{33}\equiv0$ and
+\begin{equation}\label{eq:norm}
+\|M(k)\|_{op}\le1\qquad\text{for every }k\in\Tor,
+\end{equation}
+because $H_{33}(k)=e_3^TH(k)e_3\in[\lambda_1(k),\lambda_3(k)]$, so every eigenvalue $\lambda_i(k)-H_{33}(k)$ of $WM(k)$ has modulus at most $\lambda_3(k)-\lambda_1(k)\le W$. The same holds after any conjugation $H\mapsto O^THO$.
+
+\subsection{Bernstein's inequality and Taylor remainders}
+
+We use Bernstein's inequality: a real trigonometric polynomial $g$ of one variable and degree at most $d$ satisfies $\|g'\|_\infty\le d\|g\|_\infty$ (classical; see e.g.\ \cite{Zygmund}; the statement is recalled here, and no source was consulted for it).
+
+\begin{lemma}\label{lem:bernstein}
+Let $M$ be as in \eqref{eq:norm}, $p\in\R^2$, $\lambda>0$, $L:=\sqrt2\,d\lambda$, and let $P_k$ be the Taylor polynomial of degree $k$ at $z=0$ of $z\mapsto M(p+\lambda z)$, with homogeneous parts $P_k^{(j)}$. For $|z|\le1$,
+\begin{equation}\label{eq:taylor}
+\|M(p+\lambda z)-P_k(z)\|_{op}\le\frac{L^{k+1}}{(k+1)!},\qquad\|P_k^{(j)}(z)\|_{op}\le\frac{L^j}{j!}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a unit $a\in\R^3$ and put $f=a^TMa$, a real trigonometric polynomial of degree at most $d$ in each variable with $|f|\le1$. Applying Bernstein's inequality in $k_x$ and in $k_y$ separately, $\|\partial_x^i\partial_y^lf\|_\infty\le d^{i+l}$, hence $\|\partial_u^jf\|_\infty\le(d(|u_1|+|u_2|))^j\le(\sqrt2d)^j$ for unit $u$. Along a ray $s\mapsto p+\lambda su$ the function $g(s)=f(p+\lambda su)$ has $|g^{(j)}|\le L^j$, and Taylor's formula with Lagrange remainder gives both bounds for $a^TXa$. Since $a^TXa$ over unit $a$ determines the operator norm of a symmetric $X$, \eqref{eq:taylor} follows.
+\end{proof}
+
+\subsection{The bubble and the radial frame}\label{sec:bubble}
+
+Let
+\[
+m(z)=\frac{(2x,\,2y,\,|z|^2-1)}{1+|z|^2},\qquad z=(x,y)\in\R^2 .
+\]
+Then $m(0)=-e_3$, $m(\infty)=e_3$, $|\nabla m|^2=8/(1+|z|^2)^2$, $J(m)=-\frac12|\nabla m|^2$, so $\deg m=-1$; with $F(n):=\partial_xn-n\times\partial_yn$ one has $F(m)=0$ and $-\Delta m=|\nabla m|^2m$. The pulled back area of $S^2$ is $dA=4\,dz/(1+|z|^2)^2=\frac12|\nabla m|^2dz$, so $dz\le\frac{(1+R^2)^2}4dA$ on $|z|\le R$, and $E(m;B_R):=\frac12\int_{B_R}|\nabla m|^2=4\pi R^2/(1+R^2)$. For $z=tu$, $u\in S^1$, $t\in[-1,1]$, identify $u$ with $(u,0)\in\R^3$ and put $v=(-u_2,u_1,0)$,
+\[
+m(tu)=\frac{2tu+(t^2-1)e_3}{1+t^2},\qquad s(t,u)=\frac{(t^2-1)u-2te_3}{1+t^2},\qquad\Pi_u=uu^T+e_3e_3^T .
+\]
+$(m,s,v)$ is an orthonormal frame and $\Pi_u$ is the projection on the radial plane $\mathrm{span}(u,e_3)=\mathrm{span}(m,s)$. The measure $|t|\,dt\,\frac{d\theta}{2\pi}$ on $[-1,1]\times[0,2\pi)$ pushes forward to $dz/\pi$ on the unit disc $B_1$ (each point twice, with half weight). We write $\|\cdot\|_2$ for the norm of $L^2(B_1,dz/\pi)$, a probability space. These identities were checked symbolically.
+
+\section{Results}\label{sec:results}
+
+\begin{theoremA}
+Let $(H_j)$ be Euler models with ranges $d_j$ and $d_j^2T_{E,j}\to0$. Then
+\[
+\liminf_{j\to\infty}\frac{d_j^2\,T_{E,j}}{\sqrt{r_{E,j}}}\ \ge\ c_A:=K_A^{-1/2},\qquad K_A=2C_{15}\Big[16\pi C_{14}+\tfrac{8\sqrt2\,\pi^{3/2}}{3}(C_{14}+1)+\tfrac{2\pi^2}{3}\Big],
+\]
+where $C_{14}=8000$ and $C_{15}=6000$ are the constants of Lemmas~\ref{lem:C14} and~\ref{lem:C15}. Numerically $K_A\approx6.842\cdot10^9$ and $c_A\approx1.209\cdot10^{-5}$, in particular $c_A>1.2\cdot10^{-5}$. Consequently, for fixed $d$ and every sequence of range $d$ models with $r_{E,j}\to0$, $\liminf T_{E,j}/\sqrt{r_{E,j}}\ge c_A/d^2$.
+\end{theoremA}
+
+For the last sentence: if the $\liminf$ is infinite there is nothing to prove; otherwise along a subsequence realising it $T_{E,j}\le C\sqrt{r_{E,j}}\to0$, so $d^2T_{E,j}\to0$ and the first statement applies. Theorem~A rests on Theorem~M (Section~\ref{sec:map}).
+
+\begin{theoremB}
+There is a universal constant $c_B>0$ such that every range $d$ Euler model satisfies $T_E\ge(c_B/d^2)\sqrt{r_E}$.
+\end{theoremB}
+
+The constant $c_B$ is not explicit. Theorem~B is proved from Hypothesis~U of Section~\ref{sec:map}, which is supplied by the theorem of Rupflin and Woodward, by Corollary~M$'$ or by results of \cite{ErganisChern}.
+
+\begin{propS}
+There is a range $2$ family $H_\rho$ of Euler models, defined for all small $\rho>0$, with $r_E(\rho)$ continuous, $r_E(\rho)\to0$ and $T_E(\rho)/\sqrt{r_E(\rho)}\to31/48$ as $\rho\to0$. Consequently $\limsup_{s\to0}T^*_{E,2}(s)/\sqrt s\le31/48$.
+\end{propS}
+
+\begin{proposition}\label{prop:cheb}
+For every $d\ge1$ there is a range $2d$ family of Euler models, defined for all small $\rho>0$, with $r_E(\rho)$ continuous, $r_E(\rho)\to0$ and $T_E(\rho)/\sqrt{r_E(\rho)}\to31/(48d^2)$ as $\rho\to0$, and every small value of $r_E$ is attained.
+\end{proposition}
+
+\begin{corollary}\label{cor:sandwich}
+For every $D\ge2$,
+\[
+\frac{c_A}{D^2}\le\liminf_{s\to0}\frac{T^*_{E,D}(s)}{\sqrt s}\le\limsup_{s\to0}\frac{T^*_{E,D}(s)}{\sqrt s}\le\frac{31}{48\lfloor D/2\rfloor^2}.
+\]
+So the exponent $1/2$ and the order $D^{-2}$ are sharp.
+\end{corollary}
+
+\begin{lemmaL}
+Let $P:\R^2\to\Sym$ be a polynomial matrix of degree at most $2$ whose smallest eigenvalue is simple at every point, and let $n:\R^2\to S^2$ be a continuous field of unit bottom eigenvectors with $n(x)\to e_\infty$ as $|x|\to\infty$. Then $-e_\infty\notin n(\R^2)$; in particular the extension of $n$ to $S^2=\R^2\cup\{\infty\}$ has degree $0$.
+\end{lemmaL}
+
+\begin{corollary}\label{cor:deg3}
+Lemma~L holds for polynomial matrices of degree at most $3$.
+\end{corollary}
+
+\begin{example}\label{ex:deg4}
+$P=-hh^T$ with $h=(2x,2y,x^2+y^2-1)$ has $|h|=1+|z|^2$, eigenvalues $-(1+|z|^2)^2,0,0$, bottom eigenvector $h/|h|=m$, limit $e_3$ and degree $-1$. So the smallest degree of a polynomial profile whose simple bottom eigenvector wraps the sphere is exactly $4$.
+\end{example}
+
+\begin{corollary}\label{cor:range1}
+Let $H$ be a real symmetric $3\times3$ trigonometric polynomial on $\Tor$ whose harmonics all have $|R_x|\le1$ (any range in $k_y$), with a simple bottom band and an orientable bottom eigenvector field $n$. Then $\deg n=0$. In particular no Euler model has range $1$, and the range $2$ of Proposition~S is the smallest possible.
+\end{corollary}
+
+\begin{remark}\label{rem:permodel}
+The upper bounds of Proposition~S, Proposition~\ref{prop:cheb} and Corollary~\ref{cor:sandwich} concern the optimal value $T^*_{E,D}$ only; for individual models they are false. Let $h_0=(\sin x,\sin y,1-\cos x-\cos y)$, which is nonvanishing with $|\deg(h_0/|h_0|)|=1$, and $h_\eps=(1+\eps-\cos x)h_0$, of range $2$, with the same direction field. Then $|h_0|^2=1+2(1-\cos x)(1-\cos y)\ge1$, $\min|h_\eps|=\eps$ (on $x=0$) and $\max|h_\eps|=3(2+\eps)$ (at $(\pi,\pi)$), so $r_\eps=\eps/(3(2+\eps))\to0$ while $T$ stays fixed. By Section~\ref{sec:sharp}, $-h_\eps h_\eps^T$ is a range $4$ Euler model with $r_E=r_\eps^2$ and the same $T_E$, so $T_E/\sqrt{r_E}\to\infty$. The lower bounds hold for every model.
+\end{remark}
+
+\section{The map level input}\label{sec:map}
+
+Nothing in this section uses a Hamiltonian. For a smooth $n:\Tor\to S^2$ of degree $-1$, a point $p\in\R^2$, a scale $\lambda>0$ and $R\in O(3)$ put
+\[
+\eta^2(p,\lambda,R)=\frac1\pi\int_{B_1}\big|R^Tn(p+\lambda z)-m(z)\big|^2dz .
+\]
+
+\begin{hypU}
+There are $\eps_0>0$ and $C_0,C_1<\infty$ such that every smooth $n:\Tor\to S^2$ of degree $-1$ with $T:=T_E(n)\le\eps_0$ admits $p$, $\lambda>0$ and $R\in O(3)$ with $\lambda^2\le C_0T$ and $\eta^2(p,\lambda,R)\le C_1T$.
+\end{hypU}
+
+\begin{theoremM}
+Let $n_j:\Tor\to S^2$ be smooth of degree $-1$ with $T_j:=T_E(n_j)\to0$. There are a subsequence (not relabelled), points $p_j\in\R^2$, scales $\lambda_j\to0$ and rotations $R_j\in SO(3)$ such that
+\[
+\limsup_j\frac{\lambda_j^2}{T_j}\le2\pi,\qquad\limsup_j\frac1{T_j}\cdot\frac1\pi\int_{B_\rho}\big|R_j^Tn_j(p_j+\lambda_jz)-m(z)\big|^2dz\le\frac{(1+\rho^2)^2}{2}\ \ (\rho\ge1).
+\]
+For $\rho=1$ the right side of the second bound is $2$.
+\end{theoremM}
+
+\begin{corMprime}
+For all $C_0>2\pi$, $C_1>2$ and $C_4>144.5$ there is $\eps_*>0$ such that every smooth degree $-1$ map $n$ with $T=T_E(n)\le\eps_*$ admits $p$, $\lambda>0$, $R\in SO(3)$ with $\lambda^2\le C_0T$, $\frac1\pi\int_{B_1}|R^Tn(p+\lambda z)-m|^2\le C_1T$ and $\frac1\pi\int_{B_4}|R^Tn(p+\lambda z)-m|^2\le C_4T$.
+\end{corMprime}
+
+\begin{proof}
+Otherwise there are maps with $T_j\to0$ admitting no such data; Theorem~M gives a subsequence with data admissible for all large $j$, since $(1+16)^2/2=144.5$. The threshold $\eps_*$ is not explicit.
+\end{proof}
+
+Theorem~M is proved in Appendix~\ref{app:M}. The proof works with the defect field $F(n)=\partial_xn-n\times\partial_yn$, for which $\int|F(n)|^2=8\pi T_E$; after a qualitative bubbling step it fixes the six parameters of the bubble by minimisation, uses the spectral gap of $-\Delta$ on tangent fields of $S^2$ (eigenvalue $6$ after the six $\ell=1$ fields are removed) to control the inner part, and a flux identity through the boundary of the fundamental square, the only place where periodicity enters, to bound the scale. Its first step cites Proposition~E.18 of \cite{ErganisChern} (the case $N=2$), which is model written and model refereed and rests on H\'elein's regularity theorem \cite{Helein1991}. The constant $2\pi$ agrees with the asymptotic lower bound $\liminf T/\lambda_\pi^2\ge1/(2\pi)$ of \cite[Theorem~5.4]{ErganisChern} for $N=2$, which is proved differently (by a Stokes and counting argument there, by a flux identity here).
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+Source & Status & $C_0$ & $C_1$ & Uniform? \\
+\midrule
+Theorem M, Corollary M$'$ & proved in App.~\ref{app:M}; Step 1 cited & $2\pi+o(1)$ & $2+o(1)$ & yes, $\eps_*$ not explicit\\
+Rupflin and Woodward \cite{RupflinWoodward} & cited preprint & $16\pi^3C_{RW}^2$ & $4C_{RW}^2$ & yes, $C_{RW}$ not explicit\\
+\cite[Thms.~5.1, 5.15]{ErganisChern}, $N=2$ & cited, model written & $\frac{64}{49c_2}$ & $\frac{128}{49\pi}C_Q$ & yes, $c_2,\delta_Q$ not explicit\\
+\bottomrule
+\end{tabular}
+\caption{Sources of the map level input. All three supply Hypothesis~U; only Theorem~M gives the explicit asymptotic constants used in Theorem~A. The last two control larger discs as well (any fixed radius for \cite{RupflinWoodward}, radius $2.69$ for the third), which Appendix~\ref{app:routeB} uses; for \cite{RupflinWoodward} the larger disc version is a transfer in our notes that was not checked against the preprint.}\label{tab:sources}
+\end{table}
+
+Appendix~\ref{app:transfer} explains how the two cited results are transferred to the normalisation used here, and with which constants.
+
+
+\section[The Hamiltonian step]{The Hamiltonian step: proofs of Theorems A and B}\label{sec:hamiltonian}
+
+\subsection{Setup}
+
+Take a model with $\deg n=-1$, a point $p$, a scale $\lambda>0$ and $O\in O(3)$, and replace $H$ by $O^THO$ and $n$ by $O^Tn$. In bubble coordinates put
+\[
+M(z)=\frac{H(p+\lambda z)-H_{33}(p+\lambda z)I}{W},\quad L=\sqrt2\,d\lambda,\quad n(z)=n(p+\lambda z),\quad\eta^2=\|n-m\|_2^2,
+\]
+$N=\sup_{B_1}\|M\|_{op}\le1$, and for a matrix field $X$ on $B_1$
+\[
+\cU(X)=\sup_{|t|\le1,\,u\in S^1}\|X(tu)\Pi_u\|_{op},\quad U=\cU(M),\quad R(X)=(I-mm^T)Xm,\quad S(X)=s^TXm .
+\]
+Here $z=tu$. The pairs $(t,u)$ and $(-t,-u)$ give the same $z$ and opposite $s$, so $S(X)$ is a function of $(t,u)$ and as a function of $z$ it is defined up to sign (at $z=0$ it also depends on $u$). Only $|S(X)|$ and $\|S(X)\|_2$ are used below: for $z\ne0$ the value $|S(X)|$ does not depend on the choice, and the pointwise bounds hold for every $(t,u)$. $P_k$ is the Taylor polynomial of degree $k$ of $M$ at $0$ and $P_k^{(j)}$ its homogeneous part of degree $j$. $\cP_k$ denotes the space of symmetric $3\times3$ matrix polynomials in $z$ of degree at most $k$ with $(3,3)$ entry identically zero; $P_k\in\cP_k$.
+
+\subsection{Two finite dimensional inequalities}
+
+The two inequalities below compare a polynomial matrix on the unit disc with its components $R$ and $S$ in the radial frame. Their proofs compare coefficients along rays and are given in Appendix~\ref{app:finite}.
+
+\begin{lemma}\label{lem:C14}
+For $P\in\cP_2$, $\cU(P)\le C_{14}\|R(P)\|_2$ with $C_{14}=8000$.
+\end{lemma}
+
+
+\begin{lemma}\label{lem:C15}
+For $P\in\cP_3$, $\|P(0)\|_{op}\le C_{15}\|S(P)\|_2$ with $C_{15}=6000$.
+\end{lemma}
+
+
+A dual norm computation on a quadrature grid gives the numerical best constants $C_{14}\approx32.73$ and $C_{15}\le192.00$; the kernel of $R$ on $\cP_2$ is one dimensional, and every element of the $18$ dimensional kernel of $S$ on $\cP_3$ has $P(0)=0$ up to $4\cdot10^{-12}$. These values are numerical and are not used in any proof.
+
+\subsection{The kernel lemma}
+
+\begin{lemma}\label{lem:kernel}
+$\{P\in\cP_2:\cU(P)=0\}=\R\,Q_0$ with $Q_0(x,y)=\begin{pmatrix}y^2&-xy&0\\-xy&x^2&0\\0&0&0\end{pmatrix}$. Consequently there is a finite constant $C_K$ with
+\begin{equation}\label{eq:CK}
+\sup_{B_1}\|P^{(0)}+P^{(1)}\|_{op}\le C_K\,\cU(P)\qquad\text{for all }P\in\cP_2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$\cU(P)=0$ means $P(z)e_3=0$ and $P(z)(x,y,0)^T=0$ on $B_1$, hence identically. The first gives $P_{13}=P_{23}=0$. For the horizontal block $A$: $A_{11}x+A_{12}y=0$ and $A_{12}x+A_{22}y=0$, so $x$ and $y$ divide $A_{12}$; in degree at most $2$, $A_{12}=-\kappa xy$, $A_{11}=\kappa y^2$, $A_{22}=\kappa x^2$. Conversely $Q_0=ww^T$ with $w=(-y,x,0)$ annihilates $e_3$ and $(x,y,0)$. $\cU$ is a seminorm on the finite dimensional space $\cP_2$ with kernel $\R Q_0$, and $P\mapsto P^{(0)}+P^{(1)}$ vanishes on $\R Q_0$, so it is bounded on the normed quotient.
+\end{proof}
+
+Numerically $C_K\le7.8$; this value is not used. The quadratic direction $Q_0$ is invisible to $R$ and $S$ because it annihilates the radial plane; it is the reason why only the constant and linear parts of $P_2$ are controlled by $\cU$.
+
+\subsection{Two uses of the eigenvector equation}
+
+\begin{lemma}\label{lem:eig}
+For $z=tu\in B_1$: (i) $|R(M)(z)|\le2N|n(z)-m(z)|$; (ii) $|S(M)(z)|\le2\|M(z)\Pi_u\|\,|n(z)-m(z)|$. Hence $\|R(M)\|_2\le2N\eta$ and $\|S(M)\|_2\le2U\eta$.
+\end{lemma}
+
+\begin{proof}
+$Mn=\mu n$ with $|\mu|\le N$. (i) $(I-mm^T)Mm=(I-mm^T)M(m-n)+\mu(I-mm^T)(n-m)$. (ii) Let $B=sm^T-ms^T$: it is antisymmetric, $\|B\|=1$, $Bm=s$, and its range lies in the radial plane. Since $(Bn)^TMn=\mu\,n^TB^Tn=0$,
+\[
+S(M)=(Bm)^TMm-(Bn)^TMn=(B(m-n))^T\,\Pi_uM\Pi_u\,m+(m-n)^T\,M\Pi_u\,(Bn),
+\]
+and each term is at most $\|M\Pi_u\|\,|m-n|$.
+\end{proof}
+
+Part (ii) uses the eigenvector equation at second order; this is where the exponent doubles relative to the complex case.
+
+\subsection{The Hamiltonian step}
+
+\begin{proposition}\label{prop:ham}
+In the setting above, with $\varkappa:=C_KC_{14}$:
+\begin{enumerate}[label=(\alph*)]
+\item if $2\varkappa\eta<1$, then $N\le\dfrac{L^2/2+(1+\varkappa)L^3/6}{1-2\varkappa\eta}$;
+\item $U\le C_{14}(2N\eta+L^3/6)+L^3/6$;
+\item $r_E\le2\|M(0)\|\le2C_{15}(2U\eta+L^4/24)$.
+\end{enumerate}
+Consequently, as $(L,\eta)\to(0,0)$,
+\begin{equation}\label{eq:ham}
+r_E\le2C_{15}\Big[2C_{14}L^2\eta^2(1+\omega)+\tfrac{C_{14}+1}3L^3\eta+\tfrac1{24}L^4\Big],\qquad\omega=\frac{(1+\varkappa)L/3+2\varkappa\eta}{1-2\varkappa\eta}\to0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:bernstein}, $N\le\sup_{B_1}\|P_2\|+L^3/6$ and $\sup_{B_1}\|P_2^{(2)}\|\le L^2/2$. By \eqref{eq:CK}, Lemma~\ref{lem:C14}, $|R(X)|\le\|X\|$, Lemma~\ref{lem:bernstein} and Lemma~\ref{lem:eig}(i),
+\[
+\sup_{B_1}\|P_2^{(0)}+P_2^{(1)}\|\le C_K\,\cU(P_2)\le C_KC_{14}\big(\|R(M)\|_2+\|R(M-P_2)\|_2\big)\le\varkappa(2N\eta+L^3/6).
+\]
+Collecting terms gives (a). (b) $U\le\cU(P_2)+L^3/6$ and the bound on $\cU(P_2)$ just used. (c) $\Delta\le\lambda_2(p)-\lambda_1(p)=W(\mu_2-\mu_1)(M(0))\le2W\|M(0)\|$; $M(0)=P_3(0)$, and Lemma~\ref{lem:C15}, $|S(X)|\le\|X\|$, Lemma~\ref{lem:bernstein} and Lemma~\ref{lem:eig}(ii) give $\|P_3(0)\|\le C_{15}(\|S(M)\|_2+L^4/24)\le C_{15}(2U\eta+L^4/24)$. For \eqref{eq:ham}, (a) gives $N\le\frac{L^2}2(1+\omega)$; insert this in (b) and (c).
+\end{proof}
+
+No simple eigenvalue, strict gap or other property of a limit profile is assumed; in particular the divergent quadratic direction $Q_0$, which does occur in limits, needs no separate treatment.
+
+\subsection{Proof of Theorem A}
+
+Let $d_j^2T_j\to0$ ($T_j:=T_{E,j}$); since $d_j\ge1$, also $T_j\to0$. Let $\ell=\liminf d_j^2T_j/\sqrt{r_j}$; if $\ell=\infty$ there is nothing to prove, otherwise pass to a subsequence realising it. Choose the sign with $\deg n_j=-1$. Theorem~M gives a further subsequence with $p_j,\lambda_j,R_j$, $\lambda_j^2\le(2\pi+o(1))T_j$ and $\eta_j^2\le(2+o(1))T_j$. Apply Proposition~\ref{prop:ham} with $O=R_j$: $L_j^2=2d_j^2\lambda_j^2\le(4\pi+o(1))d_j^2T_j\to0$ and $\eta_j\to0$, so by \eqref{eq:ham} and $d_j\ge1$,
+\[
+r_j\le2C_{15}\Big[16\pi C_{14}\,d_j^2+\tfrac{(C_{14}+1)(4\pi)^{3/2}\sqrt2}{3}\,d_j^3+\tfrac{(4\pi)^2}{24}\,d_j^4\Big]T_j^2(1+o(1))\le K_A\,d_j^4T_j^2(1+o(1)),
+\]
+using $(4\pi)^{3/2}\sqrt2/3=8\sqrt2\pi^{3/2}/3\approx21.00$ and $(4\pi)^2/24=2\pi^2/3$. Hence $\ell\ge K_A^{-1/2}=c_A$. With $C_{14}=8000$, $C_{15}=6000$: $K_A\approx12000\,[402123.9+168016.8+6.6]\approx6.842\cdot10^9$ and $c_A\approx1.209\cdot10^{-5}$. \qed
+
+\paragraph{General form of the constant.} If the map level input holds asymptotically with $\lambda^2\le C_0T$ and $\eta^2\le C_1T$, the same computation gives $K=2C_{15}\big[4C_{14}C_0C_1+\frac{C_{14}+1}3(2C_0)^{3/2}C_1^{1/2}+\frac{C_0^2}6\big]$. With the numerical best constants $C_{14}=32.73$, $C_{15}=192$ and Theorem~M one would get $K\approx9.06\cdot10^5$ and $c\approx1.05\cdot10^{-3}$; this is a numerical value, not a proved constant. With the asymptotic form of the third source of Table~\ref{tab:sources} ($\lambda^2\le\frac{64}{49}(2\pi+o(1))T$, from \cite[Theorem~5.4]{ErganisChern}), $c\approx1.3\cdot10^{-14}$ with the proved $C_{14},C_{15}$.
+
+\subsection{Proof of Theorem B}
+
+Assume Hypothesis~U with constants $\eps_0,C_0,C_1$. Let a model with $\deg n=-1$ have $T:=T_E\le\eps':=\min(\eps_0,1/(16\varkappa^2C_1))$ and $d^2T\le1$. Take $p,\lambda,R$ from Hypothesis~U and apply Proposition~\ref{prop:ham} with $O=R$. Then $\eta\le\sqrt{C_1T}\le1/(4\varkappa)$, so $1-2\varkappa\eta\ge\frac12$, and $L^2=2d^2\lambda^2\le2C_0d^2T\le2C_0$. By (a), $N\le L^2+(1+\varkappa)L^3/3\le a_1L^2$ with $a_1=1+(1+\varkappa)\sqrt{2C_0}/3$. By (b) and (c),
+\[
+r_E\le2C_{15}\Big[4C_{14}a_1L^2\eta^2+\tfrac{C_{14}+1}{3}L^3\eta+\tfrac1{24}L^4\Big]\le K'd^4T^2,
+\]
+with $K'=2C_{15}\big[8C_{14}a_1C_0C_1+\frac{C_{14}+1}3(2C_0)^{3/2}C_1^{1/2}+\frac{C_0^2}6\big]$, using $L^2\le2C_0d^2T$, $\eta^2\le C_1T$ and $d\ge1$. So $T\ge K'^{-1/2}\sqrt{r_E}/d^2$ in this case. If $T>\eps'$, then $T\ge\eps'\sqrt{r_E}/d^2$ because $r_E\le1$ and $d\ge1$; if $d^2T>1$, then $T>\sqrt{r_E}/d^2$. Hence Theorem~B holds with $c_B=\min(\eps',1,K'^{-1/2})$. This constant is positive but not explicit, because $\eps_0$ (or $C_{RW}$, or $c_2$ and $\delta_Q$) is not explicit and $C_K$ is known only numerically. \qed
+
+\smallskip
+With Rupflin and Woodward as the source of Hypothesis~U, Theorem~B rests on the statement of \cite[Theorem~1.1]{RupflinWoodward}, on its transfer to our normalisation in Appendix~\ref{app:transfer} (written by an AI agent; the referees checked the cited statement, not the transfer), and on Sections~\ref{sec:setting} and~\ref{sec:hamiltonian}; it does not use Theorem~M or the model written Proposition~E.18 of \cite{ErganisChern}. Theorem~B also follows from Theorem~A by contradiction (models with $d_j^2T_j/\sqrt{r_j}\to0$ have $d_j^2T_j\to0$ because $r_j\le1$), but then it inherits the dependence of Theorem~A on Theorem~M. A second proof of the Hamiltonian step, by circle averages at three radii and without Lemmas~\ref{lem:C14} to~\ref{lem:kernel}, is given in Appendix~\ref{app:routeB}; it needs the map level closeness on the disc of radius $2.65$.
+
+\section{Sharpness}\label{sec:sharp}
+
+\subsection{The range two family}
+
+Let
+\begin{gather*}
+p=\tfrac32-\tfrac12(\cos k_x+\cos k_y)-\tfrac12\cos k_x\cos k_y,\\ q=\tfrac{21}{32}(\sin k_x+i\sin k_y)+\tfrac{11}{32}(\sin k_x\cos k_y+i\sin k_y\cos k_x),
+\end{gather*}
+and $h_\rho=(\rho\,\mathrm{Re}\,q,\ \rho\,\mathrm{Im}\,q,\ p-\rho^2/2)$, a real trigonometric map of range one. By \cite[Theorem~3.3 and its proof]{ErganisChern} (model written), for small $\rho>0$: $|\deg(h_\rho/|h_\rho|)|=1$, $\min|h_\rho|=\rho^2/2$ exactly, $\max|h_\rho|=2+O(\rho^2)$, the ratio $r(\rho)=\min|h_\rho|/\max|h_\rho|$ is continuous in $\rho$, and $T(h_\rho/|h_\rho|)/r(\rho)\to31/48$.
+
+\begin{proof}[Proof of Proposition~S]
+Put $H_\rho=-h_\rho h_\rho^T$. Its entries are products of two real trigonometric polynomials of range one, so it has range two. Its eigenvalues are $-|h_\rho|^2,0,0$, so the bottom band is simple everywhere ($h_\rho\ne0$), with global eigenvector $n=h_\rho/|h_\rho|$, orientable and with $|\deg n|=1$. $\Delta=\min|h_\rho|^2$ and $W=0-\min(-|h_\rho|^2)=\max|h_\rho|^2$, so $r_E=r^2$ and $T_E=T$, and $T_E/\sqrt{r_E}=T/r\to31/48$. $r_E(\rho)$ is continuous and tends to $0$, so on a small interval $(0,\rho_0]$ every small $s>0$ is some $r_E(\rho_s)$ with $\rho_s\to0$ as $s\to0$, and $T^*_{E,2}(s)\le T_E(\rho_s)$; this gives the $\limsup$ statement.
+\end{proof}
+
+The limit $31/48$ was also rederived by a referee of round two by a separate rational integration, which was not redone for this paper. Numerically (analytic derivatives, periodic trapezoid rule), $T_E/\sqrt{r_E}=0.6337$, $0.6416$, $0.6445$ at $\rho=0.2$, $0.1$, $0.05$ (grids $512^2$, $1024^2$, $2048^2$), with grid degree $-1.0000$ and $\min|h|/(\rho^2/2)=1.0000$.
+
+\subsection{The order in the range}
+
+Proposition~\ref{prop:cheb} is proved in Appendix~\ref{app:cheb}. The idea is to multiply $h_\rho$ by the positive scalar $F_{d,\rho}(p)=\big(\Cheb_d(1+\rho^2/2)-\Cheb_d(1-p)\big)/(p+\rho^2/2)$, a polynomial of degree $d-1$ in $p$ built from the Chebyshev polynomial $\Cheb_d$. This keeps the direction field, the degree and $T$, raises the range from $1$ to $d$, and multiplies the gap ratio by $d^2(1+o(1))$ as $\rho\to0$; the map $g\mapsto-gg^T$ then doubles the range.
+
+\begin{proof}[Proof of Corollary~\ref{cor:sandwich}]
+Lower bound: if the $\liminf$ is a finite number $\ell$, choose $s_j\to0$ with $T^*_{E,D}(s_j)/\sqrt{s_j}\to\ell$ and range $D$ models $H_j$ with $r_{E,j}=s_j$ and $T_{E,j}\le T^*_{E,D}(s_j)+s_j$. Then $T_{E,j}/\sqrt{s_j}\to\ell$, and the last sentence of Theorem~A, with $d=D$, gives $\ell\ge c_A/D^2$. Upper bound: a range $D-1$ model is a range $D$ model, so Proposition~\ref{prop:cheb} with $d=\lfloor D/2\rfloor\ge1$ applies.
+\end{proof}
+
+At range two the constants $c_A/4\approx3\cdot10^{-6}$ and $31/48$ are about $2\cdot10^5$ apart; with the numerical constants of Lemmas~\ref{lem:C14} and~\ref{lem:C15} the gap would be about $2.5\cdot10^3$. The sharp constant is open.
+
+Numerical values at finite gap ratio, all of them upper bounds on $T^*_{E,2}$, are collected in Appendix~\ref{app:numerics}; they enter no proof and do not test the exponent.
+
+\section{The local lemma}\label{sec:local}
+
+\begin{proof}[Proof of Lemma~L]
+Rotate so that $e_\infty=e_3$ and replace $P$ by $Q=P-P_{33}I$: degree at most $2$, the same eigenvectors, simple bottom eigenvalue $\mu_1$, $Q_{33}\equiv0$. Write $Q=\begin{pmatrix}B&v\\v^T&0\end{pmatrix}$ and $Q_2,B_2,v_2$ for the homogeneous parts of degree $2$.
+
+\emph{Step 1, the leading part.} Fix $e\in S^1$. As $r\to\infty$, $Q(re)/r^2\to Q_2(e)$, $n(re)\to e_3$ and $\mu_1(re)/r^2\to\mu_{\min}(Q_2(e))$. Dividing $Q(re)n(re)=\mu_1n(re)$ by $r^2$ and passing to the limit gives $Q_2(e)e_3=\mu_{\min}(Q_2(e))e_3$. The third component gives $\mu_{\min}(Q_2(e))=(Q_2)_{33}=0$, the first two give $v_2(e)=0$. So $v$ is affine and $Q_2(e)=\mathrm{diag}(B_2(e),0)$ with $B_2(e)\succeq0$.
+
+\emph{Step 2.} Suppose $n(x_0)=-e_3$. Then $Q(x_0)e_3=\mu_1(x_0)e_3$ gives $v(x_0)=0$ and $\mu_1(x_0)=0$, hence $B(x_0)\succeq0$. Write $v(x_0+y)=\mathcal Ly$ with $\mathcal L$ linear.
+
+\emph{Case $\mathcal L=0$.} Then $Q=\mathrm{diag}(B,0)$ everywhere. If $n=(\xi,\zeta)$ had $\xi\ne0\ne\zeta$ at a point, then $\mu_1=0$ there and both $(\xi,0)$ and $e_3$ would be $\mu_1$ eigenvectors, contradicting simplicity. So $n_3\in\{-1,0,1\}$ is continuous on $\R^2$, hence constant, equal to its limit $1$; but $n_3(x_0)=-1$.
+
+\emph{Case $\mathcal L\ne0$.} Pick $e\in S^1$ with $w:=\mathcal Le\ne0$ and a unit $\hat w'\in\R^2$ orthogonal to $w$. The function $g(t)=n_3(x_0+te)$ has $g(0)=-1$ and $g(t)\to1$ as $t\to\pm\infty$, so there are $t_-<0<t_+$ with $g(t_\pm)=0$. At $x_\pm=x_0+t_\pm e$, $n=(\xi,0)$ with $|\xi|=1$, and the third row of the eigenvector equation reads $t_\pm\,w\cdot\xi=0$, so $\xi=\pm\hat w'$ and $\hat w'^TB(x_\pm)\hat w'=\mu_1(x_\pm)$. Since $e_3\perp n(x_\pm)$, $0=e_3^TQe_3\ge\mu_2(x_\pm)>\mu_1(x_\pm)$. So $f(t):=\hat w'^TB(x_0+te)\hat w'$ satisfies $f(t_\pm)<0\le f(0)$. But $f$ is a polynomial of degree at most $2$ with leading coefficient $\hat w'^TB_2(e)\hat w'\ge0$, hence convex, and $0\in(t_-,t_+)$ forces $f(0)<0$. Contradiction.
+
+So $-e_3\notin n(\R^2)$, and the extension of $n$ to $S^2$ misses a point and has degree $0$.
+\end{proof}
+
+Simplicity is needed: $Q_0=ww^T$, $w=(-y,x,0)$, has a bottom eigenspace that contains the radial plane, hence the bubble $m$, at every point; this $Q_0$ is the kernel of Lemma~\ref{lem:kernel}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:deg3}]
+With $Q=P-P_{33}I$ of degree at most $3$, Step 1 with $r^3$ in place of $r^2$ gives $Q_3(e)e_3=\mu_{\min}(Q_3(e))e_3$ and $\mu_{\min}(Q_3(e))=(Q_3)_{33}=0$ for every $e$. Since $Q_3(-e)=-Q_3(e)$, $\mu_{\max}(Q_3(e))=-\mu_{\min}(Q_3(-e))=0$. So $Q_3\equiv0$, $Q$ has degree at most $2$, and Lemma~L applies.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:range1}]
+Fix $y$. Range one in $k_x$ means $H(x,y)=A+B\cos x+C\sin x$ with real symmetric $A,B,C$ depending on $y$. With $x=2\arctan t$, $P_y(t):=(1+t^2)H(x,y)=A(1+t^2)+B(1-t^2)+2tC$ is a real symmetric polynomial matrix of degree at most $2$ in $t\in\R$, with simple bottom eigenvalue and bottom eigenvector $n(2\arctan t,y)$, which tends to $n(\pi,y)$ as $t\to\pm\infty$. The proof of Lemma~L uses the plane only along lines: Step 1 needs one direction to infinity, and Step 2 restricts to a line through $x_0$ on which the eigenvector tends to the limit at both ends. So it applies with $\R^2$ replaced by $\R$: rotate $n(\pi,y)$ to $e_3$; $v$ is affine, $v(t)=(t-t_0)w$ if $n(t_0)=-e_3$; $w=0$ is the case $\mathcal L=0$ and $w\ne0$ the convexity case. Hence $n(x,y)\ne-n(\pi,y)$ for all $(x,y)$ (trivially at $x=\pi$). Then
+\[
+\frac{(1-s)\,n(x,y)+s\,n(\pi,y)}{|(1-s)\,n(x,y)+s\,n(\pi,y)|},\qquad s\in[0,1],
+\]
+is a homotopy from $n$ to $(x,y)\mapsto n(\pi,y)$, which factors through a circle, so $\deg n=0$.
+\end{proof}
+
+\paragraph{Role of the local lemma.} Lemma~L and Corollary~\ref{cor:deg3} explain the exponent: a polynomial matrix of degree at most $3$ whose bottom eigenvalue is simple everywhere cannot carry a wrapping profile that tends to a limit at infinity, and Bernstein's inequality bounds the Taylor remainder of order $4$ by $W(d\lambda)^4$. The cubic Taylor polynomial of $H$ in bubble coordinates need not have a simple bottom eigenvalue: with $w=(-y,x,0)$ the quadratic matrix $ww^T$ has $m$ as a bottom eigenvector everywhere, with a degenerate bottom eigenspace. The quantitative replacements named below cover this case. The quantitative estimate is not $\Delta\lesssim W(d\lambda)^4$ alone: the eigenvector error adds a term of order $Wd^2\lambda^2T_E$ (Proposition~\ref{prop:ham}), and $\lambda^2\lesssim T_E$ bounds both terms by $Wd^4T_E^2$, which is $r_E\lesssim d^4T_E^2$. (A wrapping profile need not have a nonzero homogeneous quartic part: $-(1-r^4+r^6)hh^T$ with $r=|z|$ and $h$ as in Example~\ref{ex:deg4} has bottom eigenvector $m$ and quartic part $0$.) Lemma~L is not used in the proofs of Theorems~A and~B; Lemmas~\ref{lem:C14} to~\ref{lem:kernel} and Step B2 of Appendix~\ref{app:routeB} are its quantitative replacements, and they also handle limit profiles that are not simple, such as the direction $Q_0$, which Lemma~L cannot.
+
+\section[Contrast with the Chern case]{Contrast with the complex Chern case}\label{sec:contrast}
+
+\paragraph{Two band Chern models.} For $H=h\cdot\sigma$ with $h:\Tor\to\R^3\setminus\{0\}$ a real trigonometric map of range $d$ and $|\deg(h/|h|)|=1$, the lower band has Bloch vector $-h/|h|$ and Chern number $\pm1$; put $T=T_E(h/|h|)$, $r=\min|h|/\max|h|$, and let $T^*_d(r)$ be the infimum of $T$ over such $h$ with $r_h=r$, as in \cite{ErganisChern}. The constraint $|\deg|=1$ is part of the definition. Then \cite[Theorems~3.1 and~3.4]{ErganisChern}
+\[
+\frac2{\pi d^2}\le\liminf_{r\to0}\frac{T^*_d(r)}r\le\limsup_{r\to0}\frac{T^*_d(r)}r\le\frac{31}{48d^2},
+\]
+at $d=1$ the limit exists and equals $31/48$ \cite[Theorem~3.5]{ErganisChern}, and for $N$ band models with orbitals at the same position every lowest or highest isolated band with $|C|=1$ satisfies $T\ge c(N,d)\,r$ \cite[Theorem~5.11]{ErganisChern}. These results are model written and model refereed. So the optimal complex law is linear, $T^*_d(r)=\Theta(r/d^2)$, while the optimal real three band law is $T^*_{E,D}(s)=\Theta(\sqrt s/D^2)$ for $D\ge2$ (Corollary~\ref{cor:sandwich}).
+
+\paragraph{The exact link.} $h\mapsto-hh^T$ maps a two band range $d$ model to a real three band range $2d$ model with the same direction field up to sign, the same $T$ and $r_E=r^2$. Hence $T^*_{E,2d}(r^2)\le T^*_d(r)$. Section~\ref{sec:sharp} applies this map to families that are optimal in order; they are not known to be optimal in the constant.
+
+\paragraph{Comparison.} At equal small gap ratio $s$ and fixed range, the Euler lower bound $(c_B/D^2)\sqrt s$ of Theorem~B is much larger than the Chern optimal value, $T^*_d(s)\le\frac{31}{48d^2}s\,(1+o(1))$ as $s\to0$. In a real three band model whose top pair has Euler number $\pm2$ (the class belongs to the rank two bundle $n^\perp$, not to the bottom band) the bottom band is forced much further from ideal than an optimal Chern band, and optimal Euler models attain this up to constants. The comparison is between optimal values only (Remark~\ref{rem:permodel}).
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+& complex two band, $|C|=1$ & real three band, Euler number $\pm2$\\
+\midrule
+optimal excess at small gap ratio & $\Theta(r/d^2)$ \cite{ErganisChern} & $\Theta(\sqrt{r_E}/D^2)$, $D\ge2$\\
+lower bound & $\liminf_{r\to0}T/r\ge2/(\pi d^2)$ along every sequence \cite{ErganisChern} & $T_E\ge(c_B/d^2)\sqrt{r_E}$ for every model\\
+degree of a wrapping profile & $2$ suffices: $h\cdot\sigma$, $h=(2x,2y,|z|^2-1)$ (minimality not proved here) & $4$ is needed and suffices: Lemma~L, Corollary~\ref{cor:deg3}, Example~\ref{ex:deg4}\\
+smallest range & $1$ & $2$ (Corollary~\ref{cor:range1})\\
+\bottomrule
+\end{tabular}
+\caption{The two cases side by side.}\label{tab:contrast}
+\end{table}
+
+\paragraph{Mechanism (heuristic, not a proof).} In both cases the map level cost of a bubble of radius $\lambda$ is $T\gtrsim\lambda^2$ (Theorem~M; \cite[Theorem~5.1]{ErganisChern}). A complex $2\times2$ profile wraps at degree $2$, a real $3\times3$ profile needs degree $4$. In the real case the gap ratio is therefore controlled by the Taylor remainder of order $4$, of size $(d\lambda)^4$, plus the eigenvector error, of size $d^2\lambda^2T_E$; with $\lambda^2\lesssim T_E$ this gives $r_E\lesssim d^4T_E^2$. Geometrically, the field that wraps the sphere is the real unit eigenvector $n$ in one case and the Bloch vector $\psi^\dagger\sigma\psi$ in the other. A real symmetric matrix is built from $n$ quadratically, through $nn^T$; a $2\times2$ Hermitian matrix is linear in the Bloch vector, which is itself quadratic in the normalised eigenvector $\psi$.
+
+\section{What is checked in Lean}\label{sec:lean}
+
+Eleven files check parts of Sections~\ref{sec:hamiltonian} and~\ref{sec:local} and of Appendix~\ref{app:finite} in Lean~4 with Mathlib: (L1) and (L2) the proof of Corollary~\ref{cor:range1} up to its homotopy, (L3) Lemma~L and Corollary~\ref{cor:deg3} without the degree clause, (L4) and (L5) the algebraic parts of Lemmas~\ref{lem:C14} to~\ref{lem:eig}, with the coefficient bounds behind Lemmas~\ref{lem:C14} and~\ref{lem:C15} as hypotheses, (L6) the bottom eigenvector of Example~\ref{ex:deg4}, without its degree, (L7) the homotopies of Lemma~L and Corollary~\ref{cor:range1}, and (L8) to (L10) the integral steps: (U) for $n=4,6,7$, (T), the coefficient bounds, Lemmas~\ref{lem:C14} and~\ref{lem:C15} with no remaining hypothesis (Lemma~\ref{lem:C15} with $\|S(P)\|_2$ written as a ray coordinate integral), the integrated form of Lemma~\ref{lem:eig} (part (ii) likewise), and the change of measure of Section~\ref{sec:bubble} for continuous integrands. They depend only on Mathlib and on each other, and were compiled with \texttt{lake build} on a Google Colab CPU virtual machine, with Lean~4.36.0 and the Mathlib version pinned for the project (v4.36.0); the build reported $0$ errors, no \texttt{sorry}, and only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; the sha256 of each file was matched on the machine.
+
+\begin{enumerate}[label=(L\arabic*)]
+\item \texttt{EulerLemmaL.lean}, theorem \texttt{EulerLocal.lemmaL\_line} (sha256 prefix \texttt{e676423c}). Let $P(t)=P_0+tP_1+t^2P_2$ be a real symmetric $3\times3$ matrix polynomial; suppose that for every $t$ the unit vector $n(t)$ is an eigenvector of $P(t)$ with eigenvalue $\mu(t)$ and $u^TP(t)u>\mu(t)|u|^2$ for every nonzero $u\perp n(t)$ (so $\mu(t)$ is the least eigenvalue and simple); suppose $n_3$ is continuous, $n(t)\to e_3$ as $t\to+\infty$ and $n_3(t)\to1$ as $t\to-\infty$. Then $n(t)\ne-e_3$ for every $t$. This is the one variable form of Lemma~L used in Corollary~\ref{cor:range1} after the rotation; only continuity of $n_3$ is assumed. The proof follows Steps 1 and 2 of Lemma~L. The file also shows that all hypotheses hold together for the constant $P=\mathrm{diag}(1,2,0)$, $n=e_3$, which rules out contradictory hypotheses and says nothing more. As a control, the same file with $\mathrm{diag}(1,2,3)$ in that example fails to compile at the third eigenvector equation.
+\item \texttt{EulerRange1.lean}, which imports the first file (sha256 prefix \texttt{7c6e7de6}). Theorem \texttt{lemmaL\_line\_gen}: the one variable statement with an arbitrary unit limit direction $v$ in place of $e_3$ (a Householder reflection, or the identity, sends $v$ to $e_3$; here all three components of $n$ are assumed continuous). Theorem \texttt{range1\_antipode}: if $H(x)=A+\cos x\,B+\sin x\,C$ ($A,B,C$ real symmetric $3\times3$) has a simple smallest eigenvalue for every real $x$, and $n$ is a continuous unit bottom eigenvector field with $n(-\pi)=n(\pi)$, then $n(x)\ne-n(\pi)$ for every $x\in(-\pi,\pi]$; the proof uses $x=2\arctan t$ and $(1+t^2)H(2\arctan t)=(A+B)+2tC+t^2(A-B)$. Theorem \texttt{range1\_antipode\_all}: the same for every real $x$ when $n$ is $2\pi$ periodic. Together this is the proof of Corollary~\ref{cor:range1} at one fixed $y$ up to and including the statement $n(x,y)\ne-n(\pi,y)$; since that statement is pointwise in $y$, it holds for all $(x,y)$. A separate file applies \texttt{range1\_antipode\_all} to the constant $H=\mathrm{diag}(1,2,0)$, $n=e_3$, and compiles without errors or warnings; it shows only that the hypotheses can hold together.
+\item \texttt{EulerPlane.lean}, which imports the two files above (sha256 prefix \texttt{34be3d60}). Theorem \texttt{lemmaL\_plane}: let $P(X,Y)$ be a real symmetric $3\times3$ matrix polynomial of total degree at most $3$ (ten coefficient matrices); suppose that at every point of $\R^2$ the unit vector $n$ is an eigenvector of $P$ with eigenvalue $\mu$ and $u^TPu>\mu|u|^2$ for every nonzero $u\perp n$; suppose the three components of $n$ are continuous and tend to $v_0,v_1,v_2$ along the cocompact filter of $\R^2$ (that is, as $|x|\to\infty$). Then $n(x)\ne-v$ for every $x$. This is Lemma~L for degree at most $3$ without its degree clause, so it covers Lemma~L and Corollary~\ref{cor:deg3} up to that clause; that $v$ is a unit vector is derived, not assumed. For the cubic part the Lean proof takes a different route from Section~\ref{sec:local}: it restricts to the horizontal line through the point, where the leading terms at $+\infty$ and at $-\infty$ (after a Householder reflection sends $v$ to $e_3$) give $P_3-(P_3)_{33}I\succeq0$ and $\preceq0$, so $P_3=(P_3)_{33}I$; subtracting $t^3(P_3)_{33}I$ keeps the eigenvector, and \texttt{lemmaL\_line} applies. The one variable cubic statement for any unit limit is the theorem \texttt{lemmaL\_line\_cubic}. The build (same Lean and Mathlib, dependencies rebuilt on the same machine) reported $0$ errors and only the three standard axioms for \texttt{lemmaL\_line\_cubic} and \texttt{lemmaL\_plane}. A separate file applies \texttt{lemmaL\_plane} to the constant polynomial $\mathrm{diag}(1,2,0)$, $n=e_3$, and compiles without errors or warnings; it shows only that the hypotheses can hold together.
+\item \texttt{EulerRouteA.lean}, which imports (L3) (sha256 prefix \texttt{40cf74b7}). In the notation of Section~\ref{sec:bubble} and Appendix~\ref{app:finite}: $(m,s,v)$ is orthonormal for every real $t$ and $\Pi_uw=(m\cdot w)m+(s\cdot w)s$; the identities \eqref{eq:GK} hold for symmetric $M$ with $M_{33}=0$, and $|R(M)|^2=S(M)^2+(v^TMm)^2$; for $P$ of total degree at most $3$ with zero $(3,3)$ entries, $G$ and $K$ expand in explicit $t$ coefficients $G_i(u)$, $K_i(u)$. Theorem \texttt{lemma41}: for $P\in\cP_2$ and $\varrho\ge0$, if at every unit $u$ we have $G_i(u)^2\le9\cdot6480\,(4\varrho)^2$ for $i\le6$ and $K_i(u)^2\le9\cdot192\,(2\varrho)^2$ for $i\le4$, then $|P(tu)\Pi_uw|\le7510\,\varrho\,|w|$ for $|t|\le1$ and all $w$. Theorem \texttt{lemma42}: for $P\in\cP_3$ and $\sigma\ge0$, if at every unit $u$ we have $G_i(u)^2\le11\cdot29400\,(4\sigma)^2$ for $i\le7$, then $\|P(0)\|_{op}\le6000\,\sigma$. These coefficient bounds are exactly what the proofs in Appendix~\ref{app:finite} derive from (U) and (T) with $\varrho=\|R(P)\|_2$, $\sigma=\|S(P)\|_2$; in (L4) they are hypotheses, so these two theorems are the deductions of the constants $C_{14}=8000$ and $C_{15}=6000$ from them; (L9) proves the hypotheses. Theorem \texttt{lemma43\_kernel}: for every $P$ of degree at most $2$ (the $(3,3)$ entry need not vanish), $P(tu)\Pi_u=0$ for all $|t|\le1$ and unit $u$ if and only if $P=\kappa Q_0$; this is the first sentence of Lemma~\ref{lem:kernel}. Theorems \texttt{lemma44\_i}, \texttt{lemma44\_ii}: the pointwise inequalities (i) and (ii) of Lemma~\ref{lem:eig}, for any unit eigenvector $n$. A separate file shows that the hypotheses of \texttt{lemma41} and \texttt{lemma42} hold together for $P=e_1e_3^T+e_3e_1^T$.
+\item \texttt{EulerGram.lean}, Mathlib only (sha256 prefix \texttt{6fba903c}). With $G_n$ written as the matrix with entries $2/(i+j+2)$ for even $i+j$ and $0$ otherwise: $q_i^2\le\gamma_n^2\,q^TG_nq$ for all $q$ and $i\le n$, with $\gamma_4^2=192$, $\gamma_6^2=6480$, $\gamma_7^2=29400$, and equality for some $q\ne0$ in each case. (L8) proves that these entries are $\int_{-1}^1t^{i+j}|t|\,dt$, so with (L8) this is (U) for $n=4,6,7$, the cases used here. (L4) does not import (L5), and the three numbers enter (L4) as literals; (L9) imports (L4) and, through (L8), (L5), and uses $\gamma_4^2$, $\gamma_6^2$, $\gamma_7^2$ from (L5).
+\item \texttt{EulerDeg4.lean}, which imports (L3) (sha256 prefix \texttt{2916b5d1}). For $P=-hh^T$ of Example~\ref{ex:deg4}, the field $n=m$ with $\mu=-(1+|z|^2)^2$ and $v=e_3$ satisfies every hypothesis of \texttt{lemmaL\_plane} except the degree bound, and $m(0)=-e_3$. Hence the statement of \texttt{lemmaL\_plane} for total degree at most $4$ is false (theorem \texttt{lemmaL\_false\_deg4}), and $-hh^T$ is not of degree at most $3$.
+\item \texttt{EulerHomotopy.lean}, which imports (L3) (sha256 prefix \texttt{44364f1d}). On any topological space, the normalised straight line homotopy between two continuous maps into $S^2$ that are never antipodal is continuous, unit valued and has the right ends. Theorem \texttt{cor72\_homotopy}: in the setting of Corollary~\ref{cor:range1} ($A,B,C$ arbitrary functions of $k_y$; $n$ continuous, unit, bottom, $2\pi$ periodic in both variables) the homotopy from $n$ to $(x,y)\mapsto n(\pi,y)$, with non antipodality taken from (L2), is $2\pi$ periodic in both variables at every stage, and its end does not depend on $x$. Theorem \texttt{lemmaL\_null\_homotopy}: under the hypotheses of \texttt{lemmaL\_plane}, the homotopy from $n$ to the constant $v$ tends to $v$ at infinity uniformly in the homotopy parameter. A separate file applies both theorems to $\mathrm{diag}(1,2,0)$, $n=e_3$, and proves that without non antipodality the normalising denominator of the homotopy can vanish.
+\item \texttt{EulerMomentTrig.lean}, which imports (L5) (sha256 prefix \texttt{266fb81c}). $\int_{-1}^1t^k|t|\,dt=2/(k+2)$ for even $k$ and $0$ for odd $k$, and $\int_{-1}^1q(t)^2|t|\,dt=q^TG_nq$ for $q(t)=\sum_{i\le n}q_it^i$. A function $f$ on $\R$ is treated as a trigonometric polynomial of degree at most $q$ when $f(\theta)e^{iq\theta}=p(e^{i\theta})$ for a complex polynomial $p$ of degree at most $2q$; every $a_0+\sum_{k=1}^q(a_k\cos k\theta+b_k\sin k\theta)$ is one. Theorem \texttt{TP.sq\_le}: for such $f$ and every $q$, $f(\theta_0)^2\le(2q+1)\,\frac1{2\pi}\int_0^{2\pi}f^2\,d\theta$, which is (T). The Dirichlet kernel gives equality, and the statement with $2q$ in place of $2q+1$ is proved false.
+\item \texttt{EulerRouteAInt.lean}, which imports (L4) and (L8) (sha256 prefix \texttt{7f3bea1e}). For $|t|\le1$ and unit $u$: $G^2\le16S(M)^2$, $G^2\le16|R(M)|^2$ and $K^2\le4|R(M)|^2$. The coefficients $\theta\mapsto G_i(\cos\theta,\sin\theta)$ and $K_i(\cos\theta,\sin\theta)$ are trigonometric polynomials of degree at most $4$ for $P\in\cP_2$, and $G_i$ of degree at most $5$ for $P\in\cP_3$. With $\varrho^2=\frac1{2\pi}\int_0^{2\pi}\int_{-1}^1|R(P)(tu_\theta)|^2|t|\,dt\,d\theta$, $u_\theta=(\cos\theta,\sin\theta)$, and $\sigma^2$ the same with $S(P)^2$, it proves the coefficient bounds that are hypotheses in (L4), so Lemmas~\ref{lem:C14} and~\ref{lem:C15} hold with these $\varrho$, $\sigma$ and no other hypothesis (theorems \texttt{lemma41\_C14\_int}, \texttt{lemma42\_int}). Theorems \texttt{lemma44\_i\_int\_sqrt}, \texttt{lemma44\_ii\_int\_sqrt}: $\|R(M)\|_2\le2N\eta$ and $\|S(M)\|_2\le2U\eta$ with the norms written in the same way, for $M$ and $n$ continuous on $\R^2$ with $|n|=1$, $Mn=\mu n$ and $\|M\|_{op}\le N$ (for (ii), $\|M(tu)\Pi_u\|_{op}\le U$) on the closed unit disc. A separate file applies Lemmas~\ref{lem:C14} and~\ref{lem:C15} to $P=e_1e_3^T+e_3e_1^T$ and proves $\varrho^2>0$ and $\sigma^2>0$ for it, so neither integral is the value $0$ that Mathlib assigns to a non integrable function; it proves $\varrho=0$ for $Q_0$ and applies the integrated Lemma~\ref{lem:eig} to $M=I$, $n=e_1$.
+\item \texttt{EulerRayDisc.lean} and \texttt{EulerRayDiscNorms.lean}, which import (L8) and (L9) (sha256 prefixes \texttt{94ec0ea2}, \texttt{398d8cc0}). For every continuous $F$ on $\R^2$, $\frac1{2\pi}\int_0^{2\pi}\int_{-1}^1F(tu_\theta)|t|\,dt\,d\theta=\frac1\pi\int_{|z|<1}F\,dz$; this is the change of measure of Section~\ref{sec:bubble}. Hence $\varrho=\|R(P)\|_2$, and for continuous $M$ and $n$ the ray coordinate forms of $\|R(M)\|_2$ and $\eta$ are the norms of Section~\ref{sec:hamiltonian}; so Lemma~\ref{lem:C14} and Lemma~\ref{lem:eig}(i) are checked in the norm of $L^2(B_1,dz/\pi)$. This does not cover $\|S(P)\|_2$ and $\|S(M)\|_2$: at $t=0$ we have $s=-u$ and $m=-e_3$, so $S(P)(0)=u^TP(0)e_3$ depends on the direction $u$ unless $P(0)_{13}=P(0)_{23}=0$, and $S^2$ need not be continuous at $z=0$. One point does not change the integral, but this remark is by hand and not in Lean; in Lean, Lemma~\ref{lem:C15} and Lemma~\ref{lem:eig}(ii) are stated with the ray coordinate integral.
+\end{enumerate}
+
+For (L4) to (L7) the build reported $0$ errors and only the three standard axioms for every main theorem, and the sha256 were matched. As controls, changed statements fail to compile: a dropped hypothesis ($M_{33}=0$ in \eqref{eq:GK}; the bound on $G_7$ in \texttt{lemma42}; by a hand computation, not in Lean, the statement without it is false), a wrong factor ($N$ for $2N$ and $U$ for $2U$ in Lemma~\ref{lem:eig}), $Q_0$ with the wrong sign of the $xy$ entry, each $\gamma_n^2$ lowered by one, a wrong eigenvalue, limit or coefficient in (L6), and wrong end maps in (L7). Two controls change only a constant ($7509$, $5999$) and show only that these proofs do not reach it. Work on the formalisation also gave two hand computations, not in Lean and not refereed: the bound on $G_7$ in the proof of Lemma~\ref{lem:C15} cannot be dropped, and the same coefficient bounds give $C_{15}=4800$; we keep $6000$. For (L8) to (L10) the build likewise reported $0$ errors and only the three standard axioms, and the sha256 were matched. There, $22$ changed statements fail to compile. Nine of them are proved false in Lean: the weight $|t|$ dropped in the two moment identities, (T) with $2q$ in two forms, the factors $15$, $15$, $3$ in place of $16$, $16$, $4$ in the pointwise bounds, and $1/(2\pi)$ in place of $1/\pi$ in two change of measure statements. The other thirteen lower a degree, a constant or a factor, and show only that these proofs do not reach the changed statement. Items (L4) to (L10) were added after an independent model audit of a first draft of this paper. On 22 December 2026 a further Claude (Opus) agent compared the sentences of this paper about Lean with the theorem statements and the saved build outputs, without recompiling; its corrections of wording are included.
+
+\emph{Not in Lean:} every statement about degree: the clause ``in particular the extension of $n$ to $S^2$ has degree $0$'' of Lemma~L, the conclusion $\deg n=0$ in Corollary~\ref{cor:range1}, and the degree $-1$ in Example~\ref{ex:deg4} (Mathlib has no degree for maps $\Tor\to S^2$ or $S^2\to S^2$); the continuous extension of the homotopy of (L7) to $S^2$ (Lean has the uniform limit at infinity); the change of measure for $S$, that is $\|S(P)\|_2$ in Lemma~\ref{lem:C15} and $\|S(M)\|_2$ in Lemma~\ref{lem:eig}(ii) as integrals over the disc; the continuity of $M$ and $n$ assumed in (L9) (it holds in Section~\ref{sec:hamiltonian}, where $H$ is a trigonometric polynomial and $n$ is smooth); the constant $C_K$ of Lemma~\ref{lem:kernel}; Theorems~A, B, M, Propositions~S and~\ref{prop:ham}, and everything else in this paper. The Lean files and their record were not sent to a referee.
+
+\section{Limits}\label{sec:status}
+
+The status of each statement, what it rests on and which readings it had are listed in Appendix~\ref{app:status}. The main limits are the following.
+
+\begin{enumerate}[label=\arabic*.]
+\item \emph{No human reading.} Every argument was written and refereed by AI models; no human has read any of them. Cross refereeing between two models lowers but does not remove the chance of a shared blind spot. The edits made after round four and the Lean record were not refereed.
+\item \emph{Map level step.} The explicit constant of Theorem~A rests on Theorem~M, whose first step cites a model written proposition of \cite{ErganisChern} that relies on H\'elein's theorem. Theorem~B can instead rest on the statement of \cite[Theorem~1.1]{RupflinWoodward}, an arXiv preprint without journal reference whose proof was not read, together with its transfer to our normalisation (Appendix~\ref{app:transfer}), which was written by an AI agent and not refereed beyond the check of the cited statement.
+\item \emph{Constants.} $c_A$ is explicit only asymptotically; $c_B$ is not explicit, because the thresholds of the map level input come from compactness (or are not explicit in the cited works) and $C_K$ is known only numerically. The proved $C_{14}=8000$ and $C_{15}=6000$ are crude; a certified computation of the best values (numerically $32.7$ and $192$) would improve $c_A$ by a factor of about $90$.
+\item \emph{Sharp constant.} At range two the best constant lies between $c_A/4\approx3\cdot10^{-6}$ and $31/48$; it is open, and numerically the family of Proposition~S is not optimal at finite gap ratio (Table~\ref{tab:num}).
+\item \emph{Classical facts recalled, not opened.} Bernstein's inequality, the Weitzenb\"ock formula and the spectrum of the Hodge Laplacian on $S^2$ (fact (S) of Appendix~\ref{app:M}; its two lowest eigenvalues were checked numerically), H\'elein's theorem.
+\item \emph{Scope.} Square lattice $(\R/2\pi\Z)^2$ and the box range $|R_x|,|R_y|\le d$. Other Bravais lattices change the conformal class of the torus: the flux step of Appendix~\ref{app:M} uses the area $4\pi^2$ of the square, and the constant of \cite{RupflinWoodward} depends on the metric. Other hopping sets change $\sqrt2d$ in Lemma~\ref{lem:bernstein} to the largest directional frequency. Only the bottom band of three band models (and, by $H\mapsto-H$, the top band) is treated, with orientable eigenvector bundle. Our notes record a claim, checked in part by a referee and not by the author of the proof note, that realifying a two band Chern model gives real four band models whose degenerate lowest pair has Euler number $\pm1$ and which, with suitable definitions of the excess and of the gap, follow the linear law; if that holds, the square root law does not extend to all real Euler sectors, and sectors such as Euler number $2$ in four bands are not decided.
+\item \emph{Numerics.} All numerical values are upper bounds or estimates and enter no proof.
+\end{enumerate}
+
+\section{Related work}\label{sec:related}
+
+The statements below are from our literature notes, which were made with search and question answering tools applied to the paper texts, not by reading every paper line by line; ``not found'' means not found in our searches, which is not a proof of absence.
+
+\paragraph{Euler class and quantum geometry.} The Euler class of a real two band subspace and its Wannier obstruction are discussed by Ahn, Park and Yang \cite{AhnParkYang}. Trace and volume bounds of the quantum metric by the Euler class are given by Jankowski, Morris, Bouhon, \"Unal and Slager \cite{JankowskiEtAl} and by Kwon and Yang \cite{KwonYang}; the latter also show, in our reading of their Appendix~B.1, that the determinant of the quantum metric vanishes somewhere on the torus in the three band case, because a map $\Tor\to S^2$ cannot be an immersion. Bouhon, Timmel and Slager \cite{BouhonTimmelSlager} study a three band Euler phase in which the third eigenvector wraps $S^2$ and give pointwise bounds of $\tr g$; we did not find a bound involving the gap or the range there. Zhao, Ge, Ryu and Yu \cite{ZhaoGeRyuYu} prove the qualitative finite range no go for Chern ideal bands and extend it to Wilson loop ideal bands; they give no quantitative rate, and in the text we read they do not name Euler or real bands. The results here can be read as a quantitative counterpart for the simplest real case.
+
+\paragraph{Explicit Euler models.} Minimal three band Euler models with range two entries are given by Bouhon and Slager \cite{BouhonSlager}, of the form $H=hh^T$ (with the remark that the hopping distance grows with the Euler class), and by Ezawa \cite{Ezawa}, whose Hamiltonian combines a rank one term of the same kind with a second projector; Kwon and Yang give an ideal continuum model with a quartic Hamiltonian (their Appendix~F). These are consistent with Example~\ref{ex:deg4} and Corollary~\ref{cor:range1}, and the degree four structure is implicit in them; we did not find a statement that range one, or local degree below four, is impossible for a gapped bottom band of degree one. A relation between the Euler class and the dispersion order at a band node is recorded by Peng, Bouhon, Monserrat and Slager \cite{PengBouhonMonserratSlager}; it concerns gapless nodes, not a gapped bottom band.
+
+\paragraph{Rigidity of degree one maps.} The quantitative stability theorem of Rupflin and Woodward \cite{RupflinWoodward} gives the bubble scale $\lambda\lesssim\delta^{1/2}$ and the $H^1$ closeness to a bubble on positive genus domains, with exponents stated to be sharp. Earlier, Rupflin \cite{Rupflin2021} controls the bubble scale by the tension with logarithmic losses on positive genus domains, and sharp rigidity for maps $S^2\to S^2$ is in \cite{Rupflin2023} and the works cited there. We did not find a transfer of these estimates to Euler bands with a gap ratio and a hopping range, nor a law relating the Euler ideality excess to the gap with any exponent.
+
+\paragraph{Acknowledgements.}\mbox{}
+The author asked for a new research direction after the Chern paper \cite{ErganisChern}; the problem studied here was proposed by the AI session lead from a list of candidates. The author decided that Lean checks be made and later extended, including to the integral steps, and decides what is released.
+The mathematics, the numerics, the Lean files and the text were produced by AI systems. Claude (Anthropic): an Opus agent assembled the proof note from the sources and revised it after round two; the session lead, a Claude agent, checked steps by hand, checked the statement of \cite{RupflinWoodward} against the primary text and made the edits of rounds three and four; this paper was written from the proof note by a Claude Opus agent. Astra (OpenAI model \texttt{gpt-6.3-astra}, run through Codex) wrote the source of Theorem~M and of the Hamiltonian step of Section~\ref{sec:hamiltonian}, wrote a version of Lemma~L, refereed the second Hamiltonian step, and refereed the proof note in rounds two to four, proposing the Chebyshev factor and the range one argument and checking that the outer radius $2.65$ of Appendix~\ref{app:routeB} closes. Neon (a Google Gemini model) wrote the source of the second Hamiltonian step and a version of Lemma~L, refereed the source of Theorem~M and of Section~\ref{sec:hamiltonian}, and refereed the proof note in rounds two to four. Their findings were checked against the text before any change was made. No human has read the proofs.
+
+\paragraph{Code and data availability.} The proof note, the source arguments, the referee reports, the scripts behind the numerical values and the Lean files are at \url{https://github.com/canerganis/chern-band-ideality}, folder \texttt{euler/}. Five of the model outputs were written in Turkish and are given there in an English translation made by an AI model.
+
+\appendix
+
+\section{Proof of Theorem M}\label{app:M}
+
+This appendix follows the proof note step by step; some routine estimates are written more briefly than there.
+
+Throughout, $n_j:\Tor\to S^2$ are smooth of degree $-1$ with $T_j:=T_E(n_j)\to0$. Write $E(n;A)=\frac12\int_A|\nabla n|^2$, $J(n)=n\cdot(\partial_xn\times\partial_yn)$ and $F(n)=\partial_xn-n\times\partial_yn$. Pointwise $|F(n)|^2=|\nabla n|^2+2J(n)$ and $\int_{\Tor}J=-4\pi$, so
+\begin{equation}\label{eq:A1}
+E(n_j)=4\pi(1+T_j),\qquad\int_{\Tor}|F(n_j)|^2=8\pi T_j .
+\end{equation}
+$|F|^2d^2k$, $|\nabla n|^2d^2k$ and $J\,d^2k$ are invariant under $k=c+\lambda z$. $T_j>0$ for every smooth degree $\pm1$ map (classically, $T=0$ would make $n$ a degree one (anti)holomorphic map from a torus to $\mathbb{CP}^1$, a biholomorphism, which is impossible).
+
+\begin{lemma}[orientation]\label{lem:orient}
+For $O\in O(3)$, $F(Om)=(1-\det O)\,O\,\partial_xm$. Hence $F(Om)\equiv0$ if and only if $O\in SO(3)$.
+\end{lemma}
+
+\begin{proof}
+$(Om)\times(O\partial_ym)=(\det O)\,O(m\times\partial_ym)$, $m\times\partial_ym=\partial_xm$ by $F(m)=0$, and $\partial_xm\ne0$.
+\end{proof}
+
+\subsection{Step 1: qualitative bubbling}
+
+\begin{lemma}\label{lem:step1}
+After passing to a subsequence, translating each $n_j$ by a $j$ dependent shift and rotating the target by one constant element of $SO(3)$, there are $\lambda^0_j\to0$ such that, with $Q=[-\pi,\pi)^2$ and $m^0_j(k)=m(k/\lambda^0_j)$: (a) $\tilde n^0_j(z):=n_j(\lambda^0_jz)\to m$ strongly in $W^{1,2}(B_\rho)$ for every $\rho>0$; (b) $\int_Q|\nabla(n_j-m^0_j)|^2d^2k\to0$.
+\end{lemma}
+
+\begin{proof}
+The qualitative part is cited: \cite[Proposition~E.18]{ErganisChern} for $N=2$, which is model written and model refereed and rests on H\'elein's regularity theorem \cite{Helein1991} and on two facts that are classical for $N=2$ ($T>0$ for degree one maps, and finite energy (anti)conformal maps $\R^2\to S^2$ of energy at most $4\pi$ are constant or M\"obius). The dictionary is $P_j=\frac12(1+n_j\cdot\sigma)$: then $\tr g=\frac14|\nabla n_j|^2$, the projector excess equals $T_j$, the Chern number is $\pm1$, and $\|\nabla(P-P')\|_{HS}^2=\frac12|\nabla(n-n')|^2$, $\|P-P'\|_{HS}^2=\frac12|n-n'|^2$; if the Chern number is $-1$ in the orientation used there, the proposition is applied to $P_j\circ\sigma$, $\sigma(k)=(k_x,-k_y)$. It gives centres $c_j$, scales $\lambda_j\to0$ and orthonormal $\hat a,\hat b\in\C^2$ with $P_j(c_j+\lambda_j\kappa)\to[\hat a+\bar\kappa\hat b]$ weakly in $H^1$ on every disc and almost everywhere, and $\tr g(P_j(c_j+\lambda_j\cdot))\,d^2\kappa\to2(1+|\kappa|^2)^{-2}d^2\kappa$ vaguely. In the basis $(\hat a,\hat b)$ the Bloch vector of $(1,\bar\kappa)/\sqrt{1+|\kappa|^2}$ is $\mathrm{diag}(1,-1,-1)\,m(\kappa)$, and a change of orthonormal basis acts on Bloch vectors by $SO(3)$; in the reflected branch one substitutes $\kappa\mapsto\sigma(\kappa)$ and uses $m(\sigma\kappa)=\mathrm{diag}(1,-1,1)m(\kappa)$. In both branches $\tilde n_j(\kappa):=n_j(c_j+\lambda_j\kappa)\to Om$ weakly in $W^{1,2}(B_\rho)$ for every $\rho$, for some $O\in O(3)$. The limit measure has a density, so the energies on $B_\rho$ converge, and weak convergence with convergence of norms gives strong convergence (the $L^2$ part by Rellich). For $\rho\lambda_j\le\pi$, $\int_{B_\rho}|F(\tilde n_j)|^2\le8\pi T_j\to0$ by \eqref{eq:A1}, and $F(\tilde n_j)\to F(Om)$ in $L^1(B_\rho)$; so $F(Om)=0$ and $O\in SO(3)$ by Lemma~\ref{lem:orient} (so the reflected branch does not in fact occur for degree $-1$ maps; the argument does not need to know this in advance). Rotating the target by $O^T$ and translating so that $c_j=0$ gives (a) with $\lambda^0_j=\lambda_j$. For (b), fix $\rho$ and $j$ with $\rho\lambda^0_j<\pi$:
+\[
+\int_Q|\nabla(n_j-m^0_j)|^2\le\int_{B_\rho}|\nabla(\tilde n^0_j-m)|^2+2\int_{Q\setminus D_{\rho\lambda^0_j}}|\nabla n_j|^2+2\int_{\R^2\setminus B_\rho}|\nabla m|^2 .
+\]
+The first term tends to $0$ by (a), the third is $16\pi/(1+\rho^2)$, and the second is $2\big(8\pi(1+T_j)-\int_{B_\rho}|\nabla\tilde n^0_j|^2\big)\to16\pi/(1+\rho^2)$. So the $\limsup$ is at most $32\pi/(1+\rho^2)$ for every $\rho$.
+\end{proof}
+
+\subsection{Step 2: fixing the six parameters}
+
+Parameters $g=(O,\xi,\mu)\in G:=SO(3)\times\R^2\times\R$ act by $m_g(z)=O\,m(e^{-\mu}(z-\xi))$, $g_0=(I,0,0)$. With $Q^0_j=Q/\lambda^0_j$ put
+\[
+\Phi_j(g)=\int_{Q^0_j}|\nabla(\tilde n^0_j-m_g)|^2dz,\qquad\Phi_\infty(g)=\int_{\R^2}|\nabla(m-m_g)|^2dz .
+\]
+\begin{lemma}\label{lem:step2}
+(i) $\Phi_j\to\Phi_\infty$ uniformly on compact subsets of $G$. (ii) $\Phi_\infty(g)=0$ only for $g=g_0$. (iii) If $K$ is a closed ball of finite positive radius around $g_0$, minimisers $g_j\in K$ of $\Phi_j$ satisfy $g_j\to g_0$, and for large $j$ they are interior, so $d\Phi_j(g_j)=0$.
+\end{lemma}
+
+\begin{proof}
+(i) With $a_j=\nabla(\tilde n^0_j-m)$ on $Q^0_j$ and $b_g=\nabla(m-m_g)$: $\|a_j\|_{L^2(Q^0_j)}\to0$ by Lemma~\ref{lem:step1}(b), $\|b_g\|_{L^2}\le2\sqrt{8\pi}$, and $|\Phi_j(g)-\Phi_\infty(g)|\le\|a_j\|^2+2\|a_j\|\|b_g\|+\int_{\R^2\setminus Q^0_j}|b_g|^2$; $g\mapsto b_g\in L^2$ is continuous, so the tails are uniformly small on compacts. (ii) If $\Phi_\infty(g)=0$, then $m_g-m\equiv c$; at infinity $c=Oe_3-e_3$, and $|m+c|=1$ on $\R^2$ with $m(\R^2)=S^2\setminus\{e_3\}$ forces $c=0$. Then $Oe_3=e_3$, $O$ is a rotation by some $\varphi$ about $e_3$, acting by $Om(w)=m(e^{i\varphi}w)$, and injectivity of $m$ gives $\xi=0$, $\mu=0$, $\varphi=0$. (iii) $\Phi_\infty$ has a positive minimum on $K\setminus B_\eps(g_0)$ while $\Phi_j(g_0)\to0$; use (i). $\Phi_j$ is smooth in $g$.
+\end{proof}
+
+No nondegeneracy of a Hessian is needed. Put $p_j=\lambda^0_j\xi_j$, $\lambda_j=\lambda^0_je^{\mu_j}$, rotate the target by $O_j^T$ ($O_j\to I$), and let $m_j(k)=m((k-p_j)/\lambda_j)$. Then: (1) $|p_j|=o(\lambda_j)$, so $\operatorname{dist}(p_j,\partial Q)\ge\pi-o(1)$; (2) $\tilde n_j(z):=n_j(p_j+\lambda_jz)\to m$ strongly in $W^{1,2}_{loc}$ and $\int_Q|\nabla(n_j-m_j)|^2=\Phi_j(g_j)\le\Phi_j(g_0)\to0$; (3) the derivatives of $g\mapsto m_g$ at $g_j$, after the rotation, are linear combinations, with an invertible coefficient matrix, of six fields listed below, so the first order conditions $\int_Q\nabla(n_j-m_j)\cdot\nabla_k[\psi_\alpha((k-p_j)/\lambda_j)]\,d^2k=0$ hold for the six fields $\{\psi_\alpha\}=\{e_1\times m,e_2\times m,e_3\times m,\partial_xm,\partial_ym,r\partial_rm\}$. Since $r\partial_rm=e_3-m_3m$, $\partial_xm=(e_1-m_1m)-e_2\times m$ and $\partial_ym=(e_2-m_2m)+e_1\times m$ (checked symbolically), the $\psi_\alpha$ are $\Psi_\alpha\circ m$ for fields $\Psi_\alpha$ that span $\{e_a-y_ay,\ e_a\times y:a=1,2,3\}$ on $S^2$, the $\ell=1$ tangent fields.
+
+\subsection{Step 3: the inner limit and the spectral gap of the sphere}
+
+Let $w_j=n_j-m_j$ on $Q$, $\eps_j^2=\int_Q|\nabla w_j|^2+\lambda_j^2\to0$, $Q_j=(Q-p_j)/\lambda_j\supset B_{\rho_j}$ with $\rho_j=(\pi-|p_j|)/\lambda_j$, and $v_j(z)=w_j(p_j+\lambda_jz)/\eps_j$, so $\int_{Q_j}|\nabla v_j|^2\le1$. Pass to a subsequence with $\lambda_j/\eps_j\to a\in[0,1]$ and $T_j/\eps_j^2\to\tau\in[0,\infty]$. Pointwise, $m_j\cdot w_j=-\frac12|w_j|^2$.
+
+\begin{lemma}\label{lem:step3}
+(a) For every $\rho$, $\|v_j\|_{L^2(B_\rho)}$ is bounded for $j\ge j_0(\rho)$. (b) Along a subsequence $v_j\rightharpoonup V$ weakly in $W^{1,2}(B_\rho)$ for every $\rho$ and strongly in $L^2_{loc}$, with $\int_{\R^2}|\nabla V|^2\le1$ and $m\cdot V=0$. (c) There is $C$ such that for large $j$ the mean square of $v_j$ on $A_k=\{2^k\le|z|<2^{k+1}\}$, $0\le k\le k_j$ ($k_j$ the largest $k$ with $2^{k+1}\le\rho_j$), is at most $C(1+k)^2$, and on $Z_j=Q_j\setminus B_{\rho_j/2}$ at most $C(1+|\log\lambda_j|)^2$. (d) $\eps_j^{-2}\int_Q|\nabla m_j|^2|w_j|^2d^2k\to\int_{\R^2}|\nabla m|^2|V|^2=2\int_{S^2}|V|^2dA<\infty$. (e) $V$, read as a function of $y=m(z)$, lies in $W^{1,2}(S^2;\R^3)$ and is tangent.
+\end{lemma}
+
+\begin{proof}
+(a) By Poincar\'e it suffices to bound $\beta_j=\fint_{B_1}v_j$. If $|\beta_j|\to\infty$ along a subsequence with $\beta_j/|\beta_j|\to b$, then $v_j/|\beta_j|\to b$ in $L^2(B_1)$, while $m\cdot(v_j/|\beta_j|)=-\frac{\eps_j|\beta_j|}2|v_j/|\beta_j||^2$ with $\eps_j|\beta_j|=|\fint_{B_1}(\tilde n_j-m)|\to0$; so $m\cdot b=0$ on $B_1$, impossible since $m(B_1)$ is open in $S^2$. (b) Rellich, a diagonal sequence and lower semicontinuity; $m\cdot v_j=-\frac{\eps_j}2|v_j|^2\to0$ in $L^1_{loc}$. (c) Poincar\'e on the scaled fixed annulus $A_k\cup A_{k+1}$ gives $|\fint_{A_k}v_j-\fint_{A_{k+1}}v_j|\le C\|\nabla v_j\|_{L^2}\le C$, and the same from $B_1$ to $A_0$, so $|\fint_{A_k}v_j|\le C(1+k)$, and Poincar\'e on $A_k$ bounds the mean square deviation there by $C$. For the corner region $Z_j$: it is bilipschitz equivalent to $Q\setminus B_{\pi/2}$ after scaling, with constants $1+O(|p_j|)$, so its scale invariant Poincar\'e constant is bounded; the annulus $U_j=B_{\rho_j}\setminus B_{2^{k_j}}\subset Q_j$ has radius ratio in $[2,4)$, since $2^{k_j+1}\le\rho_j<2^{k_j+2}$; it contains $A_{k_j}$ and $R_j=B_{\rho_j}\setminus B_{\rho_j/2}\subset Z_j$, with $|A_{k_j}|\ge\frac15|U_j|$ and $|R_j|\ge\frac34|U_j|$, and $|R_j|/|Z_j|\to\frac{3\pi/4}{4-\pi/4}>0$. For subsets $S_1,S_2$ of a domain $U$ with $|S_i|\ge c|U|$, $|\fint_{S_1}v-\fint_{S_2}v|\le2c^{-1/2}(\fint_U|v-\fint_Uv|^2)^{1/2}$; this links the means on $A_{k_j}$, $R_j$ and $Z_j$, so $|\fint_{Z_j}v_j|\le C(1+k_j)$ with $k_j\le\log_2(\pi/\lambda_j)$, and Poincar\'e on $Z_j$ bounds the mean square deviation there by $C$. (d) On $B_{2^K}$ the convergence holds by strong $L^2$ convergence. On $A_k$, $|\nabla m|^2\le8\cdot4^{-2k}$, so by (c) $\int_{A_k}|\nabla m|^2|v_j|^2\le C4^{-k}(1+k)^2$, summable uniformly in $j$. On $Z_j$, $|\nabla m|^2\le C\lambda_j^4$ and $|Z_j|\le4\pi^2\lambda_j^{-2}$, so the contribution is at most $C\lambda_j^2(1+|\log\lambda_j|)^2\to0$. Since $B_{2^{k_j+1}}\cup Z_j=Q_j$ (as $2^{k_j+1}>\rho_j/2$), and $\int_{\R^2}|\nabla m|^2|V|^2\le\sup_j\int_{Q_j}|\nabla m|^2|v_j|^2<\infty$ (the integral over each $B_{2^K}$ is a limit of the $j$ integrals; monotone convergence in $K$), letting $K\to\infty$ gives (d); the form with $w_j$ is the change of variables $k=p_j+\lambda_jz$. (e) Conformal invariance gives $\int_{S^2}|\nabla(V\circ m^{-1})|^2dA\le1$, (d) gives $\int_{S^2}|V|^2dA<\infty$, and a point has zero $W^{1,2}$ capacity in dimension two.
+\end{proof}
+
+\begin{lemma}[linearisation]\label{lem:lin}
+If $\tau<\infty$, then $\int_{\R^2}|D_mV|^2\le8\pi\tau$, where $D_mV=\partial_xV-V\times\partial_ym-m\times\partial_yV$.
+\end{lemma}
+
+\begin{proof}
+$F(m+w)=D_mw-w\times\partial_yw$ since $F(m)=0$. In bubble coordinates $F(\tilde n_j)/\eps_j=D_mv_j-\eps_jv_j\times\partial_yv_j$ on $Q_j$ and $\int_{Q_j}|F(\tilde n_j)|^2=8\pi T_j$. On $B_\rho$, $D_mv_j\rightharpoonup D_mV$ in $L^2$, $\eps_jv_j\times\partial_yv_j\to0$ in $L^1$, and $\|F(\tilde n_j)/\eps_j\|^2_{L^2(B_\rho)}\le8\pi T_j/\eps_j^2\to8\pi\tau$; let $\rho\to\infty$.
+\end{proof}
+
+\begin{lemma}[second variation]\label{lem:secvar}
+For every tangent $V\in W^{1,2}(S^2;\R^3)$,
+\[
+\int_{\R^2}|D_mV|^2dz=\int_{\R^2}\big(|\nabla V|^2-|\nabla m|^2|V|^2\big)dz=\int_{S^2}|\nabla^{amb}V|^2dA-2\int_{S^2}|V|^2dA,
+\]
+where $\nabla^{amb}$ is the derivative of $V$ as an $\R^3$ valued function.
+\end{lemma}
+
+\begin{proof}
+For smooth tangent $V$ let $\tilde m_t(y)=(y+tV(y))/|y+tV(y)|$ and $m_t=\tilde m_t\circ m$, of degree $-1$. By $|F|^2=|\nabla n|^2+2J$ and conformal invariance, $\int|F(m_t)|^2=2(E(m_t)-E(m))$, and all integrals are conformally invariant integrals of functions of $(y,V,\nabla V)$, so the expansion in $t$ is done on the closed manifold $S^2$, where the remainders are smooth and uniformly bounded and integration by parts has no boundary term. With $\tilde m_t=y+tV-\frac{t^2}2|V|^2y+O(t^3)$, the left side is $t^2\int|D_mV|^2+O(t^3)$ and the right side is $2t\int\nabla m\cdot\nabla V+t^2\int(|\nabla V|^2-|\nabla m|^2|V|^2)+O(t^3)$, using $\nabla m\cdot\nabla(|V|^2m)=|\nabla m|^2|V|^2$; the linear term vanishes because $\int\nabla m\cdot\nabla V=\int|\nabla m|^2m\cdot V=0$. Compare the $t^2$ terms and use $|\nabla m|^2dz=2\,dA$; both sides are continuous on $W^{1,2}(S^2)$ (pointwise $|D_mV|\le\sqrt2|\nabla V|+|\nabla m||V|$, and $\int|\nabla m|^2|V|^2=2\int_{S^2}|V|^2$), and smooth tangent fields are dense (project smooth approximants with $I-yy^T$). This identity was also checked numerically on five fields.
+\end{proof}
+
+\emph{Fact (S)} (classical; recalled, not opened). On $W^{1,2}(S^2;TS^2)$ the form $\int|\nabla^{amb}V|^2$ belongs to $A=P_T(-\Delta_{S^2})=-\Delta^{TS^2}+1$ (by $|\nabla^{amb}V|^2=|\nabla^{S^2}V|^2+|V|^2$ and the Weitzenb\"ock formula with $\mathrm{Ric}=1$), and since $H^1_{dR}(S^2)=0$ the fields $\nabla Y_{\ell q}$, $y\times\nabla Y_{\ell q}$ ($\ell\ge1$) form a complete orthogonal system of eigenfields with eigenvalue $\ell(\ell+1)$. The eigenvalues $2$ and $6$ were checked numerically.
+
+\begin{lemma}\label{lem:inner}
+$\int_{S^2}|V|^2dA\le2\pi\tau$.
+\end{lemma}
+
+\begin{proof}
+Trivial if $\tau=\infty$. The first order conditions give $\int_{Q_j}\nabla v_j\cdot\nabla\psi_\alpha=0$; since $1_{Q_j}\nabla v_j\rightharpoonup\nabla V$ in $L^2(\R^2)$ and $\nabla\psi_\alpha\in L^2$, $\int_{S^2}\nabla^{amb}V\cdot\nabla^{amb}\Psi_\alpha\,dA=0$ for the six $\ell=1$ fields. Integrating by parts componentwise and using $V\cdot y=0$, this is $\int V\cdot P_T(-\Delta_{S^2}\Psi_\alpha)=2\int V\cdot\Psi_\alpha$ (tangency is needed: $-\Delta_{S^2}(e_a-y_ay)$ has a normal part). So $V$ is $L^2$ orthogonal to the $\ell=1$ eigenspace of $A$, and $\int|\nabla^{amb}V|^2\ge6\int|V|^2$. By Lemmas~\ref{lem:lin} and~\ref{lem:secvar}, $8\pi\tau\ge(6-2)\int_{S^2}|V|^2$.
+\end{proof}
+
+\subsection{Step 4: the outer limit and the periodicity of the torus}
+
+\begin{lemma}\label{lem:flux}
+$a^2\le2\pi\tau$.
+\end{lemma}
+
+\begin{proof}
+Trivial if $a=0$ or $\tau=\infty$. Let $a>0$, $\tau<\infty$; then $\eps_j\le2\lambda_j/a$ for large $j$, and Lemma~\ref{lem:step3}(c) gives $\|w_j\|_{L^2(Q)}\le C\eps_j(1+|\log\lambda_j|)\to0$ and $|\bar w_j|\le C\eps_j(1+|\log\lambda_j|)$ for $\bar w_j=\fint_Qw_j$. Put $f_j=(w_j-\bar w_j)/\eps_j$: mean zero, $\int_Q|\nabla f_j|^2\le1$, so $f_j\rightharpoonup f$ in $W^{1,2}(Q)$. Let $D=\partial_1-e_3\times\partial_2$ and $b(k)=2(k_1,k_2,0)/|k|^2$; then $Db=0$ on $\R^2\setminus\{0\}$, and since $m(z)-e_3=(2z,-2)/(1+|z|^2)$ and $p_j=o(\lambda_j)$, $(m_j-e_3)/\eps_j\to a\,b$ uniformly with first derivatives on compact subsets of $\bar Q\setminus\{0\}$. \emph{Bound on $Df$:} on compact $K\subset Q\setminus\{0\}$, $F(n_j)/\eps_j=\partial_1f_j-m_j\times\partial_2f_j-\eps_j^{-1}w_j\times\partial_2m_j-w_j\times\partial_2f_j$; the third term tends to $0$ in $L^2(K)$ because $|\partial_2m_j|\le C\lambda_j$ there, the fourth in $L^1$, and $m_j\times\partial_2f_j\rightharpoonup e_3\times\partial_2f$ in $L^2(K)$; since $\|F(n_j)/\eps_j\|^2_{L^2(K)}\le8\pi T_j/\eps_j^2$ is bounded, every weak limit is $Df$, and $\int_Q|Df|^2\le8\pi\tau$. \emph{Flux:} $\int_QDf_j=\int_{\partial Q}(\nu_1I-\nu_2e_3\times)f_j\,ds$; the periodic part $n_j$ cancels between opposite sides and constants integrate to zero against $\nu$, so
+\[
+\int_QDf_j=-\int_{\partial Q}(\nu_1I-\nu_2e_3\times)\frac{m_j-e_3}{\eps_j}ds\to-a\int_{\partial B_r}(\nu_1I-\nu_2e_3\times)b\,ds=-4\pi a\,e_1,
+\]
+moving the boundary to a small circle with $Db=0$. Weak convergence gives $\int_QDf_j\to\int_QDf$, and Cauchy Schwarz with $|Q|=4\pi^2$ gives $16\pi^2a^2\le4\pi^2\cdot8\pi\tau$.
+\end{proof}
+
+\subsection{Step 5: closing}
+
+\begin{lemma}\label{lem:taupos}
+$\tau>0$.
+\end{lemma}
+
+\begin{proof}
+By $-\Delta m_j=|\nabla m_j|^2m_j$ and $m_j\cdot w_j=-\frac12|w_j|^2$,
+\[
+E(n_j)-E(m_j;Q)=\tfrac12\int_Q|\nabla w_j|^2-\tfrac12\int_Q|\nabla m_j|^2|w_j|^2+\int_{\partial Q}\partial_\nu m_j\cdot w_j\,ds .
+\]
+$E(n_j)=E(n_j;Q)=4\pi(1+T_j)$. Since $\operatorname{dist}(p_j,\partial Q)\ge c>0$, $0\le4\pi-E(m_j;Q)\le E(m;\R^2\setminus B_{c/\lambda_j})=\frac{4\pi}{1+c^2/\lambda_j^2}=O(\lambda_j^2)$. On $\partial Q$, $|\partial_\nu m_j|\le C\lambda_j$; by the trace and Poincar\'e inequalities on $Q$, $|\int_{\partial Q}\partial_\nu m_j\cdot(w_j-\bar w_j)|\le C\lambda_j\eps_j$; and by the divergence theorem on $B_\rho\setminus Q$, $\rho\to\infty$ (the outer term $\int_{\partial B_\rho}\partial_rm_j$ is $O(\lambda_j/\rho)\to0$), $\int_{\partial Q}\partial_\nu m_j=\int_{\R^2\setminus Q}|\nabla m_j|^2m_j=O(\lambda_j^2)$, with $|\bar w_j|\le2$. So the boundary term is $O(\lambda_j\eps_j+\lambda_j^2)$. If $\tau=0$, Lemma~\ref{lem:inner} gives $V=0$ and Lemma~\ref{lem:flux} gives $a=0$. Dividing by $\eps_j^2$, the left side tends to $0$; on the right, $\eps_j^{-2}\int_Q|\nabla w_j|^2=1-\lambda_j^2/\eps_j^2\to1$, the middle term tends to $-\int_{S^2}|V|^2=0$ by Lemma~\ref{lem:step3}(d), and the boundary term divided by $\eps_j^2$ is $O(\lambda_j/\eps_j+\lambda_j^2/\eps_j^2)\to0$ since $a=0$. So $0=\frac12$, a contradiction.
+\end{proof}
+
+\paragraph{Assembly.} Along the subsequence $\tau\in(0,\infty]$. If $\tau<\infty$: $\lambda_j^2/T_j\to a^2/\tau\le2\pi$ by Lemma~\ref{lem:flux}, and by strong $L^2(B_\rho)$ convergence, Lemma~\ref{lem:inner} and $dz\le\frac{(1+\rho^2)^2}4dA$ on $B_\rho$,
+\[
+\frac1{T_j}\cdot\frac1\pi\int_{B_\rho}|\tilde n_j-m|^2dz=\frac{\eps_j^2}{T_j}\cdot\frac1\pi\int_{B_\rho}|v_j|^2\to\frac1{\pi\tau}\int_{B_\rho}|V|^2dz\le\frac{(1+\rho^2)^2}{4\pi\tau}\cdot2\pi\tau=\frac{(1+\rho^2)^2}2 .
+\]
+If $\tau=\infty$: $\lambda_j^2/T_j\le\eps_j^2/T_j\to0$, and the same quotient is $(\eps_j^2/T_j)\frac1\pi\|v_j\|^2_{L^2(B_\rho)}\to0$ by Lemma~\ref{lem:step3}(a). Undoing the translation of Lemma~\ref{lem:step1} and collecting the target rotations into $R_j\in SO(3)$ gives Theorem~M. \qed
+
+\section[Transfer of cited results]{Transfer of the cited map level results}\label{app:transfer}
+
+\paragraph{The theorem of Rupflin and Woodward.} Theorem~1.1 of \cite{RupflinWoodward} is stated for every closed oriented surface of positive genus with the normalised constant curvature metric (for genus one: flat, area one), with a constant that depends on the metric (Remark~1.2 there). For every degree one map $v$ with energy defect $\delta_v=E(v)-4\pi$ it gives a rotation $\mathcal R$, a point $a$ and $\lambda_{RW}>1$ with $\|v_a-\mathcal R\pi_{\lambda_{RW}}\|_{H^1(D_\iota,g_{\pi,\lambda})}\le C_{RW}\delta_v^{1/2}$ (their (1.8), whose $L^2$ part is proved as (5.12)) and $\lambda_{RW}^{-1}\le C_{RW}\delta_v^{1/2}$ (their (1.9)), where $v_a$ is $v$ in a conformal chart around $a$ and $g_{\pi,\lambda}=\pi_\lambda^*g_{S^2}$. For genus one their $\iota$ is the injectivity radius of the domain, so $\iota=\frac12$ for the unit area square torus. The homothety $k\mapsto k/2\pi$ maps our torus to the unit area square torus with $\delta_v=4\pi T_E$; with the reflection $k_y\mapsto-k_y$ for the degree, the identity $m=R_1\circ\pi\circ\sigma$ ($R_1=\mathrm{diag}(1,-1,-1)$, $\sigma(x,y)=(x,-y)$, $\pi(0)=e_3$ in their convention), the substitution $\lambda=2\pi/\lambda_{RW}$ and the lower bound $1$ of the weight of $g_{\pi,\lambda}$ on the unit disc of bubble coordinates, one obtains, for $T_E\le1/(16\pi C_{RW}^2)$, data with $R\in SO(3)$, $\lambda^2\le16\pi^3C_{RW}^2T_E$ and $\eta^2\le4C_{RW}^2T_E$. The threshold gives $\lambda_{RW}^{-1}\le C_{RW}(4\pi T_E)^{1/2}\le\frac12=\iota$, so the unit disc of bubble coordinates, which is the disc of radius $\lambda_{RW}^{-1}$ in the chart, lies in $D_\iota$. This transfer was written by an AI agent from the primary text; the statement of Theorem~1.1, Remark~1.2 and (5.12) was later checked against the arXiv v1 text by the session lead and by a referee. The proof of \cite{RupflinWoodward} was not read in this project, and the preprint has no journal reference.
+
+\paragraph{The rigidity results of \cite{ErganisChern}.} For $N=2$, with $P=\frac12(1+n\cdot\sigma)$, the projector metric satisfies $\tr g=\frac14|\nabla n|^2$, so $T(P)=T_E(n)$, and $\|P-L\|_{HS}^2=\frac12|n-\ell|^2$ when $\ell$ is the Bloch vector of $L$. Theorem~5.1 there gives $T\ge c_2\lambda_\pi^2$, where $\lambda_\pi$ is the smallest radius of a disc $D$ with $\int_D\tr g=\pi$, and Theorem~5.15 there gives, for $T\le\delta_Q$ and any centre $c^*$ of such a disc of radius $\lambda_\pi$, a line map $L$ with centre $z_L$, $|z_L-c^*|\le\lambda_\pi/8$, scale factor $\frac78\le s\le\frac87$ and $\int_{D_{3.2\lambda_\pi}(c^*)}\|P-L\|^2_{HS}\le C_Q\lambda_\pi^2T$, $C_Q=2.4\cdot10^{18}$. Taking the line map's own centre $p=z_L$ and scale $\lambda=s\lambda_\pi$, its Bloch vector is $Om((k-z_L)/\lambda)$ with $O\in O(3)$ (the sign of $\det O$ does not matter below), the disc $D_{3.2\lambda_\pi}(c^*)$ contains $B_{\rho_Q}$ in bubble coordinates with $\rho_Q=(3.2-\frac18)\cdot\frac78=2.690625$, and
+\[
+\lambda^2\le\tfrac{64}{49}\lambda_\pi^2\le\tfrac{64}{49c_2}T,\qquad\frac1{\pi\lambda^2}\int_{D_{\rho\lambda}(z_L)}|n-\ell|^2d^2k\le\frac{128}{49\pi}C_QT\le2.0\cdot10^{18}\,T\quad(\rho\le\rho_Q).
+\]
+These results are model written and model refereed; $c_2$ and $\delta_Q$ are not explicit.
+
+\section{Proofs of Lemmas~\ref{lem:C14} and~\ref{lem:C15}}\label{app:finite}
+
+Two elementary facts. (U) For a real polynomial $q(t)=\sum_{i\le n}q_it^i$ and $\|q\|^2:=\int_{-1}^1q^2|t|\,dt$, $|q_i|\le\gamma_n\|q\|$ with $\gamma_n=\max_i((G_n^{-1})_{ii})^{1/2}$ and $G_n=(\int_{-1}^1t^{i+j}|t|\,dt)_{ij}$; in exact arithmetic $\gamma_4^2=192$, $\gamma_6^2=6480$, $\gamma_7^2=29400$, so $\gamma_4<14$, $\gamma_6<81$, $\gamma_7<172$. (T) A real trigonometric polynomial $f(\theta)$ of degree at most $q$ has $\|f\|_\infty\le\sqrt{2q+1}\,\|f\|_{L^2(d\theta/2\pi)}$.
+
+For fixed $u=(\cos\theta,\sin\theta)$ and $P\in\cP_k$ put $a=u^TP(tu)u$, $b=u^TP(tu)e_3$, $c=v^TP(tu)u$, $e=v^TP(tu)e_3$. These are polynomials in $t$ of degree at most $k$ whose coefficients are trigonometric polynomials in $\theta$ of degree at most $k+2$. Direct multiplication, using $P_{33}=0$, gives
+\begin{equation}\label{eq:GK}
+G:=(1+t^2)^2S(P)=2t(t^2-1)a+(t^4-6t^2+1)b,\qquad K:=(1+t^2)\,v^TPm=2tc+(t^2-1)e,
+\end{equation}
+and $R(P)=S(P)\,s+(v^TPm)\,v$, so $|S(P)|\le|R(P)|$ and $|v^TPm|\le|R(P)|$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:C14}]
+All bounds below are linear in $\varrho:=\|R(P)\|_2$; we write them for $\varrho=1$ (for $\varrho=0$ they force $G\equiv K\equiv0$ and then $\cU(P)=0$). Then $\|G\|_2\le4$ and $\|K\|_2\le2$. $G$ has $t$ degree at most $6$, $K$ at most $4$, and their $t$ coefficients $G_i(\theta)$, $K_i(\theta)$ are trigonometric of degree at most $4$. By (U) at each $\theta$ and then (T), $\sup_\theta|G_i|\le3\cdot4\gamma_6<1000$ and $\sup_\theta|K_i|\le3\cdot2\gamma_4<100$. Comparing coefficients in \eqref{eq:GK} (subscripts are $t$ coefficients):
+\[
+b_0=G_0,\ b_2=G_6,\ b_1=-\tfrac14(G_1+G_3+G_5),\ a_0=\tfrac12(b_1-G_1),
+\]
+\[
+a_1=\tfrac12(b_2-6b_0-G_2),\ a_2=\tfrac12(G_5-b_1),
+\]
+\[
+e_0=-K_0,\ e_2=K_4,\ e_1=2c_0-K_1,\ c_1=\tfrac12(K_2-e_0+e_2),\ c_2=\tfrac12(K_3-e_1).
+\]
+Hence $|b_0|,|b_2|\le1000$, $|b_1|\le750$, $\sum|b_i|\le2750$; $|a_0|\le875$, $|a_1|\le4000$, $|a_2|\le875$, $\sum|a_i|\le5750$. Since $c_0=v^TA_0u$ with $A_0$ the symmetric horizontal block of $P(0)$, $|c_0|\le\|A_0\|=\sup_u|u^TA_0u|=\sup|a_0|\le875$. Then $|e_0|,|e_2|\le100$, $|e_1|\le1850$, $\sum|e_i|\le2050$; $|c_1|\le150$, $|c_2|\le975$, $\sum|c_i|\le2000$. For $|t|\le1$, in the basis $(u,v,e_3)$ the nonzero columns of $P(tu)\Pi_u$ are $(a,c,b)$ and $(b,e,0)$, so $\|P(tu)\Pi_u\|_{op}^2\le a^2+c^2+2b^2+e^2\le5750^2+2000^2+2\cdot2750^2+2050^2<7510^2$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:C15}]
+As before we take $\|S(P)\|_2=1$, so $\|G\|_2\le4$. Now $G$ has $t$ degree at most $7$ and $\theta$ degree at most $5$, so $\sup|G_i|\le\sqrt{11}\cdot4\gamma_7<2400$. From \eqref{eq:GK} with cubic $a,b$: $b_0=G_0$, $b_3=G_7$, $b_1=-\frac14(G_1+G_3+G_5+G_7)-b_3$, $a_0=\frac12(b_1-G_1)$. So $|b_0|\le2400$, $|b_1|\le4800$, $|a_0|\le3600$. Writing $P(0)=\begin{pmatrix}A_0&\beta_0\\\beta_0^T&0\end{pmatrix}$, $a_0=u^TA_0u$ and $b_0=u\cdot\beta_0$, so $\|P(0)\|\le\|A_0\|+|\beta_0|=\sup|a_0|+\sup|b_0|\le6000$.
+\end{proof}
+
+All coefficient identities in this appendix were checked symbolically.
+
+\section[Second proof of the Hamiltonian step]{A second proof of the Hamiltonian step}\label{app:routeB}
+
+This route is independent of Lemmas~\ref{lem:C14} to~\ref{lem:kernel}. It is condensed here; every constant below was checked by hand by the session lead and by referees.
+
+\begin{proposition}\label{prop:routeB}
+For all $C_0,K$ there are $\eps_B>0$ and $C_B<\infty$, depending only on $C_0,K$, such that: if an Euler model with $\deg n=-1$ has $T_E\le\eps_B$ and admits $p$, $\lambda>0$, $O\in O(3)$ with $\lambda^2\le C_0T_E$ and $\frac1\pi\int_{B_{2.65}}|O^Tn(p+\lambda z)-m(z)|^2dz\le KT_E$, then $r_E\le C_Bd^4T_E^2$.
+\end{proposition}
+
+With Corollary~M$'$ ($B_{2.65}\subset B_4$), with the third source of Table~\ref{tab:sources} (radius $2.69$) or with \cite{RupflinWoodward} at radius $2.65$ (the larger disc version of the transfer of Section~\ref{sec:map} is derived in our notes and was not checked against the preprint), this gives Theorem~B again.
+
+\emph{Setting.} After rotating, $H':=H-H_{33}I=\begin{pmatrix}B&v\\v^T&0\end{pmatrix}$, $\|H'\|\le W$; $\lambda_1\le\lambda_2\le\lambda_3$ now denote the eigenvalues of $H'$ (their differences are those of $H$), while $W$ is the band width of $H$. Let $\Sigma:=\max_{B_{4\lambda}(p)}(\lambda_3-\lambda_1)$, $E:=d^2\lambda^2W$, $\delta(z)=n(p+\lambda z)-m(z)$ and $D_\rho=\fint_0^{2\pi}|\delta(\rho e^{i\theta})|^2d\theta$. By Lemma~\ref{lem:bernstein}, $H'(p+y)=H_0+H_1(y)+H_2(y)+H_3(y)+\mathrm{Rem}_4$ with $\|H_j(y)\|\le(\sqrt2d|y|)^jW/j!$ and $\|\mathrm{Rem}_4\|\le(\sqrt2d|y|)^4W/24$. Since $H'_{33}=0$, $\lambda_1\le0\le\lambda_3$ and $-\lambda_1,\lambda_3\le\Sigma$ on $B_{4\lambda}(p)$. If $d\lambda\ge1$ the claim is trivial ($r_E\le1\le d^4\lambda^4\le C_0^2d^4T_E^2$); otherwise every Taylor term of order at least $2$ on $B_{4\lambda}(p)$, and the remainder, are at most $CE$.
+
+\emph{B0, three good circles.} $\frac1\pi\int_{B_{2.65}}|\delta|^2=2\int_0^{2.65}\rho D_\rho\,d\rho\le KT_E$, so each interval $[\alpha,\beta]\subset(0,2.65]$ contains a radius with $D_\rho\le KT_E/(\beta^2-\alpha^2)$. Choose $\rho_0\in[0.0005,0.001]$, $\rho_1\in[1,1.01]$, $\rho_2\in[2.5,2.65]$, all with $D_{\rho_i}\le C(K)T_E$.
+
+\emph{B1, bootstrap $\Sigma\le CE$.} Let $F=\fint|n(p+\lambda\rho_1e^{i\theta})-(e^{i\theta},0)|^2d\theta\le2D_{\rho_1}+2\cdot10^{-4}$. (i) $(H'-\lambda_1)e_3=(H'-\lambda_1)(e_3+n)$ has horizontal part $v$, so on $|z|=\rho_0$, $|v|\le\Sigma(2\rho_0+|\delta|)$; averaging removes the linear Taylor term: $|v(p)|\le\Sigma(2\rho_0+\sqrt{D_{\rho_0}})+CE$. (ii) $0=e_3^TH'e_3=\lambda_1+(e_3+n)^T(H'-\lambda_1)(e_3+n)$ gives $-\lambda_1\le\Sigma|e_3+n|^2$, and averaging $e^TBe\ge\lambda_1$ gives $\mu_{\min}(B(p))\ge-\Sigma(8\rho_0^2+2D_{\rho_0})-CE$. (iii) For unit $U$, $U^TH'U\le\lambda_1+\Sigma|U-n|^2$; with $U=(e^{i\theta},0)$ on $|z|=\rho_1$, $\frac12\tr B(p)\le\Sigma F+CE$, hence $\|H_0\|\le\Sigma(2\rho_0+8\rho_0^2+\sqrt{D_{\rho_0}}+2D_{\rho_0}+2F)+CE$. (iv) At opposite points $p\pm\lambda\rho_1X$ with $U=(X,0)$, Weyl's inequality and $\Lambda:=H_1(X)$, $\Lambda_{33}=0$, give $\lambda\rho_1\|\Lambda\|\le4\|H_0\|+\Sigma(|U-n_+|^2+|U+n_-|^2)+CE$; averaging over $X$ and using $\sup_Y\|H_1(Y)\|\le\frac\pi2\fint\|H_1(X)\|dX$ gives $\lambda\sup\|H_1\|\le8\|H_0\|+4\Sigma F+CE$. (v) On $B_{4\lambda}(p)$, $\lambda_3-\lambda_1\le2\|H'\|$, so
+\[
+\Sigma\le2\|H_0\|+8\lambda\sup\|H_1\|+CE\le\Sigma\big[66(2\rho_0+8\rho_0^2+\sqrt{D_{\rho_0}}+2D_{\rho_0})+164F\big]+CE .
+\]
+The part of the bracket independent of $T_E$ is $66\cdot0.002008+164\cdot2\cdot10^{-4}=0.165328\le0.166$; the rest is $O(\sqrt{T_E})$. For $T_E\le\eps_B$ the bracket is at most $\frac12$, and $\Sigma\le2CE$.
+
+\emph{B2, an exact radial identity} (checked symbolically). At a point write $n=(\sin\alpha\,\hat w,\cos\alpha)$, $e_\alpha=(\cos\alpha\,\hat w,-\sin\alpha)$, and let $A$ be $H'-\lambda_1$ on $n^\perp$ in the basis $(e_\alpha,(\hat w^\perp,0))$, so $\Delta\le A\le\Sigma$. For a horizontal unit $U=(u,0)$, $u=\cos\psi\,\hat w+\sin\psi\,\hat w^\perp$, the condition $e_3^TH'e_3=0$ gives
+\[
+u^TBu=\tr(A\mathsf Q),\qquad\mathsf Q=\begin{pmatrix}\cos^2\psi\cos^2\alpha-\sin^2\alpha&\cos\psi\sin\psi\cos\alpha\\\cos\psi\sin\psi\cos\alpha&\sin^2\psi\end{pmatrix},
+\]
+with $\tr\mathsf Q=t+\varpi$, $\det\mathsf Q=-\varpi$, $t=\cos2\alpha$, $\varpi=\sin^2\alpha\sin^2\psi$. If $u=e^{i\theta}$ at angle $\theta$ on a circle around the centre, $\varpi\le|\delta|^2$, because the horizontal part of $m(\rho e^{i\theta})$ is parallel to $e^{i\theta}$. With the eigenvalues $\mu_\pm$ of $\mathsf Q$: if $t>0$, $u^TBu\ge\Delta t-\Sigma\varpi/t$; if $t\le-\frac12$, $u^TBu\le-\frac\Delta2+2\Sigma\varpi$.
+
+\emph{B3, three radii.} Let $I(r)=\fint u(\theta)^TB(p+re^{i\theta})u(\theta)\,d\theta$ with $u(\theta)=e^{i\theta}$. Odd Taylor terms cancel under $\theta\mapsto\theta+\pi$, so $I(r)=c_0+c_2r^2+\mathrm{err}$ with $|\mathrm{err}|\le d^4r^4W/6$. On a circle the set $\{|\delta|>\kappa\}$ has measure at most $D_\rho/\kappa^2$, and there $|u^TBu|\le\Sigma$. If $u^TBu\ge b\Delta-c\Sigma|\delta|^2$ on the good set, then $I\ge b\Delta-(c+\frac{1+b}{\kappa^2})\Sigma D_\rho$, and symmetrically for upper bounds. At $\rho_0$ with $\kappa=\frac1{20}$: $|m_3|\ge0.999$, $t\ge\frac18$, so $I(\lambda\rho_0)\ge\frac\Delta8-458\,\Sigma D_{\rho_0}$. At $\rho_2\in[2.5,2.65]$ with $\kappa=0.004$: $|m_3|\ge\frac{21}{29}$, $t>0.037$, so $I(\lambda\rho_2)\ge0.037\Delta-65000\,\Sigma D_{\rho_2}$. At $\rho_1$ with $\kappa=\frac1{20}$: $|m_3|\le\frac{201}{20201}<0.01$, $t\le-\frac12$, so $I(\lambda\rho_1)\le-\frac\Delta2+602\,\Sigma D_{\rho_1}$. With $r_i=\lambda\rho_i$ and $w=\frac{r_2^2-r_1^2}{r_2^2-r_0^2}\in(0,1)$, $c_0+c_2r_1^2=w(c_0+c_2r_0^2)+(1-w)(c_0+c_2r_2^2)$ and $w\frac\Delta8+(1-w)0.037\Delta\ge0.037\Delta$, so
+\[
+-\tfrac\Delta2+602\,\Sigma D_{\rho_1}\ge0.037\Delta-458\,\Sigma D_{\rho_0}-65000\,\Sigma D_{\rho_2}-\tfrac{d^4\lambda^4W}6(\rho_0^4+\rho_1^4+\rho_2^4),
+\]
+and $\frac16\sum\rho_i^4\le8.4$, that is $\frac12\Delta\le9\,d^4\lambda^4W+65000\,\Sigma(D_{\rho_0}+D_{\rho_1}+D_{\rho_2})$. With B1 and B0, $\Delta\le(Cd^4\lambda^4+C(K)d^2\lambda^2T_E)W\le C_Bd^4T_E^2W$, using $d\ge1$. \qed
+
+\smallskip
+Route B kills the quadratic direction $Q_0$ geometrically ($u^TQ_0u=0$ for radial $u$, so the identity of B2 never sees it), where Section~\ref{sec:hamiltonian} isolates it algebraically. The two routes agree on the exponent, and neither uses Lemma~L.
+
+\section{Proof of Proposition~\ref{prop:cheb}}\label{app:cheb}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cheb}]
+Let $\Cheb_d$ be the Chebyshev polynomial of degree $d\ge1$ and
+\[
+F_{d,\rho}(p)=\frac{\Cheb_d(1+\rho^2/2)-\Cheb_d(1-p)}{p+\rho^2/2},
+\]
+a polynomial of degree $d-1$ in $p$ (the numerator vanishes at $p=-\rho^2/2$). Since $p=2-\frac12(1+\cos k_x)(1+\cos k_y)\in[0,2]$, $|\Cheb_d(1-p)|\le1<\Cheb_d(1+\rho^2/2)$, so $F_{d,\rho}(p)>0$, and $g:=F_{d,\rho}(p)\,h_\rho$ is nonvanishing of range $d$, with the same direction field, the same $|\deg|=1$ and the same $T$. Now $|h_\rho|^2=(p+\frac{\rho^2}2)^2+\rho^2(|q|^2-2p)$, and $|q|^2-2p=O(p^2)$: both $|q|^2$ and $2p$ are even and equal $|k|^2+O(|k|^4)$ near $0$, and $p>0$ elsewhere. Hence $|h_\rho|=(p+\frac{\rho^2}2)(1+O(\rho^2))$ uniformly and $|g|=\big(\Cheb_d(1+\frac{\rho^2}2)-\Cheb_d(1-p)\big)(1+O(\rho^2))$. With $A=\Cheb_d(1+\frac{\rho^2}2)$ and $B(p)=A-\Cheb_d(1-p)$ this reads $(1-C\rho^2)B(p)\le|g|\le(1+C\rho^2)B(p)$. Since $p$ takes every value in $[0,2]$, $\min B=A-1=\frac{d^2\rho^2}2(1+O_d(\rho^2))$ and $\max B=A+1$, so $r_d(\rho)=\frac{A-1}{A+1}(1+O(\rho^2))=\frac{d^2\rho^2}4(1+O_d(\rho^2))$, continuous in $\rho$. With $T/\rho^2\to31/192$ for the range one family, $T/r_d\to31/(48d^2)$. As in the proof of Proposition~S, $-gg^T$ is a range $2d$ Euler model with $r_E=r_d^2$ and $T_E=T$, so $T_E/\sqrt{r_E}\to31/(48d^2)$. On an interval $(0,\rho_0]$ where $r_d(\rho)\ge d^2\rho^2/8$, every $s\in(0,r_d(\rho_0)^2)$ equals $r_d(\rho_s)^2$ for some $\rho_s\in(0,\rho_0)$, and $s\to0$ forces $\rho_s\to0$. (The restriction to small $\rho$ is needed: $h_\rho$ vanishes at $\rho=2$.)
+\end{proof}
+
+Only the uniform estimate is used; the locations of the minimum and maximum of $|g|$ on the torus depend on $d$. Numerically, $\max|\,|q|^2-2p\,|/p^2=1.0000$ on a $1024^2$ grid, $F_{d,\rho}>0$, and $r_d/(d^2\rho^2/4)=0.992$, $0.998$, $0.9995$ ($d=2$), $0.984$, $0.996$, $0.999$ ($d=3$), $0.973$, $0.993$, $0.998$ ($d=4$) at $\rho=0.1$, $0.05$, $0.025$. This construction was first proposed by a referee of round two and was checked by hand and numerically.
+
+\section[Finite gap ratios]{Finite gap ratios (numerical upper bounds)}\label{app:numerics}
+
+Table~\ref{tab:num} lists values of $T_E/\sqrt{r_E}$ at range two at finite gap ratio. All of them are numerical (floating point, no interval arithmetic), each is an upper bound on $T^*_{E,2}/\sqrt{r_E}$ at its own gap ratio, none is used in a proof, and none tests the exponent; the lower half of the exponent is Theorem~A.
+
+The two families are $-h_\rho h_\rho^T$ with $q_b=(1-b)(\sin k_x+i\sin k_y)+b(\sin k_x\cos k_y+i\sin k_y\cos k_x)$ in place of $q$, for $b=11/32$ (Proposition~S) and $b=7/20$; nothing is claimed about the limit of the second. They are Euler models at every $0<\rho<2$: for $0\le b<\frac12$, $q_b$ vanishes only where $\sin k_x=\sin k_y=0$, and there $p-\rho^2/2$ is $-\rho^2/2$ at $k=0$ and $2-\rho^2/2$ at the other three points. So $h_\rho$ has no zero and its direction takes the value $-e_3$ only at $k=0$, where $q_b$ has a simple zero; the degree is $\pm1$. A coarse scan of $b\in\{0.30,0.32,0.35,0.36,0.38,0.40,0.45\}$ gives its lowest values near $b=0.36$ to $0.38$ at $r_E=0.04$ ($0.5709$) and near $b=0.35$ at $r_E=0.0025$ and $0.000625$; $b$ was not optimised further.
+
+The last row comes from a penalised local search over range two models. For the two Hamiltonians listed the coefficients are in the companion repository (\texttt{euler/code/}), and they were checked separately from the search. A Lipschitz bound for $k\mapsto H(k)$ from the Fourier coefficients, with cells subdivided where needed, places their gap ratios in $[0.03971,0.04052]$ and $[0.00979,0.00999]$, where the upper ends are the grid values; so the bottom band is isolated on the whole torus. With the same bound the eigenvector turns by less than $\pi/2$ from the centre to the corners of every cell of a grid of $2048^2$ and $1024^2$ points; the transported sign closes on both cycles, so the eigenline is orientable, and the solid angle sum gives degree $-1$ and $+1$. $T_E$ is computed from $\partial_iH$ by perturbation theory, without finite differences. The grid values give $T_E/\sqrt{r_E}\approx0.5129$ and $0.5709$. The table lists the conservative values, $T_E$ divided by the square root of the lower end of the gap interval, which bound $T_E/\sqrt{r_E}$ from above at the actual gap ratio. At $r_E=0.0025$ and $0.000625$ the search ended above both families, also when restarted on the $b=11/32$ family, so it is uninformative there and no value is listed.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccccc}
+\toprule
+$r_E$ & $0.04$ & $0.01$ & $0.0025$ & $0.000625$ & $10^{-4}$\\
+\midrule
+family of Proposition S ($b=11/32$) & $0.5732$ & $0.5943$ & $0.6110$ & $0.6233$ & $0.6338$\\
+same construction, $b=7/20$ & $0.5720$ & $0.5936$ & $0.6106$ & $0.6231$ & same to four digits\\
+local search (see text for $r_E$) & $\le0.5181$ & $\le0.5767$ & & & \\
+\bottomrule
+\end{tabular}
+\caption{Numerical values of $T_E/\sqrt{r_E}$ at range two (upper bounds only). Families: analytic derivatives; grids $512^2$ and $1024^2$ agree to four digits for $b=11/32$; the $b=7/20$ values were computed with the exact gap ratio and $2048^2$ quadrature by a referee and recomputed by the session lead. The limit of the first row is $31/48\approx0.6458$.}\label{tab:num}
+\end{table}
+
+\section{Status of each statement}\label{app:status}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{7.6cm}}
+\toprule
+Statement & Status & Rests on, and readings\\
+\midrule
+Lemma~\ref{lem:bernstein} & proved & Bernstein's inequality (classical, recalled)\\
+Theorem M, Corollary M$'$ (App.~\ref{app:M}) & proved, first step cited; routine estimates condensed in App.~\ref{app:M} & \cite[Prop.~E.18]{ErganisChern} for $N=2$ (model written, model refereed, uses H\'elein's theorem); the spectral fact (S) of App.~\ref{app:M} (classical, recalled); source form refereed in round one, the note in round two (by two Neon referees, each reading part of it); later rounds read the changes only; the round two Astra referee states that it did not audit this chain independently; it was read line by line by the two Neon referees\\
+Lemmas~\ref{lem:C14} to~\ref{lem:eig}, Proposition~\ref{prop:ham} & proved & source form refereed in round one, the note in round two (Lemmas~\ref{lem:C14} to~\ref{lem:eig} by Neon); later rounds read the changes only; coefficient identities checked symbolically; Lemmas~\ref{lem:C14} to~\ref{lem:eig} in Lean with their integral steps (L4, L5, L8 to L10), except the constant $C_K$ of Lemma~\ref{lem:kernel}; $\|S\|_2$ in Lemmas~\ref{lem:C15} and~\ref{lem:eig}(ii) only as a ray coordinate integral; continuity of $M$, $n$ assumed for Lemma~\ref{lem:eig}; Proposition~\ref{prop:ham} not in Lean\\
+Theorem A & proved, given Theorem~M & explicit asymptotic constant $c_A>1.2\cdot10^{-5}$\\
+Theorem B & proved, given Hypothesis~U & with \cite{RupflinWoodward}: their statement (checked), not their proof (not read); $c_B$ not explicit\\
+Proposition~\ref{prop:routeB} (App.~\ref{app:routeB}) & proved, condensed here & independent second Hamiltonian step; constants checked by hand and by referees\\
+Proposition S & proved, given the cited family & \cite[Thm.~3.3]{ErganisChern} (model written)\\
+Proposition~\ref{prop:cheb}, Corollary~\ref{cor:sandwich} & proved, given the cited family; lower bound given Theorem~M & \cite[Thm.~3.3]{ErganisChern} (model written); construction first written by a referee; rounds three and four\\
+Lemma~L & proved & in Lean except its degree statement; the homotopy to a constant is in Lean (L1, L3, L7)\\
+Corollary~\ref{cor:deg3} & proved & the odd degree argument is already in the session lead's prompt for the source runs; written out in the proof note; refereed in rounds two and four; in Lean except its degree statement, by a different route (L3)\\
+Example~\ref{ex:deg4}, Remark~\ref{rem:permodel} & proved & explicit computation; the simple bottom eigenvalue, its eigenvector, the limit and $m(0)=-e_3$ of Example~\ref{ex:deg4} in Lean (L6), its other two eigenvalues and its degree not\\
+Corollary~\ref{cor:range1} & proved & argument first written by a referee; rounds three and four; in Lean except its degree statement; the homotopy is in Lean (L1, L2, L7); a numerical test is consistent with it\\
+Chern results in Section~\ref{sec:contrast} & cited & \cite{ErganisChern}, model written and model refereed\\
+Mechanism (Section~\ref{sec:contrast}) & heuristic & not a proof\\
+Tables~\ref{tab:num}, best constants, $C_K$ & numerical & upper bounds or estimates only; not used in proofs\\
+\bottomrule
+\end{tabular}
+\caption{Status of each statement. ``Rounds'' refers to the referee rounds described in the provenance paragraph after the abstract.}\label{tab:status}
+\end{table}
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

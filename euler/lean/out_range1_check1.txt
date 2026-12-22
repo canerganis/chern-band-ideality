@@ -1,0 +1,12 @@
+COMPILE_BEGIN EulerRange1.lean sha256 8a339966c26d0c018d319541563d069eea0302a87ef29bee1926beb2b228c532 lines 412
+/content/EulerRange1.lean:258:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'cos', which is 'noncomputable'
+'EulerLocal.lemmaL_line_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerLocal.range1_antipode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerLocal.range1_antipode_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+COMPILE_END exit=1 lean=155s chars=460 errors=1 warnings=0 sorry=False
+
+LOCAL_SHA256 8a339966c26d0c018d319541563d069eea0302a87ef29bee1926beb2b228c532 MATCH
+CLI_EXIT 0
+
+[exited with code 0]

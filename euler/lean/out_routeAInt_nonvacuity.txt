@@ -1,0 +1,16 @@
+COMPILE_BEGIN EulerRouteAIntCheck.lean sha256 5d8e646594968c9191f9c80be50dfa246813cd2daf55174a5260efd6c74a6944 lines 218
+'EulerRouteAIntCheck.rho2_Pex_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerRouteAIntCheck.sigma2_Pex_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerRouteAIntCheck.rho_Q0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerRouteAIntCheck.moment_noweight_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerRouteAIntCheck.integral_sq_poly_noweight_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerRouteAIntCheck.ptG_S_15_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerRouteAIntCheck.ptG_R_15_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerRouteAIntCheck.ptK_R_3_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerRouteAIntCheck.T_classical_2q_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerRouteAIntCheck.rho2_eq_disc_2pi_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+COMPILE_END exit=0 lean=11s chars=987 errors=0 warnings=0 sorry=False
+
+LOCAL_SHA256 5d8e646594968c9191f9c80be50dfa246813cd2daf55174a5260efd6c74a6944 MATCH
+CLI_EXIT 0

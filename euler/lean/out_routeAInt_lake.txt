@@ -1,0 +1,40 @@
+LAKE_BEGIN Qgeo.EulerRouteAInt sha256 7f3bea1e3e6b7700817a5fffd01705cef13c181a5c2094e85e5897b44fdc4a18
+[18259/18263] Ran Qgeo.EulerGram:irArts
+warning: Qgeo/EulerGram.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18260/18263] Replayed Qgeo.EulerMomentTrig
+info: Qgeo/EulerMomentTrig.lean:502:0: 'EulerMomentTrig.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:503:0: 'EulerMomentTrig.moment_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:504:0: 'EulerMomentTrig.integral_sq_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:505:0: 'EulerMomentTrig.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:506:0: 'EulerMomentTrig.TP.sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:507:0: 'EulerMomentTrig.trigPoly_TP' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:508:0: 'EulerMomentTrig.T_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:509:0: 'EulerMomentTrig.T_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:510:0: 'EulerMomentTrig.T_2q_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:511:0: 'EulerMomentTrig.rayMean_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:512:0: 'EulerMomentTrig.mean_le_rayMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18262/18263] Built Qgeo.EulerRouteAInt (46s)
+info: Qgeo/EulerRouteAInt.lean:698:0: 'EulerRouteAInt.ptG_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:699:0: 'EulerRouteAInt.ptG_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:700:0: 'EulerRouteAInt.ptK_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:701:0: 'EulerRouteAInt.Rsq_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:702:0: 'EulerRouteAInt.Ssq_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:703:0: 'EulerRouteAInt.tp_Gc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:704:0: 'EulerRouteAInt.tp_Gc2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:705:0: 'EulerRouteAInt.tp_Kc2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:706:0: 'EulerRouteAInt.hG_of_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:707:0: 'EulerRouteAInt.hK_of_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:708:0: 'EulerRouteAInt.hG_of_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:709:0: 'EulerRouteAInt.lemma41_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:710:0: 'EulerRouteAInt.lemma41_C14_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:711:0: 'EulerRouteAInt.lemma42_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:712:0: 'EulerRouteAInt.lemma44_i_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:713:0: 'EulerRouteAInt.lemma44_i_int_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:714:0: 'EulerRouteAInt.lemma44_ii_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:715:0: 'EulerRouteAInt.lemma44_ii_int_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18263 jobs).
+
+LAKE_END exit=0 time=69s olean=True errors=0
+
+LOCAL_SHA256 7f3bea1e3e6b7700817a5fffd01705cef13c181a5c2094e85e5897b44fdc4a18 MATCH
+CLI_EXIT 0

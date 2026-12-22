@@ -1,0 +1,6 @@
+COMPILE_BEGIN EulerHomotopyCheck.lean sha256 64dd53f74ec33ac3015613f6f61814a47f42b401dd79ab2bd72ae927e87bb67a lines 70
+
+COMPILE_END exit=0 lean=223s chars=0 errors=0 warnings=0 sorry=False
+
+LOCAL_SHA256 64dd53f74ec33ac3015613f6f61814a47f42b401dd79ab2bd72ae927e87bb67a MATCH
+CLI_EXIT 0

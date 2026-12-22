@@ -1,0 +1,35 @@
+LAKE_BEGIN Qgeo.EulerRouteA sha256 40cf74b700f2ae785428c901c1195a77ad6823995917218d3797d8822c1d8008
+⚠ [18250/18257] Replayed Qgeo.EulerLemmaL
+warning: Qgeo/EulerLemmaL.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Qgeo/EulerLemmaL.lean:407:0: 'EulerLocal.lemmaL_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18251/18257] Ran Qgeo.EulerLemmaL:irArts
+warning: Qgeo/EulerLemmaL.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18252/18257] Replayed Qgeo.EulerRange1
+info: Qgeo/EulerRange1.lean:409:0: 'EulerLocal.lemmaL_line_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRange1.lean:410:0: 'EulerLocal.range1_antipode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRange1.lean:411:0: 'EulerLocal.range1_antipode_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18254/18257] Replayed Qgeo.EulerPlane
+info: Qgeo/EulerPlane.lean:345:0: 'EulerLocal.lemmaL_line_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerPlane.lean:346:0: 'EulerLocal.lemmaL_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18256/18257] Built Qgeo.EulerRouteA (289s)
+info: Qgeo/EulerRouteA.lean:978:0: 'EulerRouteA.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteA.lean:979:0: 'EulerRouteA.bub_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteA.lean:980:0: 'EulerRouteA.projMS_eq_piU' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteA.lean:981:0: 'EulerRouteA.identity40' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteA.lean:982:0: 'EulerRouteA.R_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteA.lean:983:0: 'EulerRouteA.Gc_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteA.lean:984:0: 'EulerRouteA.Kc_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteA.lean:985:0: 'EulerRouteA.piU_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteA.lean:986:0: 'EulerRouteA.opnorm_of_qf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteA.lean:987:0: 'EulerRouteA.lemma41' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteA.lean:988:0: 'EulerRouteA.lemma41_C14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteA.lean:989:0: 'EulerRouteA.lemma42' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteA.lean:990:0: 'EulerRouteA.lemma43_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteA.lean:991:0: 'EulerRouteA.lemma44_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteA.lean:992:0: 'EulerRouteA.lemma44_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18257 jobs).
+
+LAKE_END exit=0 time=325s olean=True errors=0
+
+LOCAL_SHA256 40cf74b700f2ae785428c901c1195a77ad6823995917218d3797d8822c1d8008 MATCH
+CLI_EXIT 0

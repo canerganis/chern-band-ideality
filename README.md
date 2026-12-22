@@ -12,6 +12,8 @@ Three days later I had a law that several hundred searches and about fifty paper
 
 This repository is the full record: the LaTeX source of the paper, the proof files, about 80 scripts with their saved outputs, the AI referee reports with the prompts of the final rounds, and a Lean 4 proof of the constant 31/48. The paper is on [Valency Hub](https://hub.valency.io/works/W_nuyt5nq3) and [Zenodo](https://doi.org/10.5281/zenodo.24627516), and there is a [short version on X](https://x.com/ErganisCan/status/2126742588199944365).
 
+A second paper asks the same question for real three band models and finds a steeper price. Chern bands pay in proportion to the gap ratio; Euler bands pay its square root. The exponent 1/2 and the inverse square dependence on hopping range cannot be improved, and at range one no such model exists at all. The proofs were written and refereed by AI models and no human has read them. See [euler/](euler/).
+
 ## The result in one line
 
 $$T \;\ge\; \frac{2}{\pi d^{2}} \times \frac{\text{band gap}}{\text{bandwidth}}$$
@@ -85,6 +87,7 @@ If you find an error, or know a reference that already contains one of these res
 | `code/` | Python scripts, their saved outputs (`out_*.txt`) and saved model parameters (`*.npy`, `*.pt`, `*.json`). |
 | `notes/` | Working notes and the project log. |
 | `lean/` | Lean 4 and Mathlib proof of the computation behind 31/48 from the torus integral (Lemma appK:closed, Proposition 3.2 and Proposition 5 of Appendix K) of Lemmas appK:sym and appK:cubic, the conditional chain of the d free form with the Bernstein bound, and the 56 modules of 14 December 2026, with `STATUS.md`, `PROPJ_STATUS.md`, `SYM_STATUS.md`, `RANGEFREE_STATUS.md`, `BERNSTEIN_STATUS.md` and `BATCH3_STATUS.md` describing what is proved and where it departs from the paper and the Python certificate. |
+| `euler/` | The second paper, on real three band (Euler) models: LaTeX source, proof note, AI referee reports, scripts and Lean files. |
 
 Which text is authoritative: the appendices of the paper. The last referee round found gaps that were repaired there only, so the files in `proofs/` still contain them. `notes/project_log.md`, `notes/generalisations.md`, `notes/three_band.md`, `proofs/proof.md` and two early referee reports were written in Turkish and are given here in English translation, with formulas and numbers unchanged.
 
@@ -122,7 +125,7 @@ Muhammet Can Erganis chose the problem, set the rules, directed the work and dec
 
 ## Licence
 
-The code (`code/`, `lean/`) is released under the MIT License, see [LICENSE](LICENSE). The paper and the other text (`paper/`, `proofs/`, `notes/`, `referee_reports/`, `assets/`) are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the licence of the paper on Zenodo.
+The code (`code/`, `lean/`, `euler/code/`, `euler/lean/`) is released under the MIT License, see [LICENSE](LICENSE). The paper and the other text (`paper/`, `proofs/`, `notes/`, `referee_reports/`, `assets/`, and `paper/`, `proofs/`, `referee_reports/` in `euler/`) are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the licence of the paper on Zenodo.
 
 ## Contact
 

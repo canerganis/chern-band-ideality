@@ -1,0 +1,1 @@
+r0.04 N=2048 T_E=0.103228 r_grid=0.040512 r_lower=0.039710 r_upper=0.040512 T/sqrt(r_grid)=0.5129 T/sqrt(r_lower)=0.5180 deg=-1.000000 min_overlap=0.99998 K/W=1.974 max_turn_rad<=0.107

@@ -1,0 +1,36 @@
+b=0.30
+r_E=0.04      rho=0.8231 family T_E/sqrt(r_E) = 0.5900 (L=512), 0.5900 (L=1024)
+r_E=0.01      rho=0.6054 family T_E/sqrt(r_E) = 0.6077 (L=512), 0.6077 (L=1024)
+r_E=0.0025    rho=0.4373 family T_E/sqrt(r_E) = 0.6224 (L=512), 0.6224 (L=1024)
+r_E=0.000625  rho=0.3127 family T_E/sqrt(r_E) = 0.6334 (L=512), 0.6334 (L=1024)
+r_E=0.0001    rho=0.1991 family T_E/sqrt(r_E) = 0.6430 (L=512), 0.6430 (L=1024)
+b=0.32
+r_E=0.04      rho=0.8218 family T_E/sqrt(r_E) = 0.5804 (L=512), 0.5804 (L=1024)
+r_E=0.01      rho=0.6050 family T_E/sqrt(r_E) = 0.5996 (L=512), 0.5996 (L=1024)
+r_E=0.0025    rho=0.4371 family T_E/sqrt(r_E) = 0.6152 (L=512), 0.6152 (L=1024)
+r_E=0.000625  rho=0.3126 family T_E/sqrt(r_E) = 0.6268 (L=512), 0.6268 (L=1024)
+r_E=0.0001    rho=0.1991 family T_E/sqrt(r_E) = 0.6368 (L=512), 0.6368 (L=1024)
+b=0.36
+r_E=0.04      rho=0.8197 family T_E/sqrt(r_E) = 0.5709 (L=512), 0.5709 (L=1024)
+r_E=0.01      rho=0.6042 family T_E/sqrt(r_E) = 0.5932 (L=512), 0.5932 (L=1024)
+r_E=0.0025    rho=0.4369 family T_E/sqrt(r_E) = 0.6107 (L=512), 0.6107 (L=1024)
+r_E=0.000625  rho=0.3125 family T_E/sqrt(r_E) = 0.6236 (L=512), 0.6236 (L=1024)
+r_E=0.0001    rho=0.1990 family T_E/sqrt(r_E) = 0.6345 (L=512), 0.6345 (L=1024)
+b=0.38
+r_E=0.04      rho=0.8189 family T_E/sqrt(r_E) = 0.5710 (L=512), 0.5710 (L=1024)
+r_E=0.01      rho=0.6039 family T_E/sqrt(r_E) = 0.5949 (L=512), 0.5949 (L=1024)
+r_E=0.0025    rho=0.4368 family T_E/sqrt(r_E) = 0.6134 (L=512), 0.6134 (L=1024)
+r_E=0.000625  rho=0.3125 family T_E/sqrt(r_E) = 0.6269 (L=512), 0.6269 (L=1024)
+r_E=0.0001    rho=0.1990 family T_E/sqrt(r_E) = 0.6384 (L=512), 0.6384 (L=1024)
+b=0.40
+r_E=0.04      rho=0.8181 family T_E/sqrt(r_E) = 0.5745 (L=512), 0.5745 (L=1024)
+r_E=0.01      rho=0.6036 family T_E/sqrt(r_E) = 0.5998 (L=512), 0.5998 (L=1024)
+r_E=0.0025    rho=0.4367 family T_E/sqrt(r_E) = 0.6194 (L=512), 0.6194 (L=1024)
+r_E=0.000625  rho=0.3124 family T_E/sqrt(r_E) = 0.6335 (L=512), 0.6335 (L=1024)
+r_E=0.0001    rho=0.1990 family T_E/sqrt(r_E) = 0.6456 (L=512), 0.6456 (L=1024)
+b=0.45
+r_E=0.04      rho=0.8169 family T_E/sqrt(r_E) = 0.5983 (L=512), 0.5983 (L=1024)
+r_E=0.01      rho=0.6032 family T_E/sqrt(r_E) = 0.6268 (L=512), 0.6268 (L=1024)
+r_E=0.0025    rho=0.4365 family T_E/sqrt(r_E) = 0.6488 (L=512), 0.6488 (L=1024)
+r_E=0.000625  rho=0.3124 family T_E/sqrt(r_E) = 0.6647 (L=512), 0.6647 (L=1024)
+r_E=0.0001    rho=0.1990 family T_E/sqrt(r_E) = 0.6784 (L=512), 0.6784 (L=1024)

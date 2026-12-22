@@ -1,0 +1,60 @@
+[colab] Creating session 'qgeo-lean'...
+[colab] Session READY.
+
+CLI_EXIT 0
+elan install exit 0
+cache get exit 0 113 file(s) [attempted 9113/9117 = 99%, 424 KB/s][K
+Downloaded: 9117 file(s) [attempted 9117/9117 = 100%, 424 KB/s][K
+Still decompressing downloaded files...
+
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SETUP_END cache_ok=True time=230s
+
+CLI_EXIT 0
+LAKE_BEGIN Qgeo.EulerLemmaL sha256 e676423cf335013a3067f8876f5f1e7aa5fd40cffbf6b62968df91f36e4da5b5
+⚠ [18250/18251] Built Qgeo.EulerLemmaL (135s)
+warning: Qgeo/EulerLemmaL.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Qgeo/EulerLemmaL.lean:407:0: 'EulerLocal.lemmaL_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18251/18251] Ran Qgeo.EulerLemmaL:irArts
+warning: Qgeo/EulerLemmaL.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18251 jobs).
+
+LAKE_END exit=0 time=175s olean=True errors=0
+
+LOCAL_SHA256 e676423cf335013a3067f8876f5f1e7aa5fd40cffbf6b62968df91f36e4da5b5 MATCH
+CLI_EXIT 0
+LAKE_BEGIN Qgeo.EulerRange1 sha256 7c6e7de6936735bf5f2bbbcdba8091238eeff8bedb4dbaf48f95ea1bdb8c8144
+⚠ [18250/18253] Replayed Qgeo.EulerLemmaL
+warning: Qgeo/EulerLemmaL.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Qgeo/EulerLemmaL.lean:407:0: 'EulerLocal.lemmaL_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18251/18253] Ran Qgeo.EulerLemmaL:irArts
+warning: Qgeo/EulerLemmaL.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18252/18253] Built Qgeo.EulerRange1 (145s)
+info: Qgeo/EulerRange1.lean:409:0: 'EulerLocal.lemmaL_line_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRange1.lean:410:0: 'EulerLocal.range1_antipode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRange1.lean:411:0: 'EulerLocal.range1_antipode_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18253 jobs).
+
+LAKE_END exit=0 time=180s olean=True errors=0
+
+LOCAL_SHA256 7c6e7de6936735bf5f2bbbcdba8091238eeff8bedb4dbaf48f95ea1bdb8c8144 MATCH
+CLI_EXIT 0
+LAKE_BEGIN Qgeo.EulerPlane sha256 34be3d60f1a5bbb0ce3892c8453e3035a6a043f6d30ec8a73065a0cc8eb0284e
+⚠ [18250/18255] Replayed Qgeo.EulerLemmaL
+warning: Qgeo/EulerLemmaL.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Qgeo/EulerLemmaL.lean:407:0: 'EulerLocal.lemmaL_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18251/18255] Ran Qgeo.EulerLemmaL:irArts
+warning: Qgeo/EulerLemmaL.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18252/18255] Replayed Qgeo.EulerRange1
+info: Qgeo/EulerRange1.lean:409:0: 'EulerLocal.lemmaL_line_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRange1.lean:410:0: 'EulerLocal.range1_antipode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRange1.lean:411:0: 'EulerLocal.range1_antipode_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18254/18255] Built Qgeo.EulerPlane (115s)
+info: Qgeo/EulerPlane.lean:345:0: 'EulerLocal.lemmaL_line_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerPlane.lean:346:0: 'EulerLocal.lemmaL_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18255 jobs).
+
+LAKE_END exit=0 time=147s olean=True errors=0
+
+LOCAL_SHA256 34be3d60f1a5bbb0ce3892c8453e3035a6a043f6d30ec8a73065a0cc8eb0284e MATCH
+CLI_EXIT 0

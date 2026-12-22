@@ -1,0 +1,36 @@
+LAKE_BEGIN Qgeo.EulerMomentTrig sha256 266fb81c4bd9d1b4224a3d599ef004fc9905d6dc21adfdf37824271e6daa11b7
+⚠ [18250/18253] Replayed Qgeo.EulerGram
+warning: Qgeo/EulerGram.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Qgeo/EulerGram.lean:623:0: 'EulerGram.gramU4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:624:0: 'EulerGram.gramU6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:625:0: 'EulerGram.gramU7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:626:0: 'EulerGram.gramInv4_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:627:0: 'EulerGram.gramInv6_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:628:0: 'EulerGram.gramInv7_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:629:0: 'EulerGram.gramInv4_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:630:0: 'EulerGram.gramInv6_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:631:0: 'EulerGram.gramInv7_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:632:0: 'EulerGram.gramU4_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:633:0: 'EulerGram.gramU6_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:634:0: 'EulerGram.gramU7_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:635:0: 'EulerGram.gamma_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18251/18253] Ran Qgeo.EulerGram:irArts
+warning: Qgeo/EulerGram.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18252/18253] Built Qgeo.EulerMomentTrig (51s)
+info: Qgeo/EulerMomentTrig.lean:502:0: 'EulerMomentTrig.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:503:0: 'EulerMomentTrig.moment_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:504:0: 'EulerMomentTrig.integral_sq_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:505:0: 'EulerMomentTrig.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:506:0: 'EulerMomentTrig.TP.sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:507:0: 'EulerMomentTrig.trigPoly_TP' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:508:0: 'EulerMomentTrig.T_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:509:0: 'EulerMomentTrig.T_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:510:0: 'EulerMomentTrig.T_2q_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:511:0: 'EulerMomentTrig.rayMean_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:512:0: 'EulerMomentTrig.mean_le_rayMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18253 jobs).
+
+LAKE_END exit=0 time=92s olean=True errors=0
+
+LOCAL_SHA256 266fb81c4bd9d1b4224a3d599ef004fc9905d6dc21adfdf37824271e6daa11b7 MATCH
+CLI_EXIT 0

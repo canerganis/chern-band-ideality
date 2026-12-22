@@ -1,0 +1,19 @@
+LAKE_BEGIN Qgeo.EulerPlane sha256 34be3d60f1a5bbb0ce3892c8453e3035a6a043f6d30ec8a73065a0cc8eb0284e
+⚠ [18250/18255] Replayed Qgeo.EulerLemmaL
+warning: Qgeo/EulerLemmaL.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Qgeo/EulerLemmaL.lean:407:0: 'EulerLocal.lemmaL_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18251/18255] Ran Qgeo.EulerLemmaL:irArts
+warning: Qgeo/EulerLemmaL.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18252/18255] Replayed Qgeo.EulerRange1
+info: Qgeo/EulerRange1.lean:409:0: 'EulerLocal.lemmaL_line_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRange1.lean:410:0: 'EulerLocal.range1_antipode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRange1.lean:411:0: 'EulerLocal.range1_antipode_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18254/18255] Built Qgeo.EulerPlane (191s)
+info: Qgeo/EulerPlane.lean:345:0: 'EulerLocal.lemmaL_line_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerPlane.lean:346:0: 'EulerLocal.lemmaL_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18255 jobs).
+
+LAKE_END exit=0 time=228s olean=True errors=0
+
+LOCAL_SHA256 34be3d60f1a5bbb0ce3892c8453e3035a6a043f6d30ec8a73065a0cc8eb0284e MATCH
+CLI_EXIT 0

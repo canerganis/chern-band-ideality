@@ -1,0 +1,11 @@
+COMPILE_BEGIN EulerLemmaL_ctrl.lean sha256 5a6717195e04fd7213f4eb63dbd3ab96595ad8b7462e00f24d7b557448ff0e25 lines 408
+/content/EulerLemmaL_ctrl.lean:385:59: error: unsolved goals
+t : ℝ
+⊢ False
+'EulerLocal.lemmaL_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+COMPILE_END exit=1 lean=158s chars=159 errors=1 warnings=0 sorry=False
+
+LOCAL_SHA256 5a6717195e04fd7213f4eb63dbd3ab96595ad8b7462e00f24d7b557448ff0e25 MATCH
+
+[exited with code 0]

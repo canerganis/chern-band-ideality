@@ -1,0 +1,279 @@
+COMPILE_BEGIN control_RouteA.lean sha256 e21a3a94dc873c145bddc4bc4931d6c79a69922f58732fbb11e19d418ead62a0 lines 466
+/content/control_RouteA.lean:22:4: error: ring failed, ring expressions not equal
+M : Sym3
+u0 u1 t : ℝ
+hu : u0 ^ 2 + u1 ^ 2 = 1
+w : ℝ
+hw : (1 + t ^ 2) * w = 1
+hwd : (1 + t ^ 2)⁻¹ = w
+⊢ t * w ^ 2 * M.a22 * 2 + t ^ 3 * w ^ 2 * M.a22 * 2 - t ^ 5 * w ^ 2 * M.a22 * 2 - t ^ 7 * w ^ 2 * M.a22 * 2 = 0
+/content/control_RouteA.lean:114:29: error: linarith failed to find a contradiction
+P : Poly3
+hP : InP2 P
+ϱ : ℝ
+hϱ : 0 ≤ ϱ
+hG : ∀ (u0 u1 : ℝ), u0 ^ 2 + u1 ^ 2 = 1 → ∀ i ≤ 6, Gc P u0 u1 i ^ 2 ≤ 9 * 6480 * (4 * ϱ) ^ 2
+hK : ∀ (u0 u1 : ℝ), u0 ^ 2 + u1 ^ 2 = 1 → ∀ i ≤ 4, Kc P u0 u1 i ^ 2 ≤ 9 * 192 * (2 * ϱ) ^ 2
+t u0 u1 : ℝ
+ht : |t| ≤ 1
+hu : u0 ^ 2 + u1 ^ 2 = 1
+w : V3
+ht' : -1 ≤ t ∧ t ≤ 1
+hP3 : InP3 P
+a3 : ak P u0 u1 3 = 0
+b3 : bk P u0 u1 3 = 0
+c3 : ck P u0 u1 3 = 0
+e3 : ek P u0 u1 3 = 0
+A0 : Bd (ak P u0 u1 0) (875 * ϱ)
+A1 : Bd (ak P u0 u1 1) (4000 * ϱ)
+A2 : Bd (ak P u0 u1 2) (875 * ϱ)
+B0 : Bd (bk P u0 u1 0) (1000 * ϱ)
+B1 : Bd (bk P u0 u1 1) (750 * ϱ)
+B2 : Bd (bk P u0 u1 2) (1000 * ϱ)
+E0 : Bd (ek P u0 u1 0) (100 * ϱ)
+E2 : Bd (ek P u0 u1 2) (100 * ϱ)
+k : ℝ
+hk : k ^ 2 = 1 / 2
+hp : (k * (u0 - u1)) ^ 2 + (k * (u1 + u0)) ^ 2 = 1
+hm : (k * (u0 + u1)) ^ 2 + (k * (u1 - u0)) ^ 2 = 1
+Ap : Bd (ak P (k * (u0 - u1)) (k * (u1 + u0)) 0) (875 * ϱ)
+Am : Bd (ak P (k * (u0 + u1)) (k * (u1 - u0)) 0) (875 * ϱ)
+pol : 2 * ck P u0 u1 0 = ak P (k * (u0 - u1)) (k * (u1 + u0)) 0 - ak P (k * (u0 + u1)) (k * (u1 - u0)) 0
+C0 : Bd (ck P u0 u1 0) (875 * ϱ)
+K1 : Bd (2 * ck P u0 u1 0 - ek P u0 u1 1) (100 * ϱ)
+K2 : Bd (2 * ck P u0 u1 1 + ek P u0 u1 0 - ek P u0 u1 2) (100 * ϱ)
+K3 : Bd (2 * ck P u0 u1 2 + ek P u0 u1 1 - 0) (100 * ϱ)
+E1 : Bd (ek P u0 u1 1) (1850 * ϱ)
+C1 : Bd (ck P u0 u1 1) (150 * ϱ)
+C2 : Bd (ck P u0 u1 2) (975 * ϱ)
+M33 : (eval P (t * u0) (t * u1)).a22 = 0
+ha : aF (eval P (t * u0) (t * u1)) u0 u1 = ak P u0 u1 0 + ak P u0 u1 1 * t + ak P u0 u1 2 * t ^ 2
+hb : bF (eval P (t * u0) (t * u1)) u0 u1 = bk P u0 u1 0 + bk P u0 u1 1 * t + bk P u0 u1 2 * t ^ 2
+hc : cF (eval P (t * u0) (t * u1)) u0 u1 = ck P u0 u1 0 + ck P u0 u1 1 * t + ck P u0 u1 2 * t ^ 2
+he : eF (eval P (t * u0) (t * u1)) u0 u1 = ek P u0 u1 0 + ek P u0 u1 1 * t + ek P u0 u1 2 * t ^ 2
+BA : aF (eval P (t * u0) (t * u1)) u0 u1 ^ 2 ≤ (875 * ϱ + 4000 * ϱ + 875 * ϱ) ^ 2
+BB : bF (eval P (t * u0) (t * u1)) u0 u1 ^ 2 ≤ (1000 * ϱ + 750 * ϱ + 1000 * ϱ) ^ 2
+BC : cF (eval P (t * u0) (t * u1)) u0 u1 ^ 2 ≤ (875 * ϱ + 150 * ϱ + 975 * ϱ) ^ 2
+BE : eF (eval P (t * u0) (t * u1)) u0 u1 ^ 2 ≤ (100 * ϱ + 1850 * ϱ + 100 * ϱ) ^ 2
+hn :
+  nsq (mv (eval P (t * u0) (t * u1)) (piU u0 u1 w)) ≤
+    (aF (eval P (t * u0) (t * u1)) u0 u1 ^ 2 + cF (eval P (t * u0) (t * u1)) u0 u1 ^ 2 +
+          2 * bF (eval P (t * u0) (t * u1)) u0 u1 ^ 2 +
+        eF (eval P (t * u0) (t * u1)) u0 u1 ^ 2) *
+      nsq w
+hw : 0 ≤ nsq w
+a✝ :
+  (7509 * ϱ) ^ 2 <
+    aF (eval P (t * u0) (t * u1)) u0 u1 ^ 2 + cF (eval P (t * u0) (t * u1)) u0 u1 ^ 2 +
+        2 * bF (eval P (t * u0) (t * u1)) u0 u1 ^ 2 +
+      eF (eval P (t * u0) (t * u1)) u0 u1 ^ 2
+⊢ False
+failed
+/content/control_RouteA.lean:203:22: error: linarith failed to find a contradiction
+case inr.left
+P : Poly3
+hP : InP3 P
+σ : ℝ
+hσ : 0 ≤ σ
+hG : ∀ (u0 u1 : ℝ), u0 ^ 2 + u1 ^ 2 = 1 → ∀ i ≤ 7, Gc P u0 u1 i ^ 2 ≤ 11 * 29400 * (4 * σ) ^ 2
+h00 : eval P 0 0 = P.c0
+dir : ∀ (u0 u1 : ℝ), u0 ^ 2 + u1 ^ 2 = 1 → Bd (aF P.c0 u0 u1) (3600 * σ) ∧ Bd (bF P.c0 u0 u1) (2400 * σ)
+w : V3
+h33 : P.c0.a22 = 0
+r2 : ℝ := w.x ^ 2 + w.y ^ 2
+hr2 : r2 = w.x ^ 2 + w.y ^ 2
+hpos : 0 < r2
+s : ℝ := √r2
+hs2 : s ^ 2 = r2
+hs0 : 0 < s
+k : ℝ := s⁻¹
+hks : k * s = 1
+hu : (k * w.x) ^ 2 + (k * w.y) ^ 2 = 1
+A : ℝ := qf P.c0 w.x w.y 0
+a1 : -(3600 * σ) ≤ k ^ 2 * A
+a2 : k ^ 2 * A ≤ 3600 * σ
+ea : aF P.c0 (k * w.x) (k * w.y) = k ^ 2 * A
+B : ℝ := bF P.c0 w.x w.y
+b1 : -(2400 * σ) ≤ k * B
+b2 : k * B ≤ 2400 * σ
+eb : bF P.c0 (k * w.x) (k * w.y) = k * B
+hsplit : qf P.c0 w.x w.y w.z = A + 2 * w.z * B
+eA : A = s ^ 2 * (k ^ 2 * A)
+eB : B = s * (k * B)
+hs2' : 0 ≤ s ^ 2
+A1 : A ≤ 3600 * σ * r2
+A2 : -(3600 * σ * r2) ≤ A
+L1 : 0 ≤ 2400 * σ + k * B
+L2 : 0 ≤ 2400 * σ - k * B
+Bp : 2 * w.z * B ≤ 2400 * σ * (w.z ^ 2 + r2)
+Bm : -(2400 * σ * (w.z ^ 2 + r2)) ≤ 2 * w.z * B
+hn : nsq w = r2 + w.z ^ 2
+a✝ : A + 2 * w.z * B < -(5999 * σ * (r2 + w.z ^ 2))
+⊢ False
+failed
+/content/control_RouteA.lean:203:22: error: linarith failed to find a contradiction
+case inr.right
+P : Poly3
+hP : InP3 P
+σ : ℝ
+hσ : 0 ≤ σ
+hG : ∀ (u0 u1 : ℝ), u0 ^ 2 + u1 ^ 2 = 1 → ∀ i ≤ 7, Gc P u0 u1 i ^ 2 ≤ 11 * 29400 * (4 * σ) ^ 2
+h00 : eval P 0 0 = P.c0
+dir : ∀ (u0 u1 : ℝ), u0 ^ 2 + u1 ^ 2 = 1 → Bd (aF P.c0 u0 u1) (3600 * σ) ∧ Bd (bF P.c0 u0 u1) (2400 * σ)
+w : V3
+h33 : P.c0.a22 = 0
+r2 : ℝ := w.x ^ 2 + w.y ^ 2
+hr2 : r2 = w.x ^ 2 + w.y ^ 2
+hpos : 0 < r2
+s : ℝ := √r2
+hs2 : s ^ 2 = r2
+hs0 : 0 < s
+k : ℝ := s⁻¹
+hks : k * s = 1
+hu : (k * w.x) ^ 2 + (k * w.y) ^ 2 = 1
+A : ℝ := qf P.c0 w.x w.y 0
+a1 : -(3600 * σ) ≤ k ^ 2 * A
+a2 : k ^ 2 * A ≤ 3600 * σ
+ea : aF P.c0 (k * w.x) (k * w.y) = k ^ 2 * A
+B : ℝ := bF P.c0 w.x w.y
+b1 : -(2400 * σ) ≤ k * B
+b2 : k * B ≤ 2400 * σ
+eb : bF P.c0 (k * w.x) (k * w.y) = k * B
+hsplit : qf P.c0 w.x w.y w.z = A + 2 * w.z * B
+eA : A = s ^ 2 * (k ^ 2 * A)
+eB : B = s * (k * B)
+hs2' : 0 ≤ s ^ 2
+A1 : A ≤ 3600 * σ * r2
+A2 : -(3600 * σ * r2) ≤ A
+L1 : 0 ≤ 2400 * σ + k * B
+L2 : 0 ≤ 2400 * σ - k * B
+Bp : 2 * w.z * B ≤ 2400 * σ * (w.z ^ 2 + r2)
+Bm : -(2400 * σ * (w.z ^ 2 + r2)) ≤ 2 * w.z * B
+hn : nsq w = r2 + w.z ^ 2
+a✝ : 5999 * σ * (r2 + w.z ^ 2) < A + 2 * w.z * B
+⊢ False
+failed
+/content/control_RouteA.lean:247:2: error: linarith failed to find a contradiction
+M : Sym3
+m n : V3
+μ N : ℝ
+hmm : nsq m = 1
+hnn : nsq n = 1
+heig : mv M n = smul μ n
+hN : ∀ (w : V3), nsq (mv M w) ≤ N ^ 2 * nsq w
+e0 : M.a00 * n.x + M.a01 * n.y + M.a02 * n.z = μ * n.x
+e1 : M.a01 * n.x + M.a11 * n.y + M.a12 * n.z = μ * n.y
+e2 : M.a02 * n.x + M.a12 * n.y + M.a22 * n.z = μ * n.z
+hμ : μ ^ 2 ≤ N ^ 2
+δ : V3 := vsub m n
+y : V3 := vsub (mv M δ) (smul μ δ)
+hR : Rv M m = vsub y (smul (dot m y) m)
+hP : nsq (vsub y (smul (dot m y) m)) = nsq y - dot m y ^ 2
+hy : nsq y ≤ 2 * nsq (mv M δ) + 2 * nsq (smul μ δ)
+hs : nsq (smul μ δ) = μ ^ 2 * nsq δ
+hMδ : nsq (mv M δ) ≤ N ^ 2 * nsq δ
+hδ : 0 ≤ nsq δ
+hδ' : nsq δ = nsq (vsub n m)
+this : μ ^ 2 * nsq δ ≤ N ^ 2 * nsq δ
+a✝ : N ^ 2 * nsq δ < nsq y - dot m y ^ 2
+⊢ False
+failed
+/content/control_RouteA.lean:332:2: error: linarith failed to find a contradiction
+M : Sym3
+m s n : V3
+μ K : ℝ
+hmm : nsq m = 1
+hss : nsq s = 1
+hms : dot m s = 0
+hnn : nsq n = 1
+heig : mv M n = smul μ n
+hK : ∀ (w : V3), nsq (mv M (projMS m s w)) ≤ K ^ 2 * nsq w
+e0 : M.a00 * n.x + M.a01 * n.y + M.a02 * n.z = μ * n.x
+e1 : M.a01 * n.x + M.a11 * n.y + M.a12 * n.z = μ * n.y
+e2 : M.a02 * n.x + M.a12 * n.y + M.a22 * n.z = μ * n.z
+δ : V3 := vsub m n
+hS : dot s (mv M m) = dot (Bop m s δ) (mv M m) + dot (mv M (Bop m s n)) δ
+hPm : projMS m s m = m
+hPB : projMS m s (Bop m s n) = Bop m s n
+hB : ∀ (y : V3), nsq (Bop m s y) ≤ nsq y
+hMm : nsq (mv M m) ≤ K ^ 2
+hMB : nsq (mv M (Bop m s n)) ≤ K ^ 2
+T1 : dot (Bop m s δ) (mv M m) ^ 2 ≤ nsq (Bop m s δ) * nsq (mv M m)
+T2 : dot (mv M (Bop m s n)) δ ^ 2 ≤ nsq (mv M (Bop m s n)) * nsq δ
+hBδ : nsq (Bop m s δ) ≤ nsq δ
+hδ : 0 ≤ nsq δ
+hδ' : nsq δ = nsq (vsub n m)
+hMm0 : 0 ≤ nsq (mv M m)
+hBδ0 : 0 ≤ nsq (Bop m s δ)
+t1 : dot (Bop m s δ) (mv M m) ^ 2 ≤ nsq δ * K ^ 2
+t2 : dot (mv M (Bop m s n)) δ ^ 2 ≤ K ^ 2 * nsq δ
+a✝ : K ^ 2 * nsq δ < (dot (Bop m s δ) (mv M m) + dot (mv M (Bop m s n)) δ) ^ 2
+⊢ False
+failed
+/content/control_RouteA.lean:346:58: error: Application type mismatch: The argument
+  hi
+has type
+  i ≤ 7
+but is expected to have type
+  i ≤ 6
+in the application
+  hG u0 u1 hu i hi
+/content/control_RouteA.lean:432:4: error: ring failed, ring expressions not equal
+u0 u1 t : ℝ
+hu : u0 ^ 2 + u1 ^ 2 = 1
+w : ℝ
+hw : (1 + t ^ 2) * w = 1
+hwd : (1 + t ^ 2)⁻¹ = w
+⊢ -1 = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/content/control_RouteA.lean:440:4: error: unsolved goals
+M : Sym3
+u0 u1 t : ℝ
+hu : u0 ^ 2 + u1 ^ 2 = 1
+hmm : nsq (mF u0 u1 t) = 1
+hms : dot (mF u0 u1 t) (sF u0 u1 t) = 0
+hmv : dot (mF u0 u1 t) (vF u0 u1) = 0
+⊢ dot (sF u0 u1 t) (mv M (mF u0 u1 t)) ^ 2 + dot (vF u0 u1) (mv M (mF u0 u1 t)) ^ 2 =
+    dot (sF u0 u1 t) (mv M (mF u0 u1 t)) ^ 2
+/content/control_RouteA.lean:452:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (1 + t ^ 2) ^ 2 * dot (sF u0 u1 t) (mv (eval P ?m.200 ?m.201) (mF u0 u1 t))
+in the target expression
+  (1 + t ^ 2) * dot (sF u0 u1 t) (mv (eval P (t * u0) (t * u1)) (mF u0 u1 t)) =
+    Gc P u0 u1 0 + Gc P u0 u1 1 * t + Gc P u0 u1 2 * t ^ 2 + Gc P u0 u1 3 * t ^ 3 + Gc P u0 u1 4 * t ^ 4 +
+          Gc P u0 u1 5 * t ^ 5 +
+        Gc P u0 u1 6 * t ^ 6 +
+      Gc P u0 u1 7 * t ^ 7
+
+P : Poly3
+hP : InP3 P
+u0 u1 t : ℝ
+hu : u0 ^ 2 + u1 ^ 2 = 1
+⊢ (1 + t ^ 2) * dot (sF u0 u1 t) (mv (eval P (t * u0) (t * u1)) (mF u0 u1 t)) =
+    Gc P u0 u1 0 + Gc P u0 u1 1 * t + Gc P u0 u1 2 * t ^ 2 + Gc P u0 u1 3 * t ^ 3 + Gc P u0 u1 4 * t ^ 4 +
+          Gc P u0 u1 5 * t ^ 5 +
+        Gc P u0 u1 6 * t ^ 6 +
+      Gc P u0 u1 7 * t ^ 7
+/content/control_RouteA.lean:461:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (1 + t ^ 2) * dot (vF u0 u1) (mv (eval P ?m.169 ?m.170) (mF u0 u1 t))
+in the target expression
+  (1 + t ^ 2) ^ 2 * dot (vF u0 u1) (mv (eval P (t * u0) (t * u1)) (mF u0 u1 t)) =
+    Kc P u0 u1 0 + Kc P u0 u1 1 * t + Kc P u0 u1 2 * t ^ 2 + Kc P u0 u1 3 * t ^ 3 + Kc P u0 u1 4 * t ^ 4 +
+      Kc P u0 u1 5 * t ^ 5
+
+P : Poly3
+hP : InP3 P
+u0 u1 t : ℝ
+hu : u0 ^ 2 + u1 ^ 2 = 1
+⊢ (1 + t ^ 2) ^ 2 * dot (vF u0 u1) (mv (eval P (t * u0) (t * u1)) (mF u0 u1 t)) =
+    Kc P u0 u1 0 + Kc P u0 u1 1 * t + Kc P u0 u1 2 * t ^ 2 + Kc P u0 u1 3 * t ^ 3 + Kc P u0 u1 4 * t ^ 4 +
+      Kc P u0 u1 5 * t ^ 5
+
+COMPILE_END exit=1 lean=262s chars=9874 errors=11 warnings=0 sorry=False
+
+LOCAL_SHA256 e21a3a94dc873c145bddc4bc4931d6c79a69922f58732fbb11e19d418ead62a0 MATCH
+CLI_EXIT 0

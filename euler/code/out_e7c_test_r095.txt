@@ -1,0 +1,94 @@
+START mode=test L=48 n_forb=5/12 rE=0.03409 deg=(1.0, True)
+c=1.0000 best rE=0.29417 t=4s
+c=0.9500 best rE=0.31991 t=6s
+c=0.9025 best rE=0.31281 t=8s
+c=0.8574 best rE=0.30545 t=10s
+c=0.8145 best rE=0.29415 t=12s
+c=0.7738 best rE=0.28095 t=14s
+c=0.7351 best rE=0.26684 t=16s
+c=0.6983 best rE=0.25526 t=17s
+c=0.6634 best rE=0.24319 t=19s
+c=0.6302 best rE=0.23183 t=21s
+c=0.5987 best rE=0.22013 t=23s
+c=0.5688 best rE=0.20934 t=25s
+c=0.5404 best rE=0.19916 t=27s
+c=0.5133 best rE=0.18891 t=29s
+c=0.4877 best rE=0.17946 t=31s
+c=0.4633 best rE=0.17044 t=32s
+c=0.4401 best rE=0.16330 t=34s
+c=0.4181 best rE=0.15460 t=36s
+c=0.3972 best rE=0.14782 t=38s
+c=0.3774 best rE=0.14078 t=40s
+c=0.3585 best rE=0.13336 t=42s
+c=0.3406 best rE=0.12778 t=44s
+c=0.3235 best rE=0.12110 t=45s
+c=0.3074 best rE=0.11605 t=47s
+c=0.2920 best rE=0.11010 t=49s
+c=0.2774 best rE=0.10565 t=51s
+c=0.2635 best rE=0.10440 t=53s
+c=0.2503 entry FAIL: rE=9.96e-02 split=7.90e-03 deg=+1.000 seams_ok=False (which check failed: deg, seams or gap)
+c=0.2378 skipped (degree lost earlier)
+c=0.2259 skipped (degree lost earlier)
+c=0.2146 skipped (degree lost earlier)
+c=0.2039 skipped (degree lost earlier)
+c=0.1937 skipped (degree lost earlier)
+c=0.1840 skipped (degree lost earlier)
+c=0.1748 skipped (degree lost earlier)
+c=0.1661 skipped (degree lost earlier)
+c=0.1578 skipped (degree lost earlier)
+c=0.1499 skipped (degree lost earlier)
+c=0.1424 skipped (degree lost earlier)
+c=0.1353 skipped (degree lost earlier)
+c=0.1285 skipped (degree lost earlier)
+c=0.1221 skipped (degree lost earlier)
+c=0.1160 skipped (degree lost earlier)
+c=0.1102 skipped (degree lost earlier)
+c=0.1047 skipped (degree lost earlier)
+c=0.0994 skipped (degree lost earlier)
+c=0.0945 skipped (degree lost earlier)
+c=0.0897 skipped (degree lost earlier)
+c=0.0853 skipped (degree lost earlier)
+c=0.0810 skipped (degree lost earlier)
+c=0.0769 skipped (degree lost earlier)
+c=0.0731 skipped (degree lost earlier)
+c=0.0694 skipped (degree lost earlier)
+c=0.0660 skipped (degree lost earlier)
+c=0.0627 skipped (degree lost earlier)
+c=0.0595 skipped (degree lost earlier)
+c=0.0566 skipped (degree lost earlier)
+c=0.0537 skipped (degree lost earlier)
+c=0.0510 skipped (degree lost earlier)
+c=0.0485 skipped (degree lost earlier)
+c=0.0461 skipped (degree lost earlier)
+c=0.0438 skipped (degree lost earlier)
+c=0.0416 skipped (degree lost earlier)
+c=0.0395 skipped (degree lost earlier)
+c=0.0375 skipped (degree lost earlier)
+c=0.0356 skipped (degree lost earlier)
+c=0.0339 skipped (degree lost earlier)
+c=0.0322 skipped (degree lost earlier)
+c=0.0306 skipped (degree lost earlier)
+c=0.0290 skipped (degree lost earlier)
+c=0.0276 skipped (degree lost earlier)
+c=0.0262 skipped (degree lost earlier)
+c=0.0249 skipped (degree lost earlier)
+c=0.0236 skipped (degree lost earlier)
+c=0.0225 skipped (degree lost earlier)
+c=0.0213 skipped (degree lost earlier)
+c=0.0203 skipped (degree lost earlier)
+c=0.0193 skipped (degree lost earlier)
+c=0.0183 skipped (degree lost earlier)
+c=0.0174 skipped (degree lost earlier)
+c=0.0165 skipped (degree lost earlier)
+c=0.0157 skipped (degree lost earlier)
+c=0.0149 skipped (degree lost earlier)
+c=0.0142 skipped (degree lost earlier)
+c=0.0135 skipped (degree lost earlier)
+c=0.0128 skipped (degree lost earlier)
+c=0.0121 skipped (degree lost earlier)
+c=0.0115 skipped (degree lost earlier)
+c=0.0110 skipped (degree lost earlier)
+c=0.0104 skipped (degree lost earlier)
+c=0.0099 skipped (degree lost earlier)
+c=0.0000 skipped (degree lost earlier)
+END mode=test

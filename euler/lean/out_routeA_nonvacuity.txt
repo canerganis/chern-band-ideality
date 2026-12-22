@@ -1,0 +1,6 @@
+COMPILE_BEGIN EulerRouteACheck.lean sha256 6cb7b98a1943b70cb66368ef044bb66dea1131894e4afef9f2442c1ce2764aad lines 79
+
+COMPILE_END exit=0 lean=224s chars=0 errors=0 warnings=0 sorry=False
+
+LOCAL_SHA256 6cb7b98a1943b70cb66368ef044bb66dea1131894e4afef9f2442c1ce2764aad MATCH
+CLI_EXIT 0

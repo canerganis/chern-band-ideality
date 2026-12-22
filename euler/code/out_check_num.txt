@@ -1,0 +1,14 @@
+grad y3        : int|D_m V|^2 = 0.000000, int(|grad V|^2 - |grad m|^2|V|^2) = -0.000000, Dirichlet/L2(S^2) = 2.0000, max|V.m| = 5.2e-16
+y x e1         : int|D_m V|^2 = 0.000000, int(|grad V|^2 - |grad m|^2|V|^2) = -0.000000, Dirichlet/L2(S^2) = 2.0000, max|V.m| = 0.0e+00
+grad y1y2      : int|D_m V|^2 = 20.106193, int(|grad V|^2 - |grad m|^2|V|^2) = 20.106193, Dirichlet/L2(S^2) = 6.0000, max|V.m| = 4.8e-16
+y x grad y1y2  : int|D_m V|^2 = 20.106193, int(|grad V|^2 - |grad m|^2|V|^2) = 20.106193, Dirichlet/L2(S^2) = 6.0000, max|V.m| = 1.1e-16
+mixed          : int|D_m V|^2 = 21.142619, int(|grad V|^2 - |grad m|^2|V|^2) = 21.142619, Dirichlet/L2(S^2) = 6.0668, max|V.m| = 6.7e-16
+rho=0.2: T_E=0.006398, r_E=1.019e-04, T_E/sqrt(r_E)=0.6337 (31/48=0.6458), deg=-1.0000, min|h|/(rho^2/2)=1.0000
+rho=0.1: T_E=0.001608, r_E=6.280e-06, T_E/sqrt(r_E)=0.6416 (31/48=0.6458), deg=-1.0000, min|h|/(rho^2/2)=1.0000
+rho=0.05: T_E=0.000403, r_E=3.911e-07, T_E/sqrt(r_E)=0.6445 (31/48=0.6458), deg=-1.0000, min|h|/(rho^2/2)=1.0000
+eig(-hh^T) = [-3.089254 -0.        0.      ]  -|h|^2 = -3.089254  |bottom vec . h/|h|| = 1.0
+eig(-hh^T) = [-3.924269 -0.        0.      ]  -|h|^2 = -3.924269  |bottom vec . h/|h|| = 1.0
+eig(-hh^T) = [-1.667611 -0.        0.      ]  -|h|^2 = -1.667611  |bottom vec . h/|h|| = 1.0
+C_K step: kernel dim = 1
+sup_B1 ||P_0+P_1|| <= 5.50 * N_2(P)  =>  C_K <= sqrt(2)*5.50 = 7.78 (kernel violation 1.0e-15)
+exit=0

@@ -1,0 +1,11 @@
+START d=2 r0=0.000625 L=192 b=0.34375 rho=0.33002: T_E=0.125032 rE=0.000064 deg=(1.9930027544916542, False) T/sqrt(rE)=15.6495 T/rE=1958.742
+it=25 T_E=-0.014325 rE=0.000251 deg=+1.000 good=False lr=2.5e-05 best T/sqrt(rE)=15.6495 t=2s
+it=50 T_E=-0.025650 rE=0.000213 deg=+1.000 good=False lr=1.3e-05 best T/sqrt(rE)=15.6495 t=4s
+it=75 T_E=0.085090 rE=0.000161 deg=+1.000 good=False lr=6.3e-06 best T/sqrt(rE)=15.6495 t=6s
+it=100 T_E=0.098190 rE=0.000161 deg=+1.000 good=False lr=3.1e-06 best T/sqrt(rE)=15.6495 t=7s
+it=125 T_E=0.095155 rE=0.000172 deg=+1.000 good=False lr=1.6e-06 best T/sqrt(rE)=15.6495 t=9s
+it=150 T_E=0.094920 rE=0.000170 deg=+1.000 good=False lr=7.8e-07 best T/sqrt(rE)=15.6495 t=11s
+it=175 T_E=0.097668 rE=0.000156 deg=+1.000 good=False lr=3.9e-07 best T/sqrt(rE)=15.6495 t=12s
+it=200 T_E=0.109567 rE=0.000120 deg=+1.000 good=False lr=2.0e-07 best T/sqrt(rE)=15.6495 t=14s
+it=225 T_E=0.117754 rE=0.000103 deg=+1.000 good=False lr=9.8e-08 best T/sqrt(rE)=15.6495 t=16s
+END d=2 r0=0.000625 b=0.34375 best T_E=0.125032 rE=0.000064 T/sqrt(rE)=15.6495 T/rE=1958.742 reverts=9

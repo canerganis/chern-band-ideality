@@ -1,0 +1,53 @@
+START mode=control dx=2 dy=2 r_min=0.02 L=48 rho=0.8205 n_forb=6/12: f=0.24434 rE=0.03860 deg=(1.0, True)
+it=500 f=0.23982 rE=0.03576 deg=+1.000 good=True lr=1.0e-03 best f=0.23895 t=5s
+it=1000 f=0.21843 rE=0.02259 deg=+1.000 good=True lr=1.0e-03 best f=0.21843 t=7s
+it=1500 f=0.18929 rE=0.02137 deg=+1.000 good=True lr=1.0e-03 best f=0.18929 t=10s
+it=2000 f=0.27131 rE=0.03964 deg=+1.000 good=True lr=1.0e-03 best f=0.17760 t=13s
+it=2500 f=0.26204 rE=0.03135 deg=+1.000 good=True lr=1.0e-03 best f=0.17760 t=16s
+it=3000 f=0.24994 rE=0.02245 deg=+1.000 good=True lr=1.0e-03 best f=0.17760 t=19s
+it=3500 f=0.23587 rE=0.02071 deg=+1.000 good=True lr=1.0e-03 best f=0.17760 t=22s
+it=4000 f=0.22136 rE=0.02720 deg=+1.000 good=True lr=1.0e-03 best f=0.17760 t=24s
+END mode=control dy=2 r_min=0.02 best f=0.177599 at rE=0.01994 reverts=0
+START mode=test dx=2 dy=2 r_min=0.02 L=48 rho=0.8205 n_forb=5/12: f=0.26018 rE=0.03860 deg=(1.0, True)
+it=500 f=0.25166 rE=0.02225 deg=+1.000 good=True lr=1.0e-03 best f=0.25163 t=3s
+it=1000 f=0.23517 rE=0.02118 deg=+1.000 good=True lr=1.0e-03 best f=0.23517 t=6s
+it=1500 f=0.22158 rE=0.02902 deg=+1.000 good=True lr=1.0e-03 best f=0.22072 t=9s
+it=2000 f=0.20202 rE=0.03072 deg=+1.000 good=True lr=1.0e-03 best f=0.20202 t=12s
+it=2500 f=0.18326 rE=0.02666 deg=+1.000 good=True lr=1.0e-03 best f=0.18326 t=15s
+it=3000 f=0.16297 rE=0.03705 deg=-1.000 good=True lr=1.0e-03 best f=0.16018 t=18s
+it=3500 f=0.27982 rE=0.02882 deg=+1.000 good=True lr=1.0e-03 best f=0.14069 t=21s
+it=4000 f=0.27553 rE=0.02736 deg=+1.000 good=True lr=1.0e-03 best f=0.14069 t=24s
+END mode=test dy=2 r_min=0.02 best f=0.140694 at rE=0.02042 reverts=0
+START mode=test dx=2 dy=3 r_min=0.02 L=48 rho=0.8205 n_forb=7/17: f=0.26018 rE=0.03860 deg=(1.0, True)
+it=500 f=0.25738 rE=0.03391 deg=+1.000 good=True lr=1.0e-03 best f=0.25738 t=4s
+it=1000 f=0.24475 rE=0.02204 deg=+1.000 good=True lr=1.0e-03 best f=0.24475 t=6s
+it=1500 f=0.23070 rE=0.02577 deg=+1.000 good=True lr=1.0e-03 best f=0.23070 t=9s
+it=2000 f=0.21819 rE=0.02778 deg=+1.000 good=True lr=1.0e-03 best f=0.21339 t=12s
+it=2500 f=0.19653 rE=0.02265 deg=+1.000 good=True lr=1.0e-03 best f=0.19653 t=15s
+it=2600 f=0.25346 rE=0.02120 deg=+1.000 good=False lr=5.0e-04 best f=0.19361 t=16s
+it=3000 f=0.19637 rE=0.02130 deg=+1.000 good=True lr=5.0e-04 best f=0.19361 t=18s
+it=3500 f=0.18697 rE=0.02171 deg=+1.000 good=True lr=5.0e-04 best f=0.18697 t=21s
+it=4000 f=0.21576 rE=0.02423 deg=+1.000 good=True lr=5.0e-04 best f=0.18584 t=24s
+END mode=test dy=3 r_min=0.02 best f=0.185842 at rE=0.01998 reverts=1
+START mode=test dx=2 dy=2 r_min=0.005 L=48 rho=0.6045 n_forb=5/12: f=0.20738 rE=0.00860 deg=(1.0, True)
+it=500 f=0.21490 rE=0.01017 deg=-1.000 good=True lr=1.0e-03 best f=0.20738 t=4s
+it=1000 f=0.21384 rE=0.00912 deg=-1.000 good=True lr=1.0e-03 best f=0.20738 t=6s
+it=1500 f=0.21226 rE=0.00754 deg=-1.000 good=True lr=1.0e-03 best f=0.20738 t=9s
+it=2000 f=0.21008 rE=0.00538 deg=-1.000 good=True lr=1.0e-03 best f=0.20738 t=12s
+it=2500 f=0.20780 rE=0.00714 deg=-1.000 good=True lr=1.0e-03 best f=0.20738 t=15s
+it=3000 f=0.20516 rE=0.00861 deg=-1.000 good=True lr=1.0e-03 best f=0.20516 t=18s
+it=3500 f=0.20023 rE=0.00575 deg=-1.000 good=True lr=1.0e-03 best f=0.20023 t=21s
+it=3750 f=0.24199 rE=0.00270 deg=+1.000 good=False lr=5.0e-04 best f=0.19779 t=22s
+it=4000 f=0.20017 rE=0.00772 deg=+1.000 good=True lr=5.0e-04 best f=0.19779 t=24s
+END mode=test dy=2 r_min=0.005 best f=0.197791 at rE=0.00518 reverts=1
+START mode=control dx=2 dy=2 r_min=0.005 L=48 rho=0.6045 n_forb=6/12: f=0.19645 rE=0.00860 deg=(1.0, True)
+it=500 f=0.21151 rE=0.00734 deg=-1.000 good=True lr=1.0e-03 best f=0.19645 t=4s
+it=1000 f=0.20995 rE=0.00639 deg=-1.000 good=True lr=1.0e-03 best f=0.19645 t=6s
+it=1500 f=0.20764 rE=0.00620 deg=-1.000 good=True lr=1.0e-03 best f=0.19645 t=9s
+it=2000 f=0.20449 rE=0.00515 deg=-1.000 good=True lr=1.0e-03 best f=0.19645 t=12s
+it=2500 f=0.20047 rE=0.00642 deg=-1.000 good=True lr=1.0e-03 best f=0.19645 t=15s
+it=3000 f=0.19761 rE=0.00797 deg=-1.000 good=True lr=1.0e-03 best f=0.19645 t=18s
+it=3500 f=0.19106 rE=0.00928 deg=+1.000 good=True lr=1.0e-03 best f=0.19106 t=21s
+it=3900 f=0.16253 rE=0.02151 deg=-1.000 good=False lr=5.0e-04 best f=0.18511 t=23s
+it=4000 f=0.19120 rE=0.00575 deg=+1.000 good=True lr=5.0e-04 best f=0.18511 t=24s
+END mode=control dy=2 r_min=0.005 best f=0.185107 at rE=0.00480 reverts=1

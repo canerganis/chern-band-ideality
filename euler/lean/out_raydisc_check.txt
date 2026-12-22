@@ -1,0 +1,9 @@
+COMPILE_BEGIN EulerRayDiscCheck.lean sha256 22c9279bd653cf4f7d9f0bd8bf3b8dc1ac31add06e179e840b37ac3a5b996b7c lines 55
+'EulerRayDiscCheck.rayMean_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerRayDiscCheck.disc_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerRayDiscCheck.rayMean_eq_disc_2pi_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+COMPILE_END exit=0 lean=8s chars=285 errors=0 warnings=0 sorry=False
+
+LOCAL_SHA256 22c9279bd653cf4f7d9f0bd8bf3b8dc1ac31add06e179e840b37ac3a5b996b7c MATCH
+CLI_EXIT 0

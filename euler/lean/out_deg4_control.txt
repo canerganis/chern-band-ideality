@@ -1,0 +1,68 @@
+COMPILE_BEGIN control_Deg4.lean sha256 20f16e219563fd9a5763232957828de73f6ce675d59100576831f41b3e8c67c8 lines 75
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/content/control_Deg4.lean:21:2: error: unsolved goals
+case refine_1
+p : ℝ × ℝ
+w : ℝ
+hw : (1 + p.1 ^ 2 + p.2 ^ 2) * w = 1
+hwd : (1 + p.1 ^ 2 + p.2 ^ 2)⁻¹ = w
+⊢ -(p.1 * w * 2) - p.1 * w * p.2 ^ 2 * 4 - p.1 * w * p.2 ^ 4 * 2 - p.1 ^ 3 * w * 4 - p.1 ^ 3 * w * p.2 ^ 2 * 4 -
+      p.1 ^ 5 * w * 2 =
+    -(p.1 * w * 2) - p.1 * w * p.2 ^ 2 * 2 - p.1 ^ 3 * w * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/content/control_Deg4.lean:23:2: error: unsolved goals
+case refine_2
+p : ℝ × ℝ
+w : ℝ
+hw : (1 + p.1 ^ 2 + p.2 ^ 2) * w = 1
+hwd : (1 + p.1 ^ 2 + p.2 ^ 2)⁻¹ = w
+⊢ -(p.1 ^ 2 * p.2 * w * 4) - p.1 ^ 2 * p.2 ^ 3 * w * 4 - p.1 ^ 4 * p.2 * w * 2 - p.2 * w * 2 - p.2 ^ 3 * w * 4 -
+      p.2 ^ 5 * w * 2 =
+    -(p.1 ^ 2 * p.2 * w * 2) - p.2 * w * 2 - p.2 ^ 3 * w * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/content/control_Deg4.lean:25:2: error: unsolved goals
+case refine_3
+p : ℝ × ℝ
+w : ℝ
+hw : (1 + p.1 ^ 2 + p.2 ^ 2) * w = 1
+hwd : (1 + p.1 ^ 2 + p.2 ^ 2)⁻¹ = w
+⊢ -(p.1 ^ 2 * p.2 ^ 2 * w * 2) - p.1 ^ 2 * p.2 ^ 4 * w * 3 + p.1 ^ 2 * w - p.1 ^ 4 * p.2 ^ 2 * w * 3 - p.1 ^ 4 * w -
+              p.1 ^ 6 * w +
+            p.2 ^ 2 * w -
+          p.2 ^ 4 * w -
+        p.2 ^ 6 * w +
+      w =
+    -(p.1 ^ 2 * p.2 ^ 2 * w * 2) - p.1 ^ 4 * w - p.2 ^ 4 * w + w
+/content/control_Deg4.lean:56:64: error: unsolved goals
+h : LemmaLConc m0 m1 m2 0 0 (-1)
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/content/control_Deg4.lean:70:78: error: unsolved goals
+case h00
+p : ℝ × ℝ
+⊢ p.1 ^ 2 * 4 = -(p.1 ^ 2 * 4)
+
+COMPILE_END exit=1 lean=227s chars=2561 errors=5 warnings=0 sorry=False
+
+LOCAL_SHA256 20f16e219563fd9a5763232957828de73f6ce675d59100576831f41b3e8c67c8 MATCH
+CLI_EXIT 0

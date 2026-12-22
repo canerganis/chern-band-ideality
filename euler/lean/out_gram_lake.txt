@@ -1,0 +1,24 @@
+LAKE_BEGIN Qgeo.EulerGram sha256 6fba903cb0b16f093b941273c66d1f0ba9787945c5cab517914632d6d00b912a
+⚠ [18250/18251] Built Qgeo.EulerGram (302s)
+warning: Qgeo/EulerGram.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Qgeo/EulerGram.lean:623:0: 'EulerGram.gramU4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:624:0: 'EulerGram.gramU6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:625:0: 'EulerGram.gramU7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:626:0: 'EulerGram.gramInv4_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:627:0: 'EulerGram.gramInv6_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:628:0: 'EulerGram.gramInv7_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:629:0: 'EulerGram.gramInv4_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:630:0: 'EulerGram.gramInv6_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:631:0: 'EulerGram.gramInv7_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:632:0: 'EulerGram.gramU4_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:633:0: 'EulerGram.gramU6_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:634:0: 'EulerGram.gramU7_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerGram.lean:635:0: 'EulerGram.gamma_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18251/18251] Ran Qgeo.EulerGram:irArts
+warning: Qgeo/EulerGram.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18251 jobs).
+
+LAKE_END exit=0 time=334s olean=True errors=0
+
+LOCAL_SHA256 6fba903cb0b16f093b941273c66d1f0ba9787945c5cab517914632d6d00b912a MATCH
+CLI_EXIT 0

@@ -1,0 +1,16 @@
+LAKE_BEGIN Qgeo.EulerRange1 sha256 7c6e7de6936735bf5f2bbbcdba8091238eeff8bedb4dbaf48f95ea1bdb8c8144
+⚠ [18250/18253] Replayed Qgeo.EulerLemmaL
+warning: Qgeo/EulerLemmaL.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Qgeo/EulerLemmaL.lean:407:0: 'EulerLocal.lemmaL_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18251/18253] Ran Qgeo.EulerLemmaL:irArts
+warning: Qgeo/EulerLemmaL.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18252/18253] Built Qgeo.EulerRange1 (155s)
+info: Qgeo/EulerRange1.lean:409:0: 'EulerLocal.lemmaL_line_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRange1.lean:410:0: 'EulerLocal.range1_antipode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRange1.lean:411:0: 'EulerLocal.range1_antipode_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18253 jobs).
+
+LAKE_END exit=0 time=190s olean=True errors=0
+
+LOCAL_SHA256 7c6e7de6936735bf5f2bbbcdba8091238eeff8bedb4dbaf48f95ea1bdb8c8144 MATCH
+CLI_EXIT 0

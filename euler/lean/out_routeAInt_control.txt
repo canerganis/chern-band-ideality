@@ -1,0 +1,468 @@
+COMPILE_BEGIN control_RouteAInt.lean sha256 04737d597a2bbd0554a239d5b69b5910ec4b95129c933d6f322ce0da9106c4ef lines 339
+/content/control_RouteAInt.lean:50:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in -1..1, x ^ k * |x| ∂?m.277
+in the target expression
+  ∫ (t : ℝ) in -1..1, t ^ k = if k % 2 = 0 then 2 / (↑k + 2) else 0
+
+k : ℕ
+hc : Continuous fun t ↦ t ^ k * |t|
+h1 : ∫ (t : ℝ) in -1..0, t ^ k * |t| = ∫ (t : ℝ) in -1..0, -t ^ (k + 1)
+h2 : ∫ (t : ℝ) in 0..1, t ^ k * |t| = ∫ (t : ℝ) in 0..1, t ^ (k + 1)
+⊢ ∫ (t : ℝ) in -1..1, t ^ k = if k % 2 = 0 then 2 / (↑k + 2) else 0
+/content/control_RouteAInt.lean:75:11: error: `simp` made no progress
+/content/control_RouteAInt.lean:87:83: error: unsolved goals
+case calc.step
+q : ℕ
+f : ℝ → ℝ
+θ₀ : ℝ
+P : ℂ[X]
+hP : P.natDegree ≤ 2 * q
+hf : ∀ (θ : ℝ), ↑(f θ) * Complex.exp (↑θ * Complex.I) ^ q = Polynomial.eval (Complex.exp (↑θ * Complex.I)) P
+hN : P.natDegree < 2 * q + 1
+h1 : |f θ₀| ≤ ∑ j ∈ Finset.range (2 * q + 1), ‖P.coeff j‖
+h2 : (∑ i ∈ Finset.range (2 * q + 1), ‖P.coeff i‖) ^ 2 ≤ (2 * ↑q + 1) * ∑ i ∈ Finset.range (2 * q + 1), ‖P.coeff i‖ ^ 2
+⊢ (2 * ↑q + 1) * ∑ i ∈ Finset.range (2 * q + 1), ‖P.coeff i‖ ^ 2 ≤
+    2 * ↑q * ∑ j ∈ Finset.range (2 * q + 1), ‖P.coeff j‖ ^ 2
+/content/control_RouteAInt.lean:114:35: error: Application type mismatch: The argument
+  h4
+has type
+  ((1 + t ^ 2) ^ 2) ^ 2 ≤ 16
+but is expected to have type
+  ((1 + t ^ 2) ^ 2) ^ 2 ≤ 15
+in the application
+  mul_le_mul_of_nonneg_right h4
+/content/control_RouteAInt.lean:125:2: error: linarith failed to find a contradiction
+M : Sym3
+u0 u1 t : ℝ
+hu : u0 ^ 2 + u1 ^ 2 = 1
+ht : |t| ≤ 1
+h : (1 + t ^ 2) ^ 2 ≤ 4
+h2 : nsq (Rv M (mF u0 u1 t)) = dot (sF u0 u1 t) (mv M (mF u0 u1 t)) ^ 2 + dot (vF u0 u1) (mv M (mF u0 u1 t)) ^ 2
+hK : 0 ≤ dot (vF u0 u1) (mv M (mF u0 u1 t)) ^ 2
+hS : 0 ≤ dot (sF u0 u1 t) (mv M (mF u0 u1 t)) ^ 2
+e : ((1 + t ^ 2) * dot (vF u0 u1) (mv M (mF u0 u1 t))) ^ 2 = (1 + t ^ 2) ^ 2 * dot (vF u0 u1) (mv M (mF u0 u1 t)) ^ 2
+a✝ :
+  3 * (dot (sF u0 u1 t) (mv M (mF u0 u1 t)) ^ 2 + dot (vF u0 u1) (mv M (mF u0 u1 t)) ^ 2) <
+    (1 + t ^ 2) ^ 2 * dot (vF u0 u1) (mv M (mF u0 u1 t)) ^ 2
+⊢ False
+failed
+/content/control_RouteAInt.lean:128:97: error: unsolved goals
+case calc.step
+P : Poly3
+hP : InP2 P
+u0 u1 : ℝ
+hu : u0 ^ 2 + u1 ^ 2 = 1
+i : ℕ
+hi : i ≤ 6
+θ₀ : ℝ
+hcos : Real.cos θ₀ = u0
+hsin : Real.sin θ₀ = u1
+hTP : TP 4 fun θ ↦ Gc P (Real.cos θ) (Real.sin θ) i
+hT : Gc P u0 u1 i ^ 2 ≤ 9 * (1 / (2 * π) * ∫ (θ : ℝ) in 0..2 * π, Gc P (Real.cos θ) (Real.sin θ) i ^ 2)
+hmean : 1 / (2 * π) * ∫ (θ : ℝ) in 0..2 * π, Gc P (Real.cos θ) (Real.sin θ) i ^ 2 ≤ 6480 * (16 * rayMean (Rsq P))
+key : 1 / (2 * π) * ∫ (θ : ℝ) in 0..2 * π, Gc P (Real.cos θ) (Real.sin θ) i ^ 2 ≤ 6480 * (16 * rho P ^ 2)
+h9 : 2 * ↑4 + 1 = 9
+⊢ 9 * 6480 * (4 * rho P) ^ 2 ≤ 8 * 6480 * (4 * rho P) ^ 2
+/content/control_RouteAInt.lean:154:2: error: Type mismatch
+  lemma41 P hP (rho P) (Real.sqrt_nonneg (rho2 P)) (hG_of_rho P hP) (hK_of_rho P hP) t u0 u1 ht hu w
+has type
+  nsq (mv (EulerLocal.eval P (t * u0) (t * u1)) (piU u0 u1 w)) ≤ (7510 * rho P) ^ 2 * nsq w
+but is expected to have type
+  nsq (mv (EulerLocal.eval P (t * u0) (t * u1)) (piU u0 u1 w)) ≤ (7509 * rho P) ^ 2 * nsq w
+/content/control_RouteAInt.lean:165:2: error: Type mismatch
+  lemma44_i (M (t * Real.cos θ, t * Real.sin θ)) (Real.cos θ) (Real.sin θ) t (Real.cos_sq_add_sin_sq θ)
+    (n (t * Real.cos θ, t * Real.sin θ)) (μ (t * Real.cos θ, t * Real.sin θ)) N
+    (hnn (t * Real.cos θ, t * Real.sin θ) hz) (heig (t * Real.cos θ, t * Real.sin θ) hz)
+    (hN (t * Real.cos θ, t * Real.sin θ) hz)
+has type
+  nsq (Rv (M (t * Real.cos θ, t * Real.sin θ)) (mF (Real.cos θ) (Real.sin θ) t)) ≤
+    (2 * N) ^ 2 * nsq (vsub (n (t * Real.cos θ, t * Real.sin θ)) (mF (Real.cos θ) (Real.sin θ) t))
+but is expected to have type
+  RsqF M θ t ≤ N ^ 2 * DsqF n θ t
+/content/control_RouteAInt.lean:171:54: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ a ≤ 7
+where
+ a := ↑i
+/content/control_RouteAInt.lean:192:2: error: linarith failed to find a contradiction
+M : Sym3
+u0 u1 t : ℝ
+hu : u0 ^ 2 + u1 ^ 2 = 1
+ht : |t| ≤ 1
+h1 : ((1 + t ^ 2) ^ 2 * dot (sF u0 u1 t) (mv M (mF u0 u1 t))) ^ 2 ≤ 16 * dot (sF u0 u1 t) (mv M (mF u0 u1 t)) ^ 2
+h2 : nsq (Rv M (mF u0 u1 t)) = dot (sF u0 u1 t) (mv M (mF u0 u1 t)) ^ 2 + dot (vF u0 u1) (mv M (mF u0 u1 t)) ^ 2
+h3 : 0 ≤ dot (vF u0 u1) (mv M (mF u0 u1 t)) ^ 2
+a✝ :
+  15 * (dot (sF u0 u1 t) (mv M (mF u0 u1 t)) ^ 2 + dot (vF u0 u1) (mv M (mF u0 u1 t)) ^ 2) <
+    ((1 + t ^ 2) ^ 2 * dot (sF u0 u1 t) (mv M (mF u0 u1 t))) ^ 2
+⊢ False
+failed
+/content/control_RouteAInt.lean:195:96: error: unsolved goals
+case calc.step
+P : Poly3
+hP : InP2 P
+u0 u1 : ℝ
+hu : u0 ^ 2 + u1 ^ 2 = 1
+i : ℕ
+hi : i ≤ 4
+θ₀ : ℝ
+hcos : Real.cos θ₀ = u0
+hsin : Real.sin θ₀ = u1
+hTP : TP 4 fun θ ↦ Kc P (Real.cos θ) (Real.sin θ) i
+hT : Kc P u0 u1 i ^ 2 ≤ 9 * (1 / (2 * π) * ∫ (θ : ℝ) in 0..2 * π, Kc P (Real.cos θ) (Real.sin θ) i ^ 2)
+hmean : 1 / (2 * π) * ∫ (θ : ℝ) in 0..2 * π, Kc P (Real.cos θ) (Real.sin θ) i ^ 2 ≤ 192 * (4 * rayMean (Rsq P))
+key : 1 / (2 * π) * ∫ (θ : ℝ) in 0..2 * π, Kc P (Real.cos θ) (Real.sin θ) i ^ 2 ≤ 192 * (4 * rho P ^ 2)
+h9 : 2 * ↑4 + 1 = 9
+⊢ 9 * 192 * (2 * rho P) ^ 2 ≤ 8 * 192 * (2 * rho P) ^ 2
+/content/control_RouteAInt.lean:220:59: error: unsolved goals
+case calc.step
+P : Poly3
+hP : InP3 P
+u0 u1 : ℝ
+hu : u0 ^ 2 + u1 ^ 2 = 1
+i : ℕ
+hi : i ≤ 7
+θ₀ : ℝ
+hcos : Real.cos θ₀ = u0
+hsin : Real.sin θ₀ = u1
+hTP : TP 5 fun θ ↦ Gc P (Real.cos θ) (Real.sin θ) i
+hT : Gc P u0 u1 i ^ 2 ≤ 11 * (1 / (2 * π) * ∫ (θ : ℝ) in 0..2 * π, Gc P (Real.cos θ) (Real.sin θ) i ^ 2)
+hmean : 1 / (2 * π) * ∫ (θ : ℝ) in 0..2 * π, Gc P (Real.cos θ) (Real.sin θ) i ^ 2 ≤ 29400 * (16 * rayMean (Ssq P))
+key : 1 / (2 * π) * ∫ (θ : ℝ) in 0..2 * π, Gc P (Real.cos θ) (Real.sin θ) i ^ 2 ≤ 29400 * (16 * sigma P ^ 2)
+h11 : 2 * ↑5 + 1 = 11
+⊢ 11 * 29400 * (4 * sigma P) ^ 2 ≤ 10 * 29400 * (4 * sigma P) ^ 2
+/content/control_RouteAInt.lean:246:2: error: Type mismatch
+  lemma41_C14 P hP (rho P) (Real.sqrt_nonneg (rho2 P)) (hG_of_rho P hP) (hK_of_rho P hP) t u0 u1 ht hu w
+has type
+  nsq (mv (EulerLocal.eval P (t * u0) (t * u1)) (piU u0 u1 w)) ≤ (8000 * rho P) ^ 2 * nsq w
+but is expected to have type
+  nsq (mv (EulerLocal.eval P (t * u0) (t * u1)) (piU u0 u1 w)) ≤ (7999 * rho P) ^ 2 * nsq w
+/content/control_RouteAInt.lean:251:2: error: Type mismatch
+  lemma42 P hP (sigma P) (Real.sqrt_nonneg (sigma2 P)) (hG_of_sigma P hP)
+has type
+  (∀ (w : V3), |qf (EulerLocal.eval P 0 0) w.x w.y w.z| ≤ 6000 * sigma P * nsq w) ∧
+    ∀ (w : V3), nsq (mv (EulerLocal.eval P 0 0) w) ≤ (6000 * sigma P) ^ 2 * nsq w
+but is expected to have type
+  (∀ (w : V3), |qf (EulerLocal.eval P 0 0) w.x w.y w.z| ≤ 6000 * sigma P * nsq w) ∧
+    ∀ (w : V3), nsq (mv (EulerLocal.eval P 0 0) w) ≤ (5999 * sigma P) ^ 2 * nsq w
+/content/control_RouteAInt.lean:264:2: error: Type mismatch
+  lemma44_ii (M (t * Real.cos θ, t * Real.sin θ)) (Real.cos θ) (Real.sin θ) t hu (n (t * Real.cos θ, t * Real.sin θ))
+    (μ (t * Real.cos θ, t * Real.sin θ)) U (hnn (t * Real.cos θ, t * Real.sin θ) hz)
+    (heig (t * Real.cos θ, t * Real.sin θ) hz) (hU t (Real.cos θ) (Real.sin θ) ht hu)
+has type
+  dot (sF (Real.cos θ) (Real.sin θ) t) (mv (M (t * Real.cos θ, t * Real.sin θ)) (mF (Real.cos θ) (Real.sin θ) t)) ^ 2 ≤
+    (2 * U) ^ 2 * nsq (vsub (n (t * Real.cos θ, t * Real.sin θ)) (mF (Real.cos θ) (Real.sin θ) t))
+but is expected to have type
+  SsqF M θ t ≤ U ^ 2 * DsqF n θ t
+/content/control_RouteAInt.lean:268:56: error: unsolved goals
+case «0»
+P : Poly3
+hP : InP2 P
+i : ℕ
+C : ∀ k ≤ 2, TP 4 fun θ ↦ ck P (Real.cos θ) (Real.sin θ) k
+E : ∀ k ≤ 2, TP 4 fun θ ↦ ek P (Real.cos θ) (Real.sin θ) k
+c3 : ∀ (u0 u1 : ℝ), ck P u0 u1 3 = 0
+e3 : ∀ (u0 u1 : ℝ), ek P u0 u1 3 = 0
+hi : 0 ≤ 5
+⊢ TP 3 fun θ ↦ ek P (Real.cos θ) (Real.sin θ) 0
+
+case «1».hf
+P : Poly3
+hP : InP2 P
+i : ℕ
+C : ∀ k ≤ 2, TP 4 fun θ ↦ ck P (Real.cos θ) (Real.sin θ) k
+E : ∀ k ≤ 2, TP 4 fun θ ↦ ek P (Real.cos θ) (Real.sin θ) k
+c3 : ∀ (u0 u1 : ℝ), ck P u0 u1 3 = 0
+e3 : ∀ (u0 u1 : ℝ), ek P u0 u1 3 = 0
+hi : 1 ≤ 5
+⊢ TP 3 fun θ ↦ ck P (Real.cos θ) (Real.sin θ) 0
+
+case «1».hg
+P : Poly3
+hP : InP2 P
+i : ℕ
+C : ∀ k ≤ 2, TP 4 fun θ ↦ ck P (Real.cos θ) (Real.sin θ) k
+E : ∀ k ≤ 2, TP 4 fun θ ↦ ek P (Real.cos θ) (Real.sin θ) k
+c3 : ∀ (u0 u1 : ℝ), ck P u0 u1 3 = 0
+e3 : ∀ (u0 u1 : ℝ), ek P u0 u1 3 = 0
+hi : 1 ≤ 5
+⊢ TP 3 fun θ ↦ ek P (Real.cos θ) (Real.sin θ) 1
+
+case «2».hf.hf
+P : Poly3
+hP : InP2 P
+i : ℕ
+C : ∀ k ≤ 2, TP 4 fun θ ↦ ck P (Real.cos θ) (Real.sin θ) k
+E : ∀ k ≤ 2, TP 4 fun θ ↦ ek P (Real.cos θ) (Real.sin θ) k
+c3 : ∀ (u0 u1 : ℝ), ck P u0 u1 3 = 0
+e3 : ∀ (u0 u1 : ℝ), ek P u0 u1 3 = 0
+hi : 2 ≤ 5
+⊢ TP 3 fun θ ↦ ck P (Real.cos θ) (Real.sin θ) 1
+
+case «2».hf.hg
+P : Poly3
+hP : InP2 P
+i : ℕ
+C : ∀ k ≤ 2, TP 4 fun θ ↦ ck P (Real.cos θ) (Real.sin θ) k
+E : ∀ k ≤ 2, TP 4 fun θ ↦ ek P (Real.cos θ) (Real.sin θ) k
+c3 : ∀ (u0 u1 : ℝ), ck P u0 u1 3 = 0
+e3 : ∀ (u0 u1 : ℝ), ek P u0 u1 3 = 0
+hi : 2 ≤ 5
+⊢ TP 3 fun θ ↦ ek P (Real.cos θ) (Real.sin θ) 0
+
+case «2».hg
+P : Poly3
+hP : InP2 P
+i : ℕ
+C : ∀ k ≤ 2, TP 4 fun θ ↦ ck P (Real.cos θ) (Real.sin θ) k
+E : ∀ k ≤ 2, TP 4 fun θ ↦ ek P (Real.cos θ) (Real.sin θ) k
+c3 : ∀ (u0 u1 : ℝ), ck P u0 u1 3 = 0
+e3 : ∀ (u0 u1 : ℝ), ek P u0 u1 3 = 0
+hi : 2 ≤ 5
+⊢ TP 3 fun θ ↦ ek P (Real.cos θ) (Real.sin θ) 2
+
+case «3».hf
+P : Poly3
+hP : InP2 P
+i : ℕ
+C : ∀ k ≤ 2, TP 4 fun θ ↦ ck P (Real.cos θ) (Real.sin θ) k
+E : ∀ k ≤ 2, TP 4 fun θ ↦ ek P (Real.cos θ) (Real.sin θ) k
+c3 : ∀ (u0 u1 : ℝ), ck P u0 u1 3 = 0
+e3 : ∀ (u0 u1 : ℝ), ek P u0 u1 3 = 0
+hi : 3 ≤ 5
+⊢ TP 3 fun θ ↦ ck P (Real.cos θ) (Real.sin θ) 2
+
+case «3».hg
+P : Poly3
+hP : InP2 P
+i : ℕ
+C : ∀ k ≤ 2, TP 4 fun θ ↦ ck P (Real.cos θ) (Real.sin θ) k
+E : ∀ k ≤ 2, TP 4 fun θ ↦ ek P (Real.cos θ) (Real.sin θ) k
+c3 : ∀ (u0 u1 : ℝ), ck P u0 u1 3 = 0
+e3 : ∀ (u0 u1 : ℝ), ek P u0 u1 3 = 0
+hi : 3 ≤ 5
+⊢ TP 3 fun θ ↦ ek P (Real.cos θ) (Real.sin θ) 1
+
+case «4»
+P : Poly3
+hP : InP2 P
+i : ℕ
+C : ∀ k ≤ 2, TP 4 fun θ ↦ ck P (Real.cos θ) (Real.sin θ) k
+E : ∀ k ≤ 2, TP 4 fun θ ↦ ek P (Real.cos θ) (Real.sin θ) k
+c3 : ∀ (u0 u1 : ℝ), ck P u0 u1 3 = 0
+e3 : ∀ (u0 u1 : ℝ), ek P u0 u1 3 = 0
+hi : 4 ≤ 5
+⊢ TP 3 fun θ ↦ ek P (Real.cos θ) (Real.sin θ) 2
+
+case «5»
+P : Poly3
+hP : InP2 P
+i : ℕ
+C : ∀ k ≤ 2, TP 4 fun θ ↦ ck P (Real.cos θ) (Real.sin θ) k
+E : ∀ k ≤ 2, TP 4 fun θ ↦ ek P (Real.cos θ) (Real.sin θ) k
+c3 : ∀ (u0 u1 : ℝ), ck P u0 u1 3 = 0
+e3 : ∀ (u0 u1 : ℝ), ek P u0 u1 3 = 0
+hi : 5 ≤ 5
+⊢ TP 3 fun θ ↦ 0
+/content/control_RouteAInt.lean:286:56: error: unsolved goals
+case «0»
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 0 ≤ 7
+⊢ TP 4 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) 0
+
+case «1».hf
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 1 ≤ 7
+⊢ TP 4 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) 0
+
+case «1».hg
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 1 ≤ 7
+⊢ TP 4 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) 1
+
+case «2».hf.hf
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 2 ≤ 7
+⊢ TP 4 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) 1
+
+case «2».hf.hg
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 2 ≤ 7
+⊢ TP 4 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) 0
+
+case «2».hg
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 2 ≤ 7
+⊢ TP 4 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) 2
+
+case «3».hf.hf.hf
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 3 ≤ 7
+⊢ TP 4 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) 0
+
+case «3».hf.hf.hg
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 3 ≤ 7
+⊢ TP 4 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) 2
+
+case «3».hf.hg
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 3 ≤ 7
+⊢ TP 4 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) 1
+
+case «3».hg
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 3 ≤ 7
+⊢ TP 4 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) 3
+
+case «4».hf.hf.hf
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 4 ≤ 7
+⊢ TP 4 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) 1
+
+case «4».hf.hf.hg
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 4 ≤ 7
+⊢ TP 4 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) 3
+
+case «4».hf.hg
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 4 ≤ 7
+⊢ TP 4 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) 0
+
+case «4».hg
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 4 ≤ 7
+⊢ TP 4 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) 2
+
+case «5».hf.hf
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 5 ≤ 7
+⊢ TP 4 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) 2
+
+case «5».hf.hg
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 5 ≤ 7
+⊢ TP 4 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) 1
+
+case «5».hg
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 5 ≤ 7
+⊢ TP 4 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) 3
+
+case «6».hf
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 6 ≤ 7
+⊢ TP 4 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) 3
+
+case «6».hg
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 6 ≤ 7
+⊢ TP 4 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) 2
+
+case «7»
+P : Poly3
+i : ℕ
+A : ∀ k ≤ 3, TP 5 fun θ ↦ ak P (Real.cos θ) (Real.sin θ) k
+B : ∀ k ≤ 3, TP 5 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) k
+hi : 7 ≤ 7
+⊢ TP 4 fun θ ↦ bk P (Real.cos θ) (Real.sin θ) 3
+/content/control_RouteAInt.lean:302:2: error: Type mismatch
+  TP.sq_le (trigPoly_TP q a b) θ₀
+has type
+  trigPoly q a b θ₀ ^ 2 ≤ (2 * ↑q + 1) * (1 / (2 * π) * ∫ (θ : ℝ) in 0..2 * π, trigPoly q a b θ ^ 2)
+but is expected to have type
+  trigPoly q a b θ₀ ^ 2 ≤ 2 * ↑q * (1 / (2 * π) * ∫ (θ : ℝ) in 0..2 * π, trigPoly q a b θ ^ 2)
+/content/control_RouteAInt.lean:306:75: error: unsolved goals
+F : ℝ × ℝ → ℝ
+hF : Continuous F
+⊢ 1 / π * ∫ (θ : ℝ) in 0..2 * π, radial F θ = 1 / (2 * π) * ∫ (θ : ℝ) in 0..2 * π, radial F θ
+/content/control_RouteAInt.lean:316:2: error: Type mismatch
+  rayMean_eq_disc (cv_nsq (cv_Rv (cs_evalZ P) cv_mZ))
+has type
+  (rayMean fun θ t ↦
+      nsq
+        (Rv (EulerLocal.eval P (t * Real.cos θ, t * Real.sin θ).1 (t * Real.cos θ, t * Real.sin θ).2)
+          (mZ (t * Real.cos θ, t * Real.sin θ)))) =
+    1 / π * ∫ (z : ℝ × ℝ) in {z | z.1 ^ 2 + z.2 ^ 2 < 1}, nsq (Rv (EulerLocal.eval P z.1 z.2) (mZ z))
+but is expected to have type
+  (rayMean fun θ t ↦ RZ P (t * Real.cos θ, t * Real.sin θ)) =
+    1 / (2 * π) * ∫ (z : ℝ × ℝ) in {z | z.1 ^ 2 + z.2 ^ 2 < 1}, RZ P z
+/content/control_RouteAInt.lean:326:2: error: Type mismatch
+  rayMean_eq_disc (cv_nsq (cv_Rv hM cv_mZ))
+has type
+  (rayMean fun θ t ↦ nsq (Rv (M (t * Real.cos θ, t * Real.sin θ)) (mZ (t * Real.cos θ, t * Real.sin θ)))) =
+    1 / π * ∫ (z : ℝ × ℝ) in {z | z.1 ^ 2 + z.2 ^ 2 < 1}, nsq (Rv (M z) (mZ z))
+but is expected to have type
+  (rayMean fun θ t ↦ nsq (Rv (M (t * Real.cos θ, t * Real.sin θ)) (mZ (t * Real.cos θ, t * Real.sin θ)))) =
+    1 / (2 * π) * ∫ (z : ℝ × ℝ) in {z | z.1 ^ 2 + z.2 ^ 2 < 1}, nsq (Rv (M z) (mZ z))
+/content/control_RouteAInt.lean:336:2: error: Type mismatch
+  rayMean_eq_disc (cv_nsq (cv_vsub hn cv_mZ))
+has type
+  (rayMean fun θ t ↦ nsq (vsub (n (t * Real.cos θ, t * Real.sin θ)) (mZ (t * Real.cos θ, t * Real.sin θ)))) =
+    1 / π * ∫ (z : ℝ × ℝ) in {z | z.1 ^ 2 + z.2 ^ 2 < 1}, nsq (vsub (n z) (mZ z))
+but is expected to have type
+  (rayMean fun θ t ↦ nsq (vsub (n (t * Real.cos θ, t * Real.sin θ)) (mZ (t * Real.cos θ, t * Real.sin θ)))) =
+    1 / (2 * π) * ∫ (z : ℝ × ℝ) in {z | z.1 ^ 2 + z.2 ^ 2 < 1}, nsq (vsub (n z) (mZ z))
+
+COMPILE_END exit=1 lean=148s chars=16659 errors=22 warnings=0 sorry=False
+
+LOCAL_SHA256 04737d597a2bbd0554a239d5b69b5910ec4b95129c933d6f322ce0da9106c4ef MATCH
+CLI_EXIT 0

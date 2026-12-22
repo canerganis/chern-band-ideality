@@ -1,0 +1,6 @@
+COMPILE_BEGIN EulerPlaneCheck.lean sha256 cc5ed8313396baae94f156b4ff6fc65f99783fd39302ba2260e178ce22f77bff lines 37
+
+COMPILE_END exit=0 lean=174s chars=0 errors=0 warnings=0 sorry=False
+
+LOCAL_SHA256 cc5ed8313396baae94f156b4ff6fc65f99783fd39302ba2260e178ce22f77bff MATCH
+CLI_EXIT 0

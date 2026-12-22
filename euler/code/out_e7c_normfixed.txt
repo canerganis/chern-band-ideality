@@ -1,0 +1,50 @@
+START mode=test L=48 n_forb=5/12 rE=0.03409 deg=(1.0, True)
+c=1.0000 best rE=0.29417 t=5s
+c=0.8000 best rE=0.26434 t=7s
+c=0.6400 best rE=0.21681 t=9s
+c=0.5120 best rE=0.17645 t=11s
+c=0.4096 best rE=0.14345 t=13s
+c=0.3277 best rE=0.11820 t=15s
+c=0.2621 best rE=0.10199 t=16s
+c=0.2097 entry: rE=8.49e-02 deg=-1.000 (gap closed on entry)
+c=0.1678 skipped (degree lost earlier)
+c=0.1342 skipped (degree lost earlier)
+c=0.1074 skipped (degree lost earlier)
+c=0.0859 skipped (degree lost earlier)
+c=0.0687 skipped (degree lost earlier)
+c=0.0550 skipped (degree lost earlier)
+c=0.0440 skipped (degree lost earlier)
+c=0.0352 skipped (degree lost earlier)
+c=0.0281 skipped (degree lost earlier)
+c=0.0225 skipped (degree lost earlier)
+c=0.0180 skipped (degree lost earlier)
+c=0.0144 skipped (degree lost earlier)
+c=0.0115 skipped (degree lost earlier)
+c=0.0092 skipped (degree lost earlier)
+c=0.0000 skipped (degree lost earlier)
+END mode=test
+START mode=control L=48 n_forb=6/12 rE=0.03409 deg=(1.0, True)
+c=1.0000 best rE=0.38285 t=4s
+c=0.8000 best rE=0.51889 t=6s
+c=0.6400 best rE=0.49314 t=8s
+c=0.5120 best rE=0.46557 t=10s
+c=0.4096 best rE=0.44583 t=11s
+c=0.3277 best rE=0.43092 t=13s
+c=0.2621 best rE=0.41878 t=15s
+c=0.2097 best rE=0.40905 t=17s
+c=0.1678 best rE=0.40171 t=19s
+c=0.1342 best rE=0.39558 t=21s
+c=0.1074 best rE=0.39071 t=22s
+c=0.0859 best rE=0.38660 t=24s
+c=0.0687 best rE=0.38365 t=26s
+c=0.0550 best rE=0.38178 t=28s
+c=0.0440 best rE=0.38035 t=30s
+c=0.0352 best rE=0.37897 t=32s
+c=0.0281 best rE=0.37812 t=34s
+c=0.0225 best rE=0.37723 t=36s
+c=0.0180 best rE=0.37546 t=37s
+c=0.0144 best rE=0.37580 t=39s
+c=0.0115 best rE=0.37426 t=41s
+c=0.0092 best rE=0.37515 t=43s
+c=0.0000 best rE=0.37207 t=45s
+END mode=control

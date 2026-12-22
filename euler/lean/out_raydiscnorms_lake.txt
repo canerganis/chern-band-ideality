@@ -1,0 +1,41 @@
+LAKE_BEGIN Qgeo.EulerRayDiscNorms sha256 398d8cc0eb65ca3485ede9fff82835add104a9070601c71f0b3a7fb7886b0582
+ Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:505:0: 'EulerMomentTrig.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:506:0: 'EulerMomentTrig.TP.sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:507:0: 'EulerMomentTrig.trigPoly_TP' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:508:0: 'EulerMomentTrig.T_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:509:0: 'EulerMomentTrig.T_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:510:0: 'EulerMomentTrig.T_2q_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:511:0: 'EulerMomentTrig.rayMean_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerMomentTrig.lean:512:0: 'EulerMomentTrig.mean_le_rayMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18262/18267] Replayed Qgeo.EulerRouteAInt
+info: Qgeo/EulerRouteAInt.lean:698:0: 'EulerRouteAInt.ptG_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:699:0: 'EulerRouteAInt.ptG_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:700:0: 'EulerRouteAInt.ptK_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:701:0: 'EulerRouteAInt.Rsq_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:702:0: 'EulerRouteAInt.Ssq_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:703:0: 'EulerRouteAInt.tp_Gc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:704:0: 'EulerRouteAInt.tp_Gc2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:705:0: 'EulerRouteAInt.tp_Kc2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:706:0: 'EulerRouteAInt.hG_of_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:707:0: 'EulerRouteAInt.hK_of_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:708:0: 'EulerRouteAInt.hG_of_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:709:0: 'EulerRouteAInt.lemma41_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:710:0: 'EulerRouteAInt.lemma41_C14_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:711:0: 'EulerRouteAInt.lemma42_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:712:0: 'EulerRouteAInt.lemma44_i_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:713:0: 'EulerRouteAInt.lemma44_i_int_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:714:0: 'EulerRouteAInt.lemma44_ii_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRouteAInt.lean:715:0: 'EulerRouteAInt.lemma44_ii_int_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18264/18267] Replayed Qgeo.EulerRayDisc
+info: Qgeo/EulerRayDisc.lean:145:0: 'EulerRayDisc.rayMean_eq_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18266/18267] Built Qgeo.EulerRayDiscNorms (8.4s)
+info: Qgeo/EulerRayDiscNorms.lean:85:0: 'EulerRayDiscNorms.rho2_eq_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRayDiscNorms.lean:86:0: 'EulerRayDiscNorms.rayMean_RsqF_eq_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Qgeo/EulerRayDiscNorms.lean:87:0: 'EulerRayDiscNorms.rayMean_DsqF_eq_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18267 jobs).
+
+LAKE_END exit=0 time=24s olean=True errors=0
+
+LOCAL_SHA256 398d8cc0eb65ca3485ede9fff82835add104a9070601c71f0b3a7fb7886b0582 MATCH
+CLI_EXIT 0

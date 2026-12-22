@@ -1,0 +1,64 @@
+COMPILE_BEGIN control_Gram.lean sha256 cee060a57ef09a8bd1411441a108e9756acfee241bbf26c0cf0fd0e0d65ec069 lines 150
+/content/control_Gram.lean:33:4: error: linarith failed to find a contradiction
+case «2»
+q : ℕ → ℝ
+i : ℕ
+h1 : 0 ≤ gramPoly4 (q 0) (q 1) (q 2) (q 3) (q 4)
+hi : 2 ≤ 4
+h2 :
+  0 ≤
+    gramPoly4 (q 0 - q 2 / 192 * -36) (q 1 - q 2 / 192 * 0) (q 2 - q 2 / 192 * 192) (q 3 - q 2 / 192 * 0)
+      (q 4 - q 2 / 192 * -180)
+key :
+  191 * gramPoly4 (q 0) (q 1) (q 2) (q 3) (q 4) - q 2 ^ 2 =
+    (191 - 192) * gramPoly4 (q 0) (q 1) (q 2) (q 3) (q 4) +
+      192 *
+        gramPoly4 (q 0 - q 2 / 192 * -36) (q 1 - q 2 / 192 * 0) (q 2 - q 2 / 192 * 192) (q 3 - q 2 / 192 * 0)
+          (q 4 - q 2 / 192 * -180)
+a✝ : 191 * gramPoly4 (q 0) (q 1) (q 2) (q 3) (q 4) < q 2 ^ 2
+⊢ False
+failed
+/content/control_Gram.lean:81:4: error: linarith failed to find a contradiction
+case «4»
+q : ℕ → ℝ
+i : ℕ
+h1 : 0 ≤ gramPoly6 (q 0) (q 1) (q 2) (q 3) (q 4) (q 5) (q 6)
+hi : 4 ≤ 6
+h2 :
+  0 ≤
+    gramPoly6 (q 0 - q 4 / 6480 * 240) (q 1 - q 4 / 6480 * 0) (q 2 - q 4 / 6480 * -2700) (q 3 - q 4 / 6480 * 0)
+      (q 4 - q 4 / 6480 * 6480) (q 5 - q 4 / 6480 * 0) (q 6 - q 4 / 6480 * -4200)
+key :
+  6479 * gramPoly6 (q 0) (q 1) (q 2) (q 3) (q 4) (q 5) (q 6) - q 4 ^ 2 =
+    (6479 - 6480) * gramPoly6 (q 0) (q 1) (q 2) (q 3) (q 4) (q 5) (q 6) +
+      6480 *
+        gramPoly6 (q 0 - q 4 / 6480 * 240) (q 1 - q 4 / 6480 * 0) (q 2 - q 4 / 6480 * -2700) (q 3 - q 4 / 6480 * 0)
+          (q 4 - q 4 / 6480 * 6480) (q 5 - q 4 / 6480 * 0) (q 6 - q 4 / 6480 * -4200)
+a✝ : 6479 * gramPoly6 (q 0) (q 1) (q 2) (q 3) (q 4) (q 5) (q 6) < q 4 ^ 2
+⊢ False
+failed
+/content/control_Gram.lean:135:4: error: linarith failed to find a contradiction
+case «5»
+q : ℕ → ℝ
+i : ℕ
+h1 : 0 ≤ gramPoly7 (q 0) (q 1) (q 2) (q 3) (q 4) (q 5) (q 6) (q 7)
+hi : 5 ≤ 7
+h2 :
+  0 ≤
+    gramPoly7 (q 0 - q 5 / 29400 * 0) (q 1 - q 5 / 29400 * 2100) (q 2 - q 5 / 29400 * 0) (q 3 - q 5 / 29400 * -15120)
+      (q 4 - q 5 / 29400 * 0) (q 5 - q 5 / 29400 * 29400) (q 6 - q 5 / 29400 * 0) (q 7 - q 5 / 29400 * -16800)
+key :
+  29399 * gramPoly7 (q 0) (q 1) (q 2) (q 3) (q 4) (q 5) (q 6) (q 7) - q 5 ^ 2 =
+    (29399 - 29400) * gramPoly7 (q 0) (q 1) (q 2) (q 3) (q 4) (q 5) (q 6) (q 7) +
+      29400 *
+        gramPoly7 (q 0 - q 5 / 29400 * 0) (q 1 - q 5 / 29400 * 2100) (q 2 - q 5 / 29400 * 0)
+          (q 3 - q 5 / 29400 * -15120) (q 4 - q 5 / 29400 * 0) (q 5 - q 5 / 29400 * 29400) (q 6 - q 5 / 29400 * 0)
+          (q 7 - q 5 / 29400 * -16800)
+a✝ : 29399 * gramPoly7 (q 0) (q 1) (q 2) (q 3) (q 4) (q 5) (q 6) (q 7) < q 5 ^ 2
+⊢ False
+failed
+
+COMPILE_END exit=1 lean=224s chars=2460 errors=3 warnings=0 sorry=False
+
+LOCAL_SHA256 cee060a57ef09a8bd1411441a108e9756acfee241bbf26c0cf0fd0e0d65ec069 MATCH
+CLI_EXIT 0

@@ -1,0 +1,25 @@
+START mode=control L=96 n_forb=6/12 rE=0.03409 deg=(1.0000000000000002, True)
+c=1.0000 best rE=0.38039 t=8s
+c=0.8000 best rE=0.52129 t=14s
+c=0.6400 best rE=0.49151 t=19s
+c=0.5120 best rE=0.46682 t=25s
+c=0.4096 best rE=0.44645 t=31s
+c=0.3277 best rE=0.42947 t=36s
+c=0.2621 best rE=0.41815 t=42s
+c=0.2097 best rE=0.40742 t=48s
+c=0.1678 best rE=0.40183 t=53s
+c=0.1342 best rE=0.39523 t=59s
+c=0.1074 best rE=0.39025 t=64s
+c=0.0859 best rE=0.38676 t=70s
+c=0.0687 best rE=0.38329 t=76s
+c=0.0550 best rE=0.38053 t=81s
+c=0.0440 best rE=0.37917 t=87s
+c=0.0352 best rE=0.37827 t=93s
+c=0.0281 best rE=0.37641 t=98s
+c=0.0225 best rE=0.37536 t=104s
+c=0.0180 best rE=0.37519 t=109s
+c=0.0144 best rE=0.37414 t=115s
+c=0.0115 best rE=0.37348 t=121s
+c=0.0092 best rE=0.37445 t=126s
+c=0.0000 best rE=0.37224 t=132s
+END mode=control

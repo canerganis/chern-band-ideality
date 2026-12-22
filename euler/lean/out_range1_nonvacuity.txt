@@ -1,0 +1,6 @@
+COMPILE_BEGIN EulerRange1Check.lean sha256 0edbe55368abcd1b624bf2a584cc441cf8ca8bdac8589201585d358a2944c2a4 lines 34
+
+COMPILE_END exit=0 lean=136s chars=0 errors=0 warnings=0 sorry=False
+
+LOCAL_SHA256 0edbe55368abcd1b624bf2a584cc441cf8ca8bdac8589201585d358a2944c2a4 MATCH
+CLI_EXIT 0
