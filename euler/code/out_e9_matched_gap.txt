@@ -1,0 +1,12 @@
+b=11/32 r_E=0.03971 family T_E=0.11424 T_E/sqrt(r_E)=0.5733 search T_E=0.10323 family/search=1.107
+b=11/32 r_E=0.04010 family T_E=0.11477 T_E/sqrt(r_E)=0.5731 search T_E=0.10323 family/search=1.112
+b=11/32 r_E=0.04052 family T_E=0.11534 T_E/sqrt(r_E)=0.5730 search T_E=0.10323 family/search=1.117
+b=11/32 r_E=0.00979 family T_E=0.05883 T_E/sqrt(r_E)=0.5945 search T_E=0.05706 family/search=1.031
+b=11/32 r_E=0.00990 family T_E=0.05914 T_E/sqrt(r_E)=0.5944 search T_E=0.05706 family/search=1.036
+b=11/32 r_E=0.00999 family T_E=0.05940 T_E/sqrt(r_E)=0.5943 search T_E=0.05706 family/search=1.041
+b=7/20 r_E=0.03971 family T_E=0.11402 T_E/sqrt(r_E)=0.5722 search T_E=0.10323 family/search=1.105
+b=7/20 r_E=0.04010 family T_E=0.11454 T_E/sqrt(r_E)=0.5720 search T_E=0.10323 family/search=1.110
+b=7/20 r_E=0.04052 family T_E=0.11511 T_E/sqrt(r_E)=0.5718 search T_E=0.10323 family/search=1.115
+b=7/20 r_E=0.00979 family T_E=0.05876 T_E/sqrt(r_E)=0.5939 search T_E=0.05706 family/search=1.030
+b=7/20 r_E=0.00990 family T_E=0.05908 T_E/sqrt(r_E)=0.5937 search T_E=0.05706 family/search=1.035
+b=7/20 r_E=0.00999 family T_E=0.05933 T_E/sqrt(r_E)=0.5936 search T_E=0.05706 family/search=1.040
