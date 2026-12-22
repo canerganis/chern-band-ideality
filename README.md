@@ -49,7 +49,7 @@ Setting: tight binding models with short range hopping and all orbitals at one s
 | 3 | **The loophole.** A band in the middle of the spectrum escapes: an explicit three orbital model has T ≈ 16 × (gap/bandwidth)². Every band obeys a square law bound, so the exponent two is optimal. | written proof |
 | 4 | **No loophole at the edges.** The lowest and highest bands stay on a linear law for any number of orbitals. | written proof, the hardest one here |
 | 5 | **A second trade-off.** T × (1 + σ²) ≥ 2/3 in the limit of small T, with σ² the relative variance of the Berry curvature. Nearly ideal and evenly curved cannot both hold. | written proof |
-| 6 | **Interacting particles.** Bosons at half filling with contact repulsion form a Laughlin like state in these bands. Fermions at one third filling do not. | simulations on small clusters |
+| 6 | **Interacting particles.** Bosons at half filling with contact repulsion have a gapped pair of ground states in every band tried, with the Laughlin counting in the two orbital family, where it was checked. Fermions at one third filling show no such state. | simulations on small clusters |
 | 7 | **The same law without d.** Along a subsequence, T × (curvature at the zero) / min\|h\| has liminf at least A_cell/π. A restatement of result 1 in other units, not a new theorem. | written proof; the chain of constants is checked in Lean, conditional on named steps of the proof |
 
 ## Where it could matter
