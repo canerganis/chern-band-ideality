@@ -81,7 +81,7 @@ If you find an error, or know a reference that already contains one of these res
 
 | Folder | What |
 |---|---|
-| `paper/` | LaTeX source of the paper and of the two page summary. The PDF is on Valency and Zenodo. `CHECK_REPORT.md` is an earlier claim by claim check of the main text against the proof files. |
+| `paper/` | LaTeX source of the paper and of the two page summary, and the PDF of version 5, [main.pdf](paper/main.pdf). Zenodo has version 4. `CHECK_REPORT.md` is an earlier claim by claim check of the main text against the proof files. |
 | `proofs/` | The Markdown proof files the appendices were transcribed from, with their review records. |
 | `referee_reports/` | AI referee reports and the prompts they were given, unedited apart from the removal of local file paths. |
 | `code/` | Python scripts, their saved outputs (`out_*.txt`) and saved model parameters (`*.npy`, `*.pt`, `*.json`). |

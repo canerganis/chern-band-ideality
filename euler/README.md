@@ -24,7 +24,7 @@ At hopping range one the class is empty: no such model exists.
 
 | Folder | What |
 |---|---|
-| `paper/` | LaTeX source. |
+| `paper/` | LaTeX source and the PDF, [main.pdf](paper/main.pdf). |
 | `proofs/` | `E_proof.md`, the full proof note with its review record. The source arguments it was assembled from: `out_astra_bridge.md`, `out_astra_m2.md`, `out_neon_hunt.md`, `out_neon_m2.md`. `rw_check.md` compares the cited theorem of Rupflin and Woodward with the estimate used here. |
 | `referee_reports/` | Reports of the four AI referee rounds. |
 | `code/` | Numerical and symbolic checks with their saved outputs. |
