@@ -10,7 +10,7 @@ Claude did the mathematics. GPT and Gemini were the referees, with one instructi
 
 Three days later I had a law that several hundred searches and about fifty papers did not turn up, a 97 page proof, and one strange number: 31/48.
 
-This repository is the full record: the LaTeX source of the paper, the proof files, about 80 scripts with their saved outputs, the AI referee reports with the prompts of the final rounds, and a Lean 4 proof of the constant 31/48. The paper is on [Valency Hub](https://hub.valency.io/works/W_nuyt5nq3) and [Zenodo](https://doi.org/10.5281/zenodo.24627516), and there is a [short version on X](https://x.com/ErganisCan/status/2126742588199944365).
+This repository is the full record: the LaTeX source of the paper, the proof files, about 80 scripts with their saved outputs, the AI referee reports with the prompts of the final rounds, and a Lean 4 proof of the constant 31/48. The paper is on [Valency Hub](https://hub.valency.io/works/W_nuyt5nq3) and [Zenodo](https://doi.org/10.5281/zenodo.24627515), and there is a [short version on X](https://x.com/ErganisCan/status/2126742588199944365).
 
 A second paper asks the same question for real three band models and finds a steeper price. Chern bands pay in proportion to the gap ratio; Euler bands pay its square root. The exponent 1/2 and the inverse square dependence on hopping range cannot be improved, and at range one no such model exists at all. The proofs were written and refereed by AI models and no human has read them. See [euler/](euler/).
 
@@ -72,7 +72,7 @@ If you find an error, or know a reference that already contains one of these res
 | If you have | Read |
 |---|---|
 | 2 minutes | this page |
-| 10 minutes | the two page summary for readers who know harmonic maps, second file on the [Zenodo record](https://doi.org/10.5281/zenodo.24627516). It says where an error is most likely. |
+| 10 minutes | the two page summary for readers who know harmonic maps, second file on the [Zenodo record](https://doi.org/10.5281/zenodo.24627515). It says where an error is most likely. |
 | an hour | Sections 1 to 7 of the [paper](https://hub.valency.io/works/W_nuyt5nq3), then one referee report |
 | a terminal | `cd code` then `python check_kappa_hand_exact.py`, the exact checks of the hand proof of the inequality behind 31/48, or `python cert_kappa1.py`, the older interval certificate. Each runs in seconds. |
 | Lean 4 | `cd lean`, `lake exe cache get`, `lake build`. The statement is in `lean/Qgeo/Main.lean`, the definitions in `lean/Qgeo/Defs.lean`, about 50 lines together. |
@@ -81,7 +81,7 @@ If you find an error, or know a reference that already contains one of these res
 
 | Folder | What |
 |---|---|
-| `paper/` | LaTeX source of the paper and of the two page summary, and the PDF of version 5, [main.pdf](paper/main.pdf). Zenodo has version 4. `CHECK_REPORT.md` is an earlier claim by claim check of the main text against the proof files. |
+| `paper/` | LaTeX source of the paper and of the two page summary, and the PDF of version 5, [main.pdf](paper/main.pdf). Zenodo has the same file ([10.5281/zenodo.25596199](https://doi.org/10.5281/zenodo.25596199)). `CHECK_REPORT.md` is an earlier claim by claim check of the main text against the proof files. |
 | `proofs/` | The Markdown proof files the appendices were transcribed from, with their review records. |
 | `referee_reports/` | AI referee reports and the prompts they were given, unedited apart from the removal of local file paths. |
 | `code/` | Python scripts, their saved outputs (`out_*.txt`) and saved model parameters (`*.npy`, `*.pt`, `*.json`). |
@@ -115,7 +115,7 @@ python fci_boson_full_pes.py two 3 4 6 3 1.0 4         # entanglement counting
   author = {Erganis, Muhammet Can},
   title  = {Ideal quantum geometry versus band gap in finite range Chern bands with orbitals at the same position},
   year   = {2026},
-  doi    = {10.5281/zenodo.24627516}
+  doi    = {10.5281/zenodo.24627515}
 }
 ```
 
